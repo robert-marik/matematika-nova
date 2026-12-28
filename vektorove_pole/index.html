@@ -1,0 +1,1763 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>11. Teplo a vlhkost v materiálu &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'vektorove_pole/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="12. Napětí a deformace" href="../mechanika/index.html" />
+    <link rel="prev" title="10. Anizotropie" href="../anizotropie/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Teplo a vlhkost v materiálu</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tok-a-jeho-pricina">11.1. Tok a jeho příčina</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ustaleny-tok-stenou">11.2. Ustálený tok stěnou</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kdyz-se-teplota-meni-bilance">11.3. Když se teplota mění: bilance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divergence">11.4. Divergence</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-gradientu-a-divergence">11.4.1. Výpočet gradientu a divergence</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnice-kontinuity">11.5. Rovnice kontinuity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#difuzni-rovnice">11.6. Difuzní rovnice</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-silny-dilec-schne-tak-dlouho">11.6.1. Proč silný dílec schne tak dlouho</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jak-rovnici-cist-a-zjednodusit">11.7. Jak rovnici číst a zjednodušit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#co-se-deje-na-povrchu-okrajove-podminky">11.8. Co se děje na povrchu: okrajové podmínky</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">11.9. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">11.9.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">11.9.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="teplo-a-vlhkost-v-materialu">
+<h1><span class="section-number">11. </span>Teplo a vlhkost v materiálu<a class="headerlink" href="#teplo-a-vlhkost-v-materialu" title="Link to this heading">#</a></h1>
+<div class="admonition-o-cem-je-tato-prednaska admonition">
+<p class="admonition-title">O čem je tato přednáška</p>
+<p><strong>Otázka z praxe.</strong> Stěna z dřevěné desky a izolace dělí teplou místnost od chladného okolí. Kolik tepla jí proteče a na které vrstvě teplota klesne nejvíc? A proč silný dílec schne tak neúměrně déle než tenký?</p>
+<p>Po této přednášce budete umět</p>
+<ul class="simple">
+<li><p>spočítat ustálený tok tepla vrstvenou stěnou,</p></li>
+<li><p>vysvětlit, co udává divergence toku, a v jednoduchém případě ji spočítat,</p></li>
+<li><p>přečíst rovnici vedení tepla a difuzní rovnici jako bilanci,</p></li>
+<li><p>poznat z tvaru difuzní rovnice, pro jaký děj a materiál platí, a naopak pro zadaný děj a materiál rovnici napsat,</p></li>
+<li><p>zapsat, co se děje na povrchu materiálu.</p></li>
+</ul>
+</div>
+<div class="Ylink">  <a href="https://youtu.be/DonzhFhcyQ4">Minivideo</a> </div>
+<div class="proof algorithm dropdown admonition" id="algorithm-0">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.1 </span> (Připomenutí derivací)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Derivace umožňují studovat a popisovat změny veličin, vyjadřovat kvantitativně jejich vzájemné souvislosti.</p>
+<p><strong>(Obyčejná) derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm df}{\mathrm dt}\)</span>.</strong></p>
+<ul class="simple">
+<li><p>S touto derivací se pracuje u funkce jedné proměnné <span class="math notranslate nohighlight">\(\displaystyle f(t)\)</span>. Např. <span class="math notranslate nohighlight">\(\displaystyle f(t)=kt^2\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle k\)</span> je parametr (reálné číslo).</p></li>
+<li><p>Derivace je okamžitá rychlost změny veličiny <span class="math notranslate nohighlight">\(\displaystyle f\)</span> vzhledem k <span class="math notranslate nohighlight">\(\displaystyle t\)</span>, tj. nárůst veličiny <span class="math notranslate nohighlight">\(\displaystyle f\)</span> vyvolaný jednotkovým nárůstem veličiny <span class="math notranslate nohighlight">\(\displaystyle t\)</span>. (Prakticky však veličinu <span class="math notranslate nohighlight">\(\displaystyle t\)</span> změníme o malou hodnotu a nárůst přepočítáme na jednotkovou změnu.)</p></li>
+<li><p>Jednotka derivace je stejná, jako bychom veličiny <span class="math notranslate nohighlight">\(\displaystyle f\)</span> a <span class="math notranslate nohighlight">\(\displaystyle t\)</span> dělili.</p></li>
+<li><p>V modelech a při praktickém využití pracujeme s definicí derivace jako s rychlostí změny. Při výpočtu ale využíváme dostupné vzorce pro výpočet derivace. Například pro funkci z prvního bodu platí <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm df}{\mathrm dt}=2kt.\)</span></p></li>
+</ul>
+<p><strong>Parciální derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial f}{\partial t}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial f}{\partial x}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \dots\)</span>.</strong></p>
+<ul class="simple">
+<li><p>S touto derivací se pracuje u funkce více proměnných, typicky <span class="math notranslate nohighlight">\(\displaystyle f(x,y,z,t)\)</span>. Např. <span class="math notranslate nohighlight">\(\displaystyle f(x,y,z,t)=xt^2\)</span></p></li>
+<li><p>Jedná se o obyčejnou derivaci podle jedné proměnné, přičemž ostatní proměnné považujeme za parametry. Tj. v případě funkce z minulého bodu je <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial f}{\partial t}=2xt\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial f}{\partial x}=t^2\)</span>,  <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial f}{\partial y}=\frac{\partial f}{\partial z}=0\)</span>.</p></li>
+<li><p>Pro jednotku a výpočet platí totéž co u obyčejné derivace.</p></li>
+<li><p>Při aplikacích často pracujeme s gradientem, tj. s vektorem sestaveným z parciálních derivací podle jednotlivých prostorových proměnných. Pro funkci tří proměnných <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a <span class="math notranslate nohighlight">\(\displaystyle z\)</span> a pro
+potřeby matematické formulace fyzikálních zákonů gradient uvažujeme jako sloupcový
+vektor
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla f =\begin{pmatrix}\frac{\partial f}{\partial x}\\\mathstrut \frac{\partial f \mathstrut}{\partial y \mathstrut}\\\frac{\partial f}{\partial z}\end{pmatrix}.\end{split}\]</div>
+
+Pro úsporu místa jej někdy píšeme v transponovaném tvaru
+<div class="math notranslate nohighlight">
+\[\nabla f =\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right)^T.\]</div>
+ Gradient je vektor, který má směr odpovídající směru nejrychlejšího růstu skalární veličiny a velikost odpovídá změně veličiny na jednotku délky.</p></li>
+</ul>
+</section>
+</div><section id="tok-a-jeho-pricina">
+<h2><span class="section-number">11.1. </span>Tok a jeho příčina<a class="headerlink" href="#tok-a-jeho-pricina" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/ULoUeHincbM">Minivideo</a> </div>
+<p>Příroda „nemá ráda“ nerovnoměrné rozložení celé řady veličin, jako je koncentrace vody ve dřevě nebo různá teplota dotýkajících se objektů (jiná hustota vnitřní energie). Proto se snaží případnou nerovnost vyrovnávat <em>transportními ději</em>, jako je difuze nebo vedení tepla. Teplo teče z teplého místa do chladného a voda ve dřevě z vlhkého místa do suchého. Podstata těchto dějů je často odlišná, přesto mají navenek podobné chování a tím je umožněn jednotný přístup při matematickém modelování. Popíšeme je jedním společným způsobem a potom jen vyměníme názvy veličin.</p>
+<p><em>Hustota toku</em> <span class="math notranslate nohighlight">\(\displaystyle \vec q\)</span> je vektor. Jeho směr říká, kudy veličina teče, a velikost, kolik jí za jednotku času projde jednotkovou plochou postavenou kolmo na tok. U tepla ji měříme ve wattech na metr čtvereční. Není-li plocha kolmá na tok, počítá se jen složka toku ve směru její jednotkové normály <span class="math notranslate nohighlight">\(\displaystyle \vec n\)</span>, tedy skalární součin <span class="math notranslate nohighlight">\(\displaystyle \vec q\cdot\vec n\)</span>.</p>
+<div class="Ylink">  <a href="https://youtu.be/xUhAudBfGLo">Minivideo</a> </div>
+<div class="proof remark admonition" id="remark-1">
+<p class="admonition-title" id="remark-1"><span class="caption-number">Poznámka </span> (Konstitutivní zákony)</p>
+<section class="remark-content" id="proof-content">
+<p>V aplikacích často formulujeme
+zákony nebo vztahy mezi fyzikálními veličinami specifickými pro danou látku nebo materiál a udávají odezvu tohoto materiálu na externí stimul. Tyto zákony se nazývají <em>konstitutivní zákony</em> a formulujeme je pomocí gradientu a toku vektorového pole. Viz též <a class="reference external" href="https://en.wikipedia.org/wiki/Constitutive_equation">Wikipedie</a>.</p>
+</section>
+</div>
+<div class='obtekat'>
+<figure class="align-default" id="id1">
+<img alt="../_images/vitr.jpg" src="../_images/vitr.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.1 </span><span class="caption-text">Tok si snadno představíme mechanickým modelem. Například větru nebo vody. Zdroj: pixabay.com</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Například vítr (tok
+molekul vzduchu) je vyvolán nerovnoměrným rozložením vzduchu (jeho
+hustoty a tím i tlaku) v prostoru a směřuje z míst s vyšším tlakem do
+míst s tlakem nižším.  Větší rozdíl tlaků způsobí „větší vítr“ a tím
+větší tok vzduchu. Toto platí i pro jiné proudění, jak ukážeme dále.</p>
+<p>Nerovnoměrnost v prostorovém rozložení charakterizuje gradient, který známe z minulé přednášky.
+V ustáleném stavu je pro široké rozmezí fyzikálních problémů závislost
+intenzity toku na gradientu lineární. Vyplývá to z lineární aproximace, která je pro malé podněty dostatečně přesná. A protože nulovému gradientu (nulovému stimulu) odpovídá nulový tok (nulová odezva),
+bude tato lineární funkce přímou úměrností. Pro teplo a vlhkost to říkají dva zákony.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Zákon</p></th>
+<th class="head text-left"><p>Co teče</p></th>
+<th class="head text-left"><p>Co tok vyvolá</p></th>
+<th class="head text-left"><p>Vztah</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Fourierův</p></td>
+<td class="text-left"><p>teplo</p></td>
+<td class="text-left"><p>spád teploty <span class="math notranslate nohighlight">\(\displaystyle T\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \vec q=-\lambda\nabla T\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Fickův</p></td>
+<td class="text-left"><p>vlhkost</p></td>
+<td class="text-left"><p>spád koncentrace vody <span class="math notranslate nohighlight">\(\displaystyle c\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \vec J=-D\nabla c\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Gradient míří tam, kde veličina roste. Záporné znaménko proto znamená, že tok směřuje tam, kde veličina klesá. <em>Tepelná vodivost</em> <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span> a <em>difuzní koeficient</em> <span class="math notranslate nohighlight">\(\displaystyle D\)</span> jsou vlastnosti materiálu. Konstanta úměrnosti je obecně pouze konstantou pro daný
+problém a dané hodnoty parametrů. Může se měnit s fyzikálními vlastnostmi prostředí, například s vlhkostí dřeva.</p>
+<p><strong>Kdy stačí číslo a kdy je nutná matice.</strong> Konstanta úměrnosti zprostředkovává vztah mezi dvěma
+vektory. Jedná se tedy z matematického pohledu o matici, která umožní
+nejenom změnit délku vektoru a jeho jednotku, ale i směr. Například při
+studiu pohybu vody ve dřevě se voda řídí nejen směrem maximálního
+poklesu vlhkosti, ale stáčí se současně do podélného směru, ve kterém dřevo
+vede vlhkost nejlépe. V takovém případě je <span class="math notranslate nohighlight">\(\displaystyle D\)</span> matice. Moderní formulace konstitutivních zákonů proto vychází z tenzorového (maticového) tvaru, aby bylo možno modelovat i chování anizotropních látek. Pokud tok a gradient leží v jedné přímce, stačí číslo. Tak je tomu vždy u izotropního materiálu. U dřeva se snažíme zvolit osy ve směru vláken a napříč vlákny. Matice je potom diagonální a stačí znát vodivost podél vláken a napříč vlákny.</p>
+<p>V jednom směru se z gradientu stane obyčejná derivace a vrátíme se ke vztahu <span class="math notranslate nohighlight">\(\displaystyle q=-\lambda\frac{\mathrm dT}{\mathrm dx}\)</span> z první přednášky.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-2">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.2 </span> (Konstitutivní zákony: tok a gradient)</p>
+<section class="algorithm-content" id="proof-content">
+<p>V dalším shrneme důležité praktické příklady, kdy je tok úměrný
+gradientu.  Konstanta úměrnosti je obecně pouze konstantou pro daný
+problém a dané hodnoty parametrů. Může se měnit s velikostí
+studovaného objektu (například obsah průřezu geologické vrstvy, kterou
+proudí voda), s fyzikálními vlastnostmi proudící látky
+(např. viskozita nebo hustota tekutiny, stlačitelnost vzduchu), s fyzikálními vlastnostmi prostředí (např. velikost pórů v pórovitém
+prostředí nebo vlhkost dřeva). Proto je možné tyto zákony najít v různých tvarech, s různými členy a případnými přídavnými konstantami,
+které například odseparují vliv vlastností proudící látky a vliv vlastností prostředí. Vždy
+záleží na konkrétní situaci, zvyklostech v příslušném podoboru, nebo
+na přístupu autora. Není proto naší ambicí vést výklad dopodrobna,
+všímejme si jenom základních myšlenek.</p>
+<p>Zákony uvedené níže byly často odvozeny v jednorozměrném případě a letmo zmíněny v přednášce Derivace II. V moderní formulaci používáme obecný vektorový zápis, který zohledňuje i směr, a konstanta úměrnosti je matice. Tato matice
+se navíc při změně báze transformuje speciálním způsobem, tak jako
+vektory. Takové objekty nazýváme <strong>tenzory</strong>. Níže budeme pojmem
+tenzor rozumět matici <span class="math notranslate nohighlight">\(\displaystyle 3\times 3\)</span> nebo <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span>, podle
+kontextu. (Obecněji je možno považovat skalární veličiny a vektory za
+tenzory nižších řádů, toto my však dělat nebudeme.)</p>
+<p><a class="reference external" href="https://sagecell.sagemath.org/?z=eJxlT89ugyAcvpv4DqSpEVvs1K2Xpexkeu5h2cV1hlmorCgN0E76TnuKvdhQu6zJOPwI34_vH4MdshHOZt1bNr-fWTc738txQ4ziHSyKJUq2qEhQut1GvmfkAcf5jC32iuw4bQ0sHL_fNPRCO-zU4sUSZYvlFbIYWhSnKHPvWjhOa_FD4nu6lp-wNo2Ak1WdPb0obei55RUFBDiT1Z0DwfrUHir6CKaAjTFBoMF0EgBBDO3gCLpzK6fCnLPTpf3-Aq4DH-g5DvQ0DEZW_o_wLA_uU5y_tuRdkF-vG4oL9GflextcydbIkyqPQhrI0NB9mBaB607ja12HNOSIww9qQgQYFwKvidA06oU2816iPNPKSFUyTsWud0NglBwuO5gOgTe9wF7zC8VpggDRR0cslespcRr9AMQpj4Y=&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">Vizualizace toku a vrstevnic pro anizotropní materiál, kdy tok není vždy kolmý na směr maximálního spádu stavové veličiny.</a></p>
+<p>V roce 1855 německý lékař A. Fick objevil, že difuzní tok <span class="math notranslate nohighlight">\(\displaystyle \vec J\)</span>
+(množství látky které projde při difuzi jednotkovou plochou za
+jednotku času) je úměrný gradientu koncentrace <span class="math notranslate nohighlight">\(\displaystyle c\)</span> této
+látky. Matematicky vyjádřeno pomocí moderní terminologie to znamená, že platí
+<div class="math notranslate nohighlight">
+\[\vec J=-D\nabla c. \]</div>
+
+Veličina <span class="math notranslate nohighlight">\(\displaystyle D\)</span> se nazývá difuzní koeficient. Pokud má <span class="math notranslate nohighlight">\(\displaystyle \vec J\)</span> stejný
+směr jako <span class="math notranslate nohighlight">\(\displaystyle \nabla c\)</span>, je <span class="math notranslate nohighlight">\(\displaystyle D\)</span> skalární veličina. Pokud směry nejsou
+stejné, je <span class="math notranslate nohighlight">\(\displaystyle D\)</span> tenzor. Z fyzikálních důvodů je tenzor <span class="math notranslate nohighlight">\(\displaystyle D\)</span> symetrický.</p>
+<p>Difuzí se například dřevo zbavuje vlhkosti při vysoušení.</p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id2">
+<img alt="../_images/rozhrani.png" src="../_images/rozhrani.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.2 </span><span class="caption-text">Na hranici tělesa je tok tepla dán okrajovou podmínkou vyjádřenou Fourierovým zákonem.  Zdroj: Cengel, Ghajar: Heat and Mass Transfer.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Fourierův zákon se týká vedení tepla a vyjadřuje,
+že vektor hustoty tepelného toku <span class="math notranslate nohighlight">\(\displaystyle \vec q\)</span> vyvolaného gradientem teploty <span class="math notranslate nohighlight">\(\displaystyle \nabla T\)</span>
+je dán vztahem
+<div class="math notranslate nohighlight">
+\[\vec q=-k\nabla T.\]</div>
+
+Je-li materiál anizotropní, což je nejobecnější
+případ, je veličina <span class="math notranslate nohighlight">\(\displaystyle k\)</span> symetrickým
+tenzorem. Je-li materiál izotropní, je
+<span class="math notranslate nohighlight">\(\displaystyle k\)</span> skalární veličinou, případně skalární veličina násobená
+jednotkovou maticí, pokud potřebujeme zachovat její maticový charakter.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-3">
+<span id="pr-vektorove-pole-darcyho-zakon"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 11.3 </span> (Darcyho zákon (proudění podzemní vody))</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id3">
+<img alt="../_images/karany.jpg" src="../_images/karany.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.3 </span><span class="caption-text">Vodárna <a class="reference external" href="http://www.vodarnakarany.cz/">Káraný</a> infiltruje vodu do podzemí. Znalost, co se tam s vodou děje a kudy a jak teče je nezbytná. Základním zákonem pro popis tohoto děje je Darcyho zákon. Zdroj: nase-voda.cz, Nina Havlová</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>V letech 1855 a 1856 francouzský inženýr H. Darcy pokusy prokázal
+přímou úměru mezi rozdílem tlaků na koncích
+trubice naplněné porézní zeminou (jednalo se vlastně o rozdíl výšek
+pro šikmou trubici) a rychlostí proudění vody touto trubicí. Tok
+(množství vody, která proteče jednotkovou plochou za jednotku času) je
+dán vztahem <div class="math notranslate nohighlight">
+\[\vec q=-K\nabla p,\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle p\)</span> je tlak a <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je koeficient
+vodivosti (někdy též koeficient filtrace), v obecném případě
+symetrický tenzor, v izotropním případě, kdy <span class="math notranslate nohighlight">\(\displaystyle \vec q\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \nabla p\)</span>
+mají stejný směr, veličina skalární.</p>
+<p>Někdy se tento zákon neformuluje pomocí gradientu tlaku, ale pomocí
+gradientu jiné veličiny, kterou zavádíme v hydrologii pro názorné
+studium efektů, souvisejících s prouděním vody. Nejčastěji se jedná o
+<em>vodní potenciál</em> a  hydraulickou výšku či
+<a class="reference external" href="https://cs.wikipedia.org/wiki/Hladina_podzemn%C3%AD_vody">piezometrickou hladinu</a>. Piezometrická hladina je veličina používaná k tomu, abychom do jednoho
+jednoduše modelovatelného faktoru (má rozměr stejný jako délka)
+započítali všechny veličiny mající vliv na proudění podzemní vody, od
+rozdílu nadmořských výšek, přes kapilární a osmotické jevy až po
+vnější síly vyvolané tlakem geologických vrstev a jiné. Jedná se
+vlastně o celkovou energii vody s tím, že některé části považujeme za
+zanedbatelné. Například často neuvažujeme
+kinetickou energii nebo osmózu a kapilární jevy.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-4">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.4 </span> (Soretův efekt (termodifuze))</p>
+<section class="algorithm-content" id="proof-content">
+<p>Tok tepla je vyvolaný nerovnoměrným rozložením teploty. Difuze chemické
+látky je vyvolána nerovnoměrným rozložením koncentrace této
+látky. Většinou je hybatelem procesu nerovnoměrnost v rozložení látky,
+která se tímto procesem transportuje. Nemusí to však být
+vždy. Příkladem je termodifuze, což je pohyb prvků vyvolaný
+nerovnoměrným rozložením teploty. Například při difúzi vody ve dřevě s nerovnoměrným rozložením teploty je tok dán vztahem <div class="math notranslate nohighlight">
+\[\vec J=-D\nabla c - sD\nabla T, \]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle s\)</span> je koeficient termodifuze.</p>
+<p>Rozeznáváme kladný a záporný Soretův efekt. Při kladném dochází k transportu ve směru klesající teploty, při záporném naopak ve směru rostoucí teploty. To je v kontrastu s ostatními konstitutivními zákony, kde tok proudí vždy jenom do míst s menší hustotou stavové veličiny. Viz Wikipedia a heslo Thermophoresis.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-5">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.5 </span> (Tok ve složkách pro anizotropní, ortotropní a izotropní materiál)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Uvažujme vztah mezi gradientem a tokem ve tvaru <div class="math notranslate nohighlight">
+\[\vec j=-K\nabla u ,\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je symetrický tenzor. Gradient má ve trojrozměrném případě vyjádření <div class="math notranslate nohighlight">
+\[\nabla u  =\left(\frac{\partial u }{\partial x},\frac{\partial u }{\partial y},\frac{\partial u }{\partial z}\right)^T\]</div>
+ a ve 2D <div class="math notranslate nohighlight">
+\[\nabla u  =\left(\frac{\partial u }{\partial x},\frac{\partial u }{\partial y}\right)^T,\]</div>
+ kde horní index <span class="math notranslate nohighlight">\(\displaystyle T\)</span> značí transponovanou matici, tj. jedná se o sloupcový vektor.</p>
+<p><strong>Obecný případ (anizotropní)</strong></p>
+<p>Veličina <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je matice <div class="math notranslate nohighlight">
+\[\begin{split}K=\begin{pmatrix}  k_{11}&amp; k_{12} &amp; k_{13}\\  k_{21}&amp; k_{22} &amp; k_{23}\\  k_{31}&amp; k_{32} &amp; k_{33}\end{pmatrix}\end{split}\]</div>
+ jejíž komponenty splňují <span class="math notranslate nohighlight">\(\displaystyle k_{ij}=k_{ji}\)</span>. Často jsou všechny veličiny kladné a prvky v hlavní diagonále jsou dominantní.</p>
+<p>Komponenty vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec j=(j_x, j_y, j_z)^T\)</span> jsou <div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}  j_x&amp;=-k_{11}\frac{\partial u }{\partial x}-k_{12}\frac{\partial u }{\partial y}-k_{13}\frac{\partial u }{\partial z},\\  j_y&amp;=-k_{21}\frac{\partial u }{\partial x}-k_{22}\frac{\partial u }{\partial y}-k_{23}\frac{\partial u }{\partial z},\\  j_z&amp;=-k_{31}\frac{\partial u }{\partial x}-k_{32}\frac{\partial u }{\partial y}-k_{33}\frac{\partial u }{\partial z},\end{aligned}\end{split}\]</div>
+ což zjistíme prostým maticovým násobením. Prostor pro další úpravu není.</p>
+<p><strong>Ortotropní případ, vhodně zvolené osy</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id4">
+<img alt="../_images/lepenka.jpg" src="../_images/lepenka.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.4 </span><span class="caption-text">Ortotropní materiál je typicky materiál z jednotlivých vrstev. Typicky dřevo, půda z různých vrstev, lepenka. Zdroj: pixabay.com</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>V obecném případě je zpravidla možné transformovat soustavu souřadnic tak, aby tenzor <span class="math notranslate nohighlight">\(\displaystyle K\)</span> byl diagonální. Pro praktické výpočty se toto však často nevyplatí. Pokud však je studovaný problém ortotropní, má charakteristické směry (přesněji, má tři roviny symetrie materiálových vlastností), je možné zvolit souřadnice v souladu s těmito směry a matice <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je diagonální.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}K= \begin{pmatrix}
+  k_{11}&amp; 0 &amp; 0\\
+ 0&amp; k_{22} &amp; 0\\
+  0&amp; 0 &amp; k_{33}
+\end{pmatrix}
+\end{split}\]</div>
+<p>Komponenty vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec j\)</span> jsou
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+  j_x&amp;=-k_{11}\frac{\partial u }{\partial x},\\
+  j_y&amp;=-k_{22}\frac{\partial u }{\partial y},\\
+  j_z&amp;=-k_{33}\frac{\partial u }{\partial z}.
+\end{aligned}
+\end{split}\]</div>
+</p>
+<p>S diagonální maticí se pracuje velmi dobře, protože má v hlavní
+diagonále vlastní čísla. Tato vlastní čísla jsou fyzikální
+charakteristikou úlohy. Například největší vlastní číslo a odpovídající
+vlastní směr charakterizují směr, ve kterém je odezva materiálu na
+vnější podnět maximální a vlastní číslo udává velikost této
+reakce. Tyto fyzikální charakteristiky nemohou být závislé na volbě
+souřadné soustavy, ve které úlohu popisujeme. Co se mění s volbou
+souřadné soustavy jsou pouze souřadnice vlastního vektoru. Vlastní
+čísla jsou však skalární a proto jsou invariantní při otočení soustavy
+souřadnic. Pokud bychom neměli možnost zvolit
+soustavu souřadnic tak, aby matice byla diagonální, máme alespoň
+jistotu, že vlastní čísla zůstanou stejná.</p>
+<p><strong>Ortotropní případ ve 2D</strong></p>
+<p>Stejné jako ve 3D, pouze chybí třetí rovnice.</p>
+<p><strong>Izotropní případ</strong></p>
+<p>Stejné jako ortotropní případ, ale navíc platí <span class="math notranslate nohighlight">\(\displaystyle k_{11}=k_{22}=k_{33}=k.\)</span> Potom
+<span class="math notranslate nohighlight">\(\displaystyle \vec j=-k\nabla u\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle k\)</span> je konstanta a vektory toku a gradientu mají opačný směr.</p>
+</section>
+</div></section>
+<section id="ustaleny-tok-stenou">
+<span id="pr-vektorove-pole-stena-ze-dreva-a-izolace"></span><h2><span class="section-number">11.2. </span>Ustálený tok stěnou<a class="headerlink" href="#ustaleny-tok-stenou" title="Link to this heading">#</a></h2>
+<p>Začneme nejjednodušší situací. Povrchy stěny mají dlouho stálé teploty a uvnitř se už nic nemění. Tomu říkáme <em>ustálený</em> neboli <em>stacionární</em> stav. Teplo se ve stěně nehromadí, a proto každou vrstvou protéká stejný tok.</p>
+<p>V homogenní vrstvě tloušťky <span class="math notranslate nohighlight">\(\displaystyle d\)</span> je při stálém toku stálý i spád teploty. Teplota se mění lineárně a platí
+<div class="math notranslate nohighlight">
+\[q=\lambda\frac{\Delta T}{d},\qquad\text{neboli}\qquad \Delta T=q\,\frac{d}{\lambda}=qR.\]</div>
+
+Podíl <span class="math notranslate nohighlight">\(\displaystyle R=\frac d\lambda\)</span> se nazývá <em>tepelný odpor</em> vrstvy. U vrstev za sebou se poklesy teploty sčítají, a proto se sčítají i odpory.</p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id5">
+<img alt="../_images/rezistory.png" src="../_images/rezistory.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.5 </span><span class="caption-text">Formálně jsou všechny konstitutivní zákony stejné a jsou stejné i jako zákon mezi elektrickým proudem a napětím. Proto je možné izolační vrstvy modelovat pomocí elektrických obvodů, rezistorů a vzorců pro jejich spojování z Ohmova zákona. Na obrázku je řez stěnou z dutých cihel a izolace. Zdroj: Cengel, Ghajar: Heat and Mass Transfer.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p><strong>Příklad (dřevo a izolace).</strong> Stěna má dřevěnou desku tloušťky <span class="math notranslate nohighlight">\(\displaystyle 20\,\mathrm{mm}\)</span> s vodivostí <span class="math notranslate nohighlight">\(\displaystyle \lambda=0{,}15\,\mathrm W/(\mathrm m\,\mathrm K)\)</span> a izolaci tloušťky <span class="math notranslate nohighlight">\(\displaystyle 100\,\mathrm{mm}\)</span> s vodivostí <span class="math notranslate nohighlight">\(\displaystyle 0{,}04\,\mathrm W/(\mathrm m\,\mathrm K)\)</span>. Povrch dřeva má teplotu <span class="math notranslate nohighlight">\(\displaystyle 20\,^\circ\mathrm C\)</span> a povrch izolace <span class="math notranslate nohighlight">\(\displaystyle 0\,^\circ\mathrm C\)</span>. Určete tok tepla a teplotu na rozhraní.</p>
+<p><strong>Řešení.</strong> Odpory vrstev jsou
+<div class="math notranslate nohighlight">
+\[R_1=\frac{0{,}02}{0{,}15}\approx 0{,}133,\qquad R_2=\frac{0{,}1}{0{,}04}=2{,}5,\qquad R=R_1+R_2\approx 2{,}633\,\mathrm m^2\mathrm K/\mathrm W.\]</div>
+
+Tok je
+<div class="math notranslate nohighlight">
+\[q=\frac{20}{2{,}633}\approx 7{,}6\,\mathrm W/\mathrm m^2.\]</div>
+
+Na dřevě klesne teplota o <span class="math notranslate nohighlight">\(\displaystyle qR_1\approx 1{,}0\,^\circ\mathrm C\)</span>, na izolaci o <span class="math notranslate nohighlight">\(\displaystyle qR_2\approx 19{,}0\,^\circ\mathrm C\)</span>. Na rozhraní je tedy asi <span class="math notranslate nohighlight">\(\displaystyle 19\,^\circ\mathrm C\)</span>.</p>
+<figure class="align-default" id="id6">
+<img alt="../_images/stena.png" src="../_images/stena.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.6 </span><span class="caption-text">Teplota ve stěně v ustáleném stavu. Tok je v obou vrstvách stejný. V izolaci je proto spád teploty strmější, protože má menší vodivost.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Celý odpor stěny určuje téměř jen izolace. Dvakrát silnější dřevo by tok snížilo o necelých <span class="math notranslate nohighlight">\(\displaystyle 5\,\%\)</span>, dvakrát silnější izolace skoro na polovinu.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Pořadí vrstev otočíme. Změní se tok tepla? Změní se teplota na rozhraní?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Součet odporů se nezmění, a proto se nezmění ani tok. Teplota na rozhraní se však změní výrazně. Na izolaci, která je teď na teplé straně, klesne o <span class="math notranslate nohighlight">\(\displaystyle 19\,^\circ\mathrm C\)</span> a na rozhraní bude jen asi <span class="math notranslate nohighlight">\(\displaystyle 1\,^\circ\mathrm C\)</span>. Dřevo by bylo celé v chladu a mohla by na něm kondenzovat vlhkost. Proto na pořadí vrstev záleží.</p>
+</div>
+</section>
+<section id="kdyz-se-teplota-meni-bilance">
+<h2><span class="section-number">11.3. </span>Když se teplota mění: bilance<a class="headerlink" href="#kdyz-se-teplota-meni-bilance" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/22F5frFRI60">Minivideo</a> </div>
+<div class="proof remark admonition" id="remark-6">
+<p class="admonition-title" id="remark-6"><span class="caption-number">Poznámka </span> (Poznámka)</p>
+<section class="remark-content" id="proof-content">
+<p>Potřebujeme fyzikální zákony řídící vedení tepla.  Bez nich matematika
+model vedení tepla nemá jak naformulovat. Tyto zákony je potřeba matematice dodat „zvenku“, z aplikované vědy. Tou je v tomto případě fyzika, jindy může být biologie nebo geologie. Jakmile jsou potřebné zákony a případně materiálové vztahy k dispozici, stává se problém čistě matematickým a fyzika přijde ke slovu při závěrečné interpretaci. Použijeme následující fyzikální fakta.</p>
+<ul class="simple">
+<li><p>Rozdílem teplot je způsoben tok tepla. Velikost toku tepla je úměrná
+teplotnímu rozdílu a teplo teče z místa s větší teplotou do místa s menší teplotou.</p></li>
+<li><p>Teplota se zvyšuje dodáním tepla. Změna teploty je úměrná dodanému teplu.</p></li>
+</ul>
+</section>
+</div><p>Při zahřívání se tok od místa k místu liší. Pokud do daného místa přitéká teplo stejnou rychlostí jako odtéká, teplota se nemění a dané místo se ani neohřívá ani neochlazuje. Jinak si to můžeme představit tak, že z tepla, které do daného místa přiteče, se část „oddělí“ a přispěje k navýšení teploty a zbytek teče dál. Sledujme úsek dílce, do kterého zleva vtéká <span class="math notranslate nohighlight">\(\displaystyle 10\)</span> joulů za sekundu a zprava odtéká jen <span class="math notranslate nohighlight">\(\displaystyle 8\)</span> joulů. Rozdíl, tedy <span class="math notranslate nohighlight">\(\displaystyle 2\)</span> jouly za sekundu, v úseku zůstává a materiál se ohřívá.</p>
+<blockquote>
+<div><p>Kolik do místa přiteče a neodteče, to v něm zůstane.</p>
+</div></blockquote>
+<div class="obtekat"><figure><a href="https://umr.mendelu.cz/marik/manim/Heat" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/Heat.jpg"></a><figcaption>Rovnice vedení tepla. Animace jak se chová teplo při jednorozměrném transportu a odvození rovnice vedení tepla. <a href="https://um.mendelu.cz/marik/manim/Heat" class=but-prez target=_blank>Otevřít prezentaci</a> <a href="https:\\youtu.be/1tbe5YUvoqg" class=but-video target=_blank>Spustit video</a></figcaption></figure></div>
+<p>Mluvíme o teple, ale jako mechanický model si můžeme představit proudění tekutiny (pro jednoduchou představu) nebo proudění vlhkosti (pro odvození rovnice difuze namísto rovnice vedení tepla).</p>
+<p>Teplota je funkcí dvou proměnných, polohy a času, a proto má dvě parciální derivace. Každá odpovídá na jinou otázku.</p>
+<ul class="simple">
+<li><p>Je-li například parciální derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial t}\)</span> rovna <span class="math notranslate nohighlight">\(\displaystyle 2\,^\circ\mathrm C/\mathrm{min}\)</span>, znamená to, že v daném místě roste teplota v čase rychlostí dva stupně Celsia za minutu. Záporná hodnota znamená, že teplota v tomto místě klesá.</p></li>
+<li><p>Je-li parciální derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial x}\)</span> rovna <span class="math notranslate nohighlight">\(\displaystyle 2\,^\circ\mathrm C/\mathrm{cm}\)</span>, znamená to, že v daném místě roste teplota ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> tak, že na každém centimetru naroste o dva stupně Celsia. Záporná hodnota znamená, že teplota ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> klesá. Teplo potom teče ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a tok <span class="math notranslate nohighlight">\(\displaystyle q=-\lambda\frac{\partial T}{\partial x}\)</span> je kladný.</p></li>
+</ul>
+<p>Přepíšeme teď bilanci do derivací. Derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial q}{\partial x}\)</span> říká, jak tok podél osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> zesiluje. Materiálu přibývá teplo tam, kde tok <em>slábne</em>, tedy rychlostí <span class="math notranslate nohighlight">\(\displaystyle -\frac{\partial q}{\partial x}\)</span>. Rychlost ohřívání <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial t}\)</span> je této hodnotě úměrná. Na ohřátí jednotkového objemu o jeden stupeň je třeba teplo <span class="math notranslate nohighlight">\(\displaystyle \varrho c\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle \varrho\)</span> je hustota a <span class="math notranslate nohighlight">\(\displaystyle c\)</span> měrná tepelná kapacita. Dostáváme
+<div class="math notranslate nohighlight">
+\[\varrho c\frac{\partial T}{\partial t}=-\frac{\partial q}{\partial x}.\]</div>
+
+Dosadíme Fourierův zákon <span class="math notranslate nohighlight">\(\displaystyle q=-\lambda\frac{\partial T}{\partial x}\)</span> a oba zápory se zruší. Výsledkem je <strong>rovnice vedení tepla</strong></p>
+<div class="math notranslate nohighlight" id="equation-vp-teplo1d">
+<span class="eqno">(11.1)<a class="headerlink" href="#equation-vp-teplo1d" title="Link to this equation">#</a></span>\[\varrho c\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(\lambda\frac{\partial T}{\partial x}\right).\]</div>
+<p>V odvození vidíme, že rovnice vedení tepla je vlastně
+bilance toku tepla. Hodnota o kolik se v daném místě snižuje tok tepla
+udává, kolik tepla se v daném místě spotřebovalo. Tato spotřeba tepla
+se projeví zvýšením teploty v daném bodě.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Část rovnice vedení tepla</p></th>
+<th class="head text-left"><p>Slovní interpretace</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \color{red}\displaystyle\frac{\partial T}{\partial t}\)</span></p></td>
+<td class="text-left"><p>Rychlost s jakou roste v daném místě teplota jako funkce času.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \displaystyle\frac{\partial T}{\partial x}\)</span></p></td>
+<td class="text-left"><p>Rychlost s jakou roste v daném okamžiku teplota podél tyče.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \displaystyle-\frac{\partial T}{\partial x}\)</span></p></td>
+<td class="text-left"><p>Rychlost s jakou klesá v daném okamžiku teplota podél tyče. Záporně  vzatá rychlost růstu.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \displaystyle-\lambda\frac{\partial T}{\partial x}\)</span></p></td>
+<td class="text-left"><p>Tok tepla. Podle Fourierova zákona je úměrný rychlosti s jakou klesá teplota.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \displaystyle\frac{\partial}{\partial x}\left(-\lambda\frac{\partial T}{\partial x}\right)\)</span></p></td>
+<td class="text-left"><p>Rychlost s jakou roste tok tepla podél tyče.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \displaystyle-\frac{\partial}{\partial x}\left(-\lambda\frac{\partial T}{\partial x}\right)\)</span></p></td>
+<td class="text-left"><p>Rychlost s jakou klesá tok tepla podél tyče. Toto teplo zůstává v daném místě tyče a projeví se nárůstem teploty v tomto místě.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \color{red}\displaystyle\frac{\partial}{\partial x}\left(\lambda\frac{\partial T}{\partial x}\right)\)</span></p></td>
+<td class="text-left"><p>Upravený výraz z předchozího řádku. Rychlost s jakou klesá tok tepla podél tyče.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Rovnice vedení tepla</p></td>
+<td class="text-left"><p>Červené výrazy jsou si úměrné.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='obtekat'>
+<figure class="align-default" id="id7">
+<img alt="../_images/domek.png" src="../_images/domek.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.7 </span><span class="caption-text">Jednorozměrná je například úloha, kde tok v jednom směru je dominantní a toky jiným směrem zanedbatelné. Například okno nebo stěna domu. Zdroj: Cengel, Ghajar: Heat and Mass Transfer.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id8">
+<img alt="../_images/octave.png" src="../_images/octave.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.8 </span><span class="caption-text">Ukázka možného výstupu z rovnice vedení tepla. Vodorovně je poloha v tyči, svisle čas, barva označuje teplotu. Dole je počáteční stav, nulová teplota podél celé tyče. Po ohřátí pravého konce na 100 stupňů a udržování levého konce na nulové teplotě se postupně nastolí rovnováha s lineárním teplotním profilem (teplota rovnoměrně roste doprava). Časový průběh toho, jak se od pravého konce postupně ohřívají jednotlivé části tyče, získáme řešením rovnice vedení tepla. Teplotní profily pro jednotlivé časy získáme na vodorovných řezech v obrázku. Vývoj teploty v pevně sledovaných bodech získáme na svislých řezech.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<div class="proof remark admonition" id="remark-7">
+<p class="admonition-title" id="remark-7"><span class="caption-number">Poznámka </span></p>
+<section class="remark-content" id="proof-content">
+<p>Vyřešit rovnici vedení tepla je bohužel možné jenom v poměrně speciálních případech, které jsou z praktického hlediska málo významné. Existuje však řada numerických metod jak tuto rovnici vyřešit přibližnými metodami. Tato rovnice je potom „schována“ například v softwarech umožňujících vizualizovat tepelné namáhání v okolí kritických prvků staveb, jako jsou okna. Všimněte si univerzálnosti této rovnice. Stejná rovnice, jakou můžeme použít pro posouzení teplotního komfortu ve stavbě, dokáže modelovat například vliv stromu na tepelnou pohodu v městském prostředí nebo prostup tepla do dřeva při jeho tepelné modifikaci.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-8">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.6 </span> (Rovnice vedení tepla v 1D krok za krokem)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Studujme vedení tepla v jednorozměrné tyči. Teplota je funkcí dvou
+proměnných, polohy a času. Tedy <span class="math notranslate nohighlight">\(\displaystyle T=T(t,x).\)</span> Parciální derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial t}\)</span> udává jak rychle (například ve stupních Celsia za hodinu) roste v daném místě teplota. V různých částech tyče může být tato veličina jiná a vždy se vztahuje k danému bodu. Přirozeně se mění i v čase, například  v prostředí s konstantní teplotou postupně systém dospěje do stavu se stacionárním rozložením teploty, kdy teplota v žádném místě ani neroste ani neklesá a parciální derivace podle času je nulová. Derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial x}\)</span> udává jak prudce (například ve stupních Celsia na centimetr) roste teplota ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span>.</p>
+<p>V dalším už nastupuje matematický popis a ve vhodných chvílích vždy
+použijeme výše uvedené fyzikální zákony. Mluvíme o teple, ale jako
+mechanický model si můžeme představit proudění tekutiny (pro
+jednoduchou představu) nebo proudění vlhkosti (pro odvození rovnice
+difuze namísto rovnice vedení tepla). Budeme uvažovat libovolné místo materiálu a budeme matematicky vyjadřovat děje, které přispívají ke změně teploty.</p>
+<ul class="simple">
+<li><p>Rychlost s jakou v daném místě roste teplota (v čase) je <div class="math notranslate nohighlight">
+\[\frac{\partial T}{\partial t}\]</div>
+ a měříme ji například ve stupních Celsia za minutu. Tato rychlost je úměrná rychlosti s jakou do daného místa dodáváme teplo. Proto v dalším budeme hledat rychlost dodávání tepla do daného místa a poté se sem vrátíme a dáme tuto rychlost do souvislosti s rychlostí růstu teploty.</p>
+<ul>
+<li><p>Je-li například parciální derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial t}\)</span> rovna <span class="math notranslate nohighlight">\(\displaystyle 2^{\circ}\mathrm{C}/\mathrm{min}\)</span>, znamená to, že v daném místě roste teplota v čase rychlostí dva stupně Celsia za minutu.</p></li>
+<li><p>Pokud je parciální derivace záporná a rovna například hodnotě <span class="math notranslate nohighlight">\(\displaystyle -2^{\circ}\mathrm{C}/\mathrm{min}\)</span>, znamená to, že teplota v tomto místě klesá rychlostí dva stupně Celsia za minutu.</p></li>
+</ul>
+</li>
+<li><p>Rychlost s jakou v daném místě roste teplota jako funkce polohy je <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial x}\)</span> a měříme ji například ve stupních Celsia na centimetr.</p>
+<ul>
+<li><p>Je-li například parciální derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial x}\)</span> rovna <span class="math notranslate nohighlight">\(\displaystyle 2^{\circ}\mathrm{C}/\mathrm{cm}\)</span>, znamená to, že v daném místě roste teplota ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> tak, že na každém centimetru naroste o dva stupně Celsia.</p></li>
+<li><p>Pokud je parciální derivace záporná a rovna například hodnotě <span class="math notranslate nohighlight">\(\displaystyle -2^{\circ}\mathrm{C}/\mathrm{cm}\)</span>, znamená to, že ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> teplota klesá a na každém centimetru klesne o dva stupně Celsia.</p></li>
+</ul>
+</li>
+<li><p>Pro přepočet nerovnoměrného rozložení teploty na tok tepla nás zajímá nikoliv jak teplota v prostoru roste, ale jak klesá. Proto musíme vzít derivaci podle prostorové proměnné záporně, abychom dostali pokles teploty. Tento pokles vynásobíme konstantou, která převede spád teploty na tok tepla. Tuto konstantu označíme <span class="math notranslate nohighlight">\(\displaystyle k\)</span> (nazývá se součinitel tepelné vodivosti a dodá nám ji fyzika, přesněji Fourierův zákon) a tok tepla <span class="math notranslate nohighlight">\(\displaystyle q\)</span> ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je <div class="math notranslate nohighlight">
+\[q=-k\frac{\partial T}{\partial x}.\]</div>
+ To je veličina, která udává, kolik joulů tepla proteče průřezem za jednotku času.</p>
+<ul>
+<li><p>Je-li <span class="math notranslate nohighlight">\(\displaystyle q\)</span> rovno <span class="math notranslate nohighlight">\(\displaystyle 7\,\mathrm{J}/\mathrm{min}\)</span> znamená to, že průřezem proteče ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> sedm joulů za minutu.</p></li>
+<li><p>Je-li <span class="math notranslate nohighlight">\(\displaystyle q\)</span> záporné a rovno <span class="math notranslate nohighlight">\(\displaystyle -7\,\mathrm{J}/\mathrm{min}\)</span>, znamená to, že sedm joulů za minutu proteče v daném místě proti směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span>.</p></li>
+</ul>
+</li>
+<li><p>Pokud do daného místa přitéká teplo stejnou rychlostí jako odtéká, teplota se nemění a dané místo se ani neohřívá ani neochlazuje. Intenzita ochlazování je dána bilancí mezi přítokem a odtokem. Pro zjištění, kolik tepla se z toku „oddělí“ a způsobí v daném místě navýšení teploty potřebujeme vědět, jak rychle v daném místě tok klesá jako funkce proměnné <span class="math notranslate nohighlight">\(\displaystyle x\)</span>. Nárůst určíme derivací podle <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a pokles z nárůstu uděláme změnou znaménka. Pokles toku tepla je tedy <div class="math notranslate nohighlight">
+\[-\frac{\partial q}{\partial x}= -\frac{\partial }{\partial x}\left(-k\frac{\partial T}{\partial x}\right)= \frac{\partial }{\partial x}\left(k\frac{\partial T}{\partial x}\right).
+\]</div>
+</p>
+<ul>
+<li><p>Například pokles <span class="math notranslate nohighlight">\(\displaystyle -\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})\)</span> toku <span class="math notranslate nohighlight">\(\displaystyle q=10\,\mathrm{J}/\mathrm{min}\)</span> znamená, že o centimetr dál ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu.</p></li>
+<li><p>Stejný pokles u toku <span class="math notranslate nohighlight">\(\displaystyle q=-10\,\mathrm{J}/\mathrm{min}\)</span> znamená, že v daném místě proteče směrem doleva deset joulů za minutu, ale o centimetr více vpravo je o <span class="math notranslate nohighlight">\(\displaystyle 2\)</span> méně, tj. <span class="math notranslate nohighlight">\(\displaystyle -10-2=-12\)</span> a směrem doleva teče dvanáct joulů za minutu.</p></li>
+<li><p>V obou případech intenzita toku klesá podél tohoto toku. Tok slábne.</p></li>
+</ul>
+</li>
+<li><p>Pokles toku vypočtený v předchozím bodě je úměrný rychlosti růstu teploty. Příslušné konstanty úměrnosti dodá fyzika a platí
+<div class="math notranslate nohighlight">
+\[\frac{\partial}{\partial x}\left(k\frac{\partial T}{\partial x}\right)=\rho c\frac{\partial T}{\partial t},\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle c\)</span> je měrná tepelná kapacita a <span class="math notranslate nohighlight">\(\displaystyle \rho\)</span> je hustota. (V tomto případě je hustota vztažena ne k jednotce objemu, jak jsme zvyklí, ale k jednotce délky. Jedná se tedy o lineární hustotu, tj. v gramech na centimetr. Měrná tepelná kapacita je jako obvykle vztažena k jednotce hmotnosti.)</p>
+<ul>
+<li><p>Například pokles <span class="math notranslate nohighlight">\(\displaystyle -\frac{\partial q}{\partial x}=2\,\mathrm{J}/(\mathrm{min}\,\mathrm{cm})\)</span> toku <span class="math notranslate nohighlight">\(\displaystyle q=10\,\mathrm{J}/\mathrm{min}\)</span> znamená, že o centimetr dál ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> proteče průřezem směrem doprava už nikoliv deset, ale pouze osm joulů za minutu. Tedy každou minutu se v jednom centimetru délky od toku „odpojí“ energie o velikosti dva jouly a ta se „uloží“ do materiálu. Navenek se to projeví ohřevem, přičemž hrají roli fyzikální vlastnosti materiálu.</p></li>
+</ul>
+</li>
+<li><p>Rovnice odvozená v předchozím kroku se nazývá <strong>rovnice vedení tepla</strong> a dokáže modelovat například prostup tepla stěnou domu. Tato rovnice zachycuje matematicky to, jak funguje vedení tepla.</p></li>
+</ul>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-9">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.7 </span> (Transportní jevy podrobněji)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id9">
+<img alt="../_images/3d_pole.png" src="../_images/3d_pole.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.9 </span><span class="caption-text">Pro popis proudění je vhodné vektorové pole. Zde je ve 3D a vykreslené v náhodných bodech v prostoru.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Pochopení a modelování transportních dějů je
+důležité pro většinu technických oborů. Podstata těchto dějů je často
+odlišná, přesto mají navenek podobné chování a tím je umožněn
+jednotný přístup při matematickém modelování.</p>
+<p>Příklady veličin podléhajících transportním dějům</p>
+<ul class="simple">
+<li><p>povrchová voda</p></li>
+<li><p>podzemní voda</p></li>
+<li><p>teplo</p></li>
+<li><p>voda ve dřevě</p></li>
+</ul>
+<p>Obecná bilance veličiny, která má zdroje a spotřebiče a je přenášena tokem vypadá následovně.</p>
+<ul class="simple">
+<li><p>Existuje veličina, spojitě rozložená v prostoru, charakterizující stav systému. Tuto veličinu budeme nazývat
+<em>stavovou veličinou</em> a její hustotu označíme <span class="math notranslate nohighlight">\(\displaystyle u\)</span>.</p></li>
+<li><p>Stavová veličina se může v prostoru přemisťovat <em>tokem</em> <span class="math notranslate nohighlight">\(\displaystyle \vec
+  \jmath\)</span>.</p></li>
+<li><p>Stavová veličina může vznikat a zanikat.
+<em>Zdroje</em> i <em>spotřebiče</em> budeme
+uvažovat společně a jejich vydatnost rozlišíme
+znaménkem: spotřebiče budou zdroje se zápornou vydatností. Celkovou vydatnost zdrojů a spotřebičů v daném místě, tj.
+množství veličiny vygenerované na jednotku objemu (nebo plochy,
+nebo délky, podle počtu dimenzí v úloze) za jednotku času,
+označíme <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span>.</p></li>
+</ul>
+<p>Zákon zachování (se zohledněním toku a zdrojů) je vlastně celková
+bilance stavové veličiny. Přirozeným jazykem je možno tuto bilanci
+formulovat následovně.</p>
+<blockquote>
+<div><p>Přírůstek množství veličiny je součtem přírůstku ze zdrojů a přírůstku způsobeného tokem.</p>
+</div></blockquote>
+<p>Toto je jednoduchý, ale přitom neuvěřitelně silný nástroj, který
+umožní popsat řadu zcela odlišných dějů. Pro použití v matematickém
+modelu ale musíme jednotlivé pojmy kvantifikovat. Měřit rychlost, s
+jakou se mění množství veličiny v daném místě umíme pomocí derivace
+podle času. Měřit změny v toku přenášejícím sledovanou veličinu jsme
+se naučili jako jednu z aplikací parciálních derivací: jedná se o
+záporně vzatou derivaci podle prostorové proměnné vynásobenou
+fyzikální materiálovou konstantou. Ještě se musíme naučit měřit intenzitu toku a její změny ve dvou nebo třech dimenzích.</p>
+</section>
+</div></section>
+<section id="divergence">
+<h2><span class="section-number">11.4. </span>Divergence<a class="headerlink" href="#divergence" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/wrYpaPerg3M">Minivideo</a> </div>
+<p>V desce nebo v hranolu teče teplo více směry najednou. Zesílení toku musíme sečíst přes všechny směry. Pro tok <span class="math notranslate nohighlight">\(\displaystyle \vec q=(P,Q,R)\)</span> přispívá směr <span class="math notranslate nohighlight">\(\displaystyle x\)</span> hodnotou <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial P}{\partial x}\)</span>, směr <span class="math notranslate nohighlight">\(\displaystyle y\)</span> hodnotou <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial Q}{\partial y}\)</span> a směr <span class="math notranslate nohighlight">\(\displaystyle z\)</span> hodnotou <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial R}{\partial z}\)</span>.</p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id10">
+<img alt="../_images/divergence.png" src="../_images/divergence.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.10 </span><span class="caption-text">Divergence a tok pole <span class="math notranslate nohighlight">\(\displaystyle \vec q=(0,Q, R)\)</span> tělesem nenulového objemu. Tok je zobrazen vždy ve středu stěny. Červené vektory vstupují do krychle a příslušné toky se počítají záporně. Modré vystupují ven a počítají se kladně. V tomto případě je celková bilance kladná, z objemu více vyteče, než vteče dovnitř. Divergence je kladná. Pokud v krychli množství veličiny neubývá, musí tam být zdroj této veličiny.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<div class="proof definition admonition" id="definition-10">
+<p class="admonition-title" id="definition-10"><span class="caption-number">Definice </span> (Divergence)</p>
+<section class="definition-content" id="proof-content">
+<p><em>Divergence</em> vektorového pole <span class="math notranslate nohighlight">\(\displaystyle \vec F\)</span> v daném bodě je převis toku vektorového pole z tohoto místa nad tokem do tohoto místa. Tento tok se počítá přes hranici infinitezimálně malého referenčního tělesa a je vztažený na jednotku objemu. Divergenci vektorového pole <span class="math notranslate nohighlight">\(\displaystyle \vec F\)</span> označujeme <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot\vec F\)</span> nebo <span class="math notranslate nohighlight">\(\displaystyle \mathop{\mathrm{div}} \vec F\)</span>.</p>
+</section>
+</div><div class="proof theorem admonition" id="theorem-11">
+<p class="admonition-title" id="theorem-11"><span class="caption-number">Věta </span> (Výpočet divergence)</p>
+<section class="theorem-content" id="proof-content">
+<p>Pro vektorovou funkci <div class="math notranslate nohighlight">
+\[\vec F=(P,Q,R)=P\vec i + Q\vec j + R\vec k,\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle P\)</span>, <span class="math notranslate nohighlight">\(\displaystyle Q\)</span> a <span class="math notranslate nohighlight">\(\displaystyle R\)</span> jsou funkce tří proměnných <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a <span class="math notranslate nohighlight">\(\displaystyle z\)</span> vypočteme divergenci vztahem 	  <div class="math notranslate nohighlight">
+\[\nabla\cdot\vec F=\mathop{\mathrm{div}}\vec F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}.\]</div>
+
+Pro vektorovou funkci dvou proměnných vypočteme divergenci analogicky, pouze chybí třetí člen.</p>
+</section>
+</div><p>Divergence je číslo přiřazené každému místu. Je-li kladná, z místa více vytéká, než do něj vtéká. Je-li záporná, je tomu naopak. Jestli se v případě nerovnováhy v daném místě může proudící veličina tvořit nebo spotřebovávat nebo akumulovat nebo jestli v daném místě může ubývat z tohoto rozboru nezjistíme. Záleží na charakteru proudící veličiny a na okolnostech s tímto prouděním spojených. Tuto informaci nám pro další popis musí dodat externí věda, například fyzika nebo nauka o materiálu.</p>
+<div class="proof remark admonition" id="remark-12">
+<p class="admonition-title" id="remark-12"><span class="caption-number">Poznámka </span> (Fyzikální interpretace divergence)</p>
+<section class="remark-content" id="proof-content">
+<p>Vektorové pole používáme k modelování toku veličin, které nás zajímají (teplo v materiálu, tekutina nebo chemická látka v materiálu, voda nebo plyn v půdě a podobně). Divergence vektorového pole udává tok z jednotkového objemu látky v daném místě. Udává, jestli v daném místě a čase tok nabývá na intenzitě (kladná divergence) nebo ustává (záporná divergence). Tento efekt může být způsoben tím, že veličina přenášená tímto polem se v daném místě buď kumuluje, nebo ubývá a také tím, že daná veličina v bodě může vznikat nebo zanikat.</p>
+</section>
+</div><div class="proof remark admonition" id="remark-13">
+<p class="admonition-title" id="remark-13"><span class="caption-number">Poznámka </span> (Fyzikální interpretace divergence v měřitelných pojmech)</p>
+<section class="remark-content" id="proof-content">
+<p>Protože tok přes hranici umíme měřit u těles, představíme si okolo bodu který nás zajímá, těleso. Například kouli nebo krychli. Poté určíme tok přes hranici. Tok hranicí ven počítáme kladně a dovnitř záporně. Celkový tok hranicí určíme jako součet přes všechny části hranice. Podíl celkového toku přes hranici tělesa a objemu tohoto tělesa je odhad pro divergenci v daném bodě.</p>
+</section>
+</div><p>Pokud se v daném místě množství veličiny nemění s časem, tj. žádná veličina se tam neakumuluje ani neubývá, mluvíme o stacionárním proudění a stacionárním poli. Situace se zjednoduší, protože potom divergence souvisí jenom s přítomností zdrojů a spotřebičů.</p>
+<div class="proof remark admonition" id="remark-14">
+<p class="admonition-title" id="remark-14"><span class="caption-number">Poznámka </span> (Praktická interpretace divergence stacionárního pole)</p>
+<section class="remark-content" id="proof-content">
+<p>Pokud při ustáleném proudění je v některém místě divergence kladná, znamená to, že v tomto místě musí být zdroj této veličiny. Pokud je záporná, je v daném místě spotřebič. Pro pohodlí při popisu toku bereme spotřebiče jako záporné zdroje. Vektorové pole, jehož divergence je rovna nule, se nazývá <strong>nezřídlové pole</strong>. To proto, že pokud toto pole popisuje ustálený tok, tak se jedná o tok v prostředí bez zdrojů a spotřebičů.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-15">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.8 </span> (Divergence podrobněji)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Budeme sledovat tok vektorového pole a bude nás zajímat, o kolik se tok v daném místě mění.</p>
+<ul class="simple">
+<li><p>Pro jednoduchost rozdělíme tok na tři nezávislé části ve směru jednotlivých os a vztáhneme vše k jednotkám času a průřezu, tj. budeme uvažovat hustotu toku nějaké fyzikální veličiny.</p></li>
+<li><p>Je-li tato hustota toku popsána vektorovým polem  <span class="math notranslate nohighlight">\(\displaystyle \vec q=(P,Q,R)\)</span> v jednotkách kilogram na metr čtvereční za sekundu, znamená to, že kolmým průřezem jednotkového obsahu projde za jednotku času <span class="math notranslate nohighlight">\(\displaystyle P\)</span> kilogramů sledované látky, jejíž tok popisujeme. Často se pracuje i s objemovým tokem, kdy množství neměříme v kilogramech ale v metrech krychlových a například při ustáleném proudění v trubici (hydrodynamika) je tok roven vektoru rychlosti a při proudění porézním materiálem (proudění podzemní vody) je roven filtrační rychlosti.</p></li>
+<li><p>Derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial P}{\partial x}\)</span> udává, o kolik studovaný tok v daném místě vzroste ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a tento nárůst je vztažený na jednotku délky.</p></li>
+<li><p>Ve směru osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span> máme tok vyjádřený veličinou <span class="math notranslate nohighlight">\(\displaystyle Q\)</span> a proto nás podobně zajímá <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial Q}{\partial y}\)</span>.</p></li>
+<li><p>Analogicky <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial R}{\partial z}\)</span>.</p></li>
+<li><p>Celková změna toku bude součtem všech tří příspěvků. Pokud je kladná, znamená to, že z daného místa více veličiny vytéká, než kolik teče dovnitř. Pokud je záporná, je tomu naopak.</p></li>
+<li><p>Při preciznější argumentaci dávající do souvislosti parciální derivace jednotlivých komponent toku s tím, co se reálně s vektorovým polem děje, je nutné si pomoci stejně jako u derivací, tj. uvažovat ne dané místo, ale jistý konečně velký objem (viz obrázek), vztáhnout dané veličiny na jednotku objemu a rozměry tohoto objemu limitně stáhnout k nule. Toto však již přesahuje ambice v našem kurzu a jedná se o formalismus, kterému se vyhneme přímým představením hotového výsledku.</p></li>
+</ul>
+<p>Výše uvedenými úvahami je motivována následující definice a věta. (Definice je maličko nepřesná, protože nemáme nástroje pro pečlivější formulaci.)</p>
+<p>Divergence je lokální veličina. Udává informaci o daném bodě. Pro měření však je nutné mít konečný objem a pro stanovení toku konečně velkou hranici. Vzájemný vztah mezi lokální veličinou a konečným objemem je založený na předpokladu, že podmínky se nemění skokem a okolí každého bodu jsou nepříliš odlišné od podmínek v okolních bodech.</p>
+<p>Přesnou divergenci získáme postupem uvedeným výše v poznámce o interpretaci divergence v měřitelných pojmech, pokud limitním přechodem stáhneme rozměry tělesa k nule.</p>
+<p>Ze střední školy z fyziky umíme modelovat vektorové pole
+pomocí siločar. Siločáry nezřídlového pole nikde nezačínají ani
+nekončí. Jsou to například uzavřené křivky nebo křivky odcházející do nekonečna.
+Například stacionární magnetické pole je
+nezřídlové. Absence zdrojů magnetického pole se projevuje tak, že rozříznutím tyčového magnetu vzniknou dva menší plnohodnotné magnety. Nevznikne samostatný jižní pól a samostatný severní pól magnetu. To je rozdíl oproti poli elektrickému, kdy rozdělením tyče s opačně nabitými konci vznikne jedna kladně nabitá a jedna záporně nabitá tyč poloviční délky.</p>
+</section>
+</div><section id="vypocet-gradientu-a-divergence">
+<h3><span class="section-number">11.4.1. </span>Výpočet gradientu a divergence<a class="headerlink" href="#vypocet-gradientu-a-divergence" title="Link to this heading">#</a></h3>
+<div class="Ylink">  <a href="https://youtu.be/UzT_PDj5ukY">Minivideo</a> </div>
+<p><strong>Příklad.</strong> Teplota v desce je <span class="math notranslate nohighlight">\(\displaystyle T(x,y)=60-x^2-2y^2\)</span> a materiál je izotropní s vodivostí <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span>. Pro jednoduchost počítáme bez jednotek. Určete tok tepla, jeho divergenci a rozhodněte, zda se deska ohřívá, nebo chladne. Zdroje tepla v ní nejsou.</p>
+<p><strong>Řešení.</strong> Postupujeme ve třech krocích.</p>
+<ol class="arabic simple">
+<li><p>Gradient sestavíme z parciálních derivací,
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla T=\begin{pmatrix}\frac{\partial T}{\partial x}\\[2pt]\frac{\partial T}{\partial y}\end{pmatrix}=\begin{pmatrix}-2x\\-4y\end{pmatrix}.\end{split}\]</div>
+</p></li>
+<li><p>Tok je záporný gradient vynásobený vodivostí,
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec q=-\lambda\nabla T=\begin{pmatrix}2\lambda x\\4\lambda y\end{pmatrix}.\end{split}\]</div>
+
+Například v bodě <span class="math notranslate nohighlight">\(\displaystyle (1,2)\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \vec q=\lambda\,(2,8)^T\)</span>. Teplo teče od středu ven, protože uprostřed je deska nejteplejší.</p></li>
+<li><p>Divergence je
+<div class="math notranslate nohighlight">
+\[\nabla\cdot\vec q=\frac{\partial}{\partial x}(2\lambda x)+\frac{\partial}{\partial y}(4\lambda y)=2\lambda+4\lambda=6\lambda.\]</div>
+
+Je kladná. Z každého místa více tepla odtéká, než do něj přitéká, a deska proto chladne.</p></li>
+</ol>
+<p>Všimněte si pořadí operací. Gradient dělá z čísla vektor, divergence z vektoru opět číslo.</p>
+</section>
+</section>
+<section id="rovnice-kontinuity">
+<h2><span class="section-number">11.5. </span>Rovnice kontinuity<a class="headerlink" href="#rovnice-kontinuity" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/_iHeE-9DJrA">Minivideo</a> </div>
+<p>Bilanci teď zapíšeme obecně. Veličinu, kterou sledujeme, nazveme <em>stavová veličina</em> a její množství v jednotce objemu označíme <span class="math notranslate nohighlight">\(\displaystyle u\)</span>. Může se přemisťovat tokem <span class="math notranslate nohighlight">\(\displaystyle \vec\jmath\)</span> a může vznikat ve zdrojích s vydatností <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span>. Spotřebiče bereme jako záporné zdroje.</p>
+<blockquote>
+<div><p>Přírůstek množství veličiny je součtem přírůstku ze zdrojů a přírůstku způsobeného tokem.</p>
+</div></blockquote>
+<p>Je to matematické vyjádření základní „selské úvahy“, ale přitom neuvěřitelně silný nástroj, který umožní popsat řadu zcela odlišných dějů. Přírůstek způsobený tokem je zeslabení toku, tedy <span class="math notranslate nohighlight">\(\displaystyle -\nabla\cdot\vec\jmath\)</span>. Dostáváme <strong>rovnici kontinuity</strong></p>
+<div class="math notranslate nohighlight" id="equation-vp-kontinuita">
+<span class="eqno">(11.2)<a class="headerlink" href="#equation-vp-kontinuita" title="Link to this equation">#</a></span>\[\underbrace{\frac{\partial u}{\partial t}}_{\text{přírůstek}}=\underbrace{\ \sigma\ }_{\text{zdroje}}\ \underbrace{-\nabla\cdot\vec\jmath}_{\text{zeslabení toku}}.\]</div>
+<div class="proof remark admonition" id="remark-16">
+<p class="admonition-title" id="remark-16"><span class="caption-number">Poznámka </span> (Fyzikální interpretace členů rovnice kontinuity)</p>
+<section class="remark-content" id="proof-content">
+<ul class="simple">
+<li><p>Člen <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}\)</span> udává, jak rychle roste hustota stavové veličiny <span class="math notranslate nohighlight">\(\displaystyle u\)</span> v daném místě a čase.</p></li>
+<li><p>Člen <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span> udává vydatnost zdrojů stavové veličiny, přičemž spotřebiče jsou uvažovány jako zdroje záporné vydatnosti. Tento člen tedy udává, kolik stavové veličiny v tomto místě vzniká v jednotkovém objemu za jednotku času.</p></li>
+<li><p>Člen <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot \vec \jmath\)</span> udává v daném bodě změnu ve velikosti proudění přenášejícího stavovou veličinu. Přesněji, udává, o kolik více veličiny z daného místa vyteče ve srovnání s množstvím veličiny, které do tohoto místa vteče. Jinak řečeno, udává, o kolik zesílí v daném místě tok <span class="math notranslate nohighlight">\(\displaystyle \vec \jmath\)</span>. My potřebujeme mít zachyceno zeslabení (množství které chybí v toku se „použije“ na akumulaci veličiny v daném místě) a proto uvažujeme záporně vzatou divergenci, tj. <span class="math notranslate nohighlight">\(\displaystyle -\nabla\cdot \vec \jmath\)</span>.</p></li>
+<li><p>Pokud zdroje stavové veličiny neexistují, jedná se o <em>bezzdrojovou rovnici</em> a klademe <span class="math notranslate nohighlight">\(\displaystyle \sigma=0\)</span>.</p></li>
+<li><p>Pokud studujeme systém v ustáleném stavu, kdy se stavová veličina nemění v čase, je člen <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}\)</span> na levé straně nulový. V tomto případě mluvíme o <em>stacionárním stavu</em> a <em>stacionární rovnici kontinuity</em>. Stacionární rovnice kontinuity typicky popisuje systémy, které byly dostatečně dlouhou dobu ve stabilních podmínkách a dosáhly rovnovážného stavu.</p></li>
+<li><p>Viděli jsme, že za určitých podmínek mohou některé členy v rovnici kontinuity chybět. Naopak člen <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot \vec \jmath\)</span> charakterizující změny v toku je v rovnici kontinuity přítomen vždy. Bez něj by rovnice kontinuity ztratila smysl (resp. redukovala by se na triviální případ, kdy veličina v daném místě vzniká danou rychlostí a zůstává zde, tj. problém řešitelný čistě integrováním).</p></li>
+</ul>
+</section>
+</div><p>Rovnice nic neříká o materiálu. Je to čisté účetnictví a platí pro teplo, vlhkost i vzduch. Používáme ji všude tam, kde se nějaká veličina přemisťuje a přitom se zachovává nebo vzniká a zaniká známým způsobem.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Tepelná fólie pod deskou stolu dodává stále stejné teplo a teplota desky se už ustálila. Je divergence toku v místě fólie kladná, záporná, nebo nulová?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Kladná. V ustáleném stavu je <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}=0\)</span>, a proto <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot\vec\jmath=\sigma\)</span>. Zdroj je kladný a teplo z místa fólie odtéká. Kladná divergence tedy nemusí znamenat ochlazování. Ochlazování znamená jen tehdy, když v místě není zdroj.</p>
+</div>
+<div class="proof algorithm dropdown admonition" id="algorithm-17">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.9 </span> (Rovnice kontinuity podrobněji)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id11">
+<img alt="../_images/ucto.jpg" src="../_images/ucto.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.11 </span><span class="caption-text">Rovnice kontinuity je vlastně bilance zisků a ztrát pro danou stavovou veličinu v libovolném bodě. Zdroj: pixabay.com</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<ul class="simple">
+<li><p>Přírůstek stavové veličiny za jednotku času v jednotkovém objemu
+(nebo ploše, nebo délce, podle dimenzionality úlohy) je derivace
+hustoty <span class="math notranslate nohighlight">\(\displaystyle u\)</span> podle času.
+<div class="math notranslate nohighlight">
+\[\text{Přírůstek}=\frac{\partial u}{\partial t}\]</div>
+</p></li>
+<li><p>Přírůstek veličiny v jednotkovém objemu (nebo ploše, nebo délce) za
+jednotku času způsobený tokem <span class="math notranslate nohighlight">\(\displaystyle \vec \jmath\)</span> je záporně vzatá divergence
+vektorového pole <span class="math notranslate nohighlight">\(\displaystyle \vec \jmath\)</span>. Tento přírůstek je způsobený snížením
+toku, proto má předřazeno záporné znaménko.
+<div class="math notranslate nohighlight">
+\[    \text{
+     Přírůstek způsobený tokem
+}=-\nabla\cdot \vec \jmath\]</div>
+</p></li>
+</ul>
+<p>Matematickou formulací celkové bilance  je <strong>rovnice kontinuity</strong>.
+<div class="math notranslate nohighlight">
+\[
+      {\frac{\partial u}{\partial t}=\sigma -\nabla\cdot \vec \jmath}   \]</div>
+</p>
+<p>V matematice často rovnici kontinuity uvažujeme ve výše uvedeném tvaru.  Při
+praktickém použití většinou preferujeme názornou interpretaci
+jednotlivých veličin a proto se v rovnici mohou objevit další
+konstanty úměrnosti, které umožní sladit jednotky a fyzikální
+interpretaci členů. Někdy se naopak snažíme konstanty co nejvíce
+redukovat metodami transformace popsanými v přednášce o diferenciálních rovnicích. Proto volíme vhodné násobky veličin
+vystupujících v matematické formulaci tak, aby se co nejvíce konstant
+eliminovalo, případně shluklo do jediné veličiny. Zkušenosti ukazují,
+že je vhodné volit veličiny bezrozměrné. Například v publikaci
+P. Horáček, Fyzikální a mechanické vlastnosti dřeva I je zavedena
+<a class="reference external" href="https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180;lang=cz">bezrozměrná vlhkost, bezrozměrný čas a bezrozměrná
+vzdálenost</a>
+na straně 61 pro rovnici popisující difuzi a <a class="reference external" href="https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9182;lang=cz">charakteristická délka,
+Biotovo číslo (bezrozměrná tepelná vodivost) a bezrozměrná teplota,
+bezrozměrný čas a bezrozměrná
+vzdálenost</a>
+pro rovnici popisující vedení tepla na stranách 88 a 89.</p>
+<p>V této rovnici není zahrnut případ, kdy se veličina přenáší ještě i prouděním hmotného prostředí (konvekce).</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-18">
+<span id="pr-vektorove-pole-rovnice-melke-vody"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 11.10 </span> (Rovnice mělké vody)</p>
+<section class="algorithm-content" id="proof-content">
+<div class='obtekat'>
+
+<figure class="align-default" id="id12">
+<img alt="../_images/ricka.jpg" src="../_images/ricka.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.12 </span><span class="caption-text">Rovnici kontinuity známe ze středoškolské fyziky pro ustálené proudění. Naše obecnější formulace umí zachytit i nestacionární stav. Zdroj: pixabay.</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>Rovnici kontinuity můžeme použít pro popis vody v korytě. Úloha je jednodimenzionální a tok <span class="math notranslate nohighlight">\(\displaystyle Q\)</span> je skalární veličina. Divergence toku se díky jednodimenzionálnosti redukuje na derivaci podle prostorové proměnné <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial Q}{\partial x}\)</span>. Zachovávající se veličinou je množství vody. Hustota zachovávající se veličiny je množství vody na metr délky toku, tj. <em>průtočný průřez</em> <span class="math notranslate nohighlight">\(\displaystyle A\)</span> (obsah průřezu říčního toku  v daném místě). Zdroje zpravidla neuvažujeme, tj. <span class="math notranslate nohighlight">\(\displaystyle \sigma=0\)</span>. Rovnice kontinuity má potom tvar
+<div class="math notranslate nohighlight">
+\[
+      {\frac{\partial A}{\partial t}= - {\frac{\partial Q}{\partial x}}}
+\]</div>
+
+a je jednou ze Saint-Venantových rovnic, nazývaných též <em>rovnice mělké vody</em> (druhou z nich je pohybová rovnice vyjadřující zachování hybnosti). Tato rovnice se používá při popisu <em>proudění v korytě</em> nebo při modelování <em>vln tsunami</em>.</p>
+<p>V rovnici jsou dvě funkce, tok <span class="math notranslate nohighlight">\(\displaystyle Q\)</span> definující pohyb stavové veličiny a
+průřez <span class="math notranslate nohighlight">\(\displaystyle A\)</span> definující množství stavové veličiny. Někdy je vhodnější
+pracovat se stavovou veličinou <span class="math notranslate nohighlight">\(\displaystyle h\)</span> udávající výšku hladiny. Jak jsme
+zmínili v úvodní přednášce o derivacích, je derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm
+dA}{\mathrm d h}\)</span> rovna šířce hladiny. Abychom mohli celou rovnici
+převést na tvar pracující jenom se stavovou veličinou <span class="math notranslate nohighlight">\(\displaystyle h\)</span>, je nutné udělat
+nějaké dodatečné předpoklady, jako například pracovat s konkrétním
+tvarem koryta.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-19">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.11 </span> (Proudění tekutiny v mechanice kontinua)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id13">
+<img alt="../_images/med.jpg" src="../_images/med.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.13 </span><span class="caption-text">Rovnice mechaniky kontinua dokáží popsat i děje, které se odehrávají v tekutinách tekoucích jinak, než voda nebo ideální tekutina. Běžným příkladem je med, technicky významným například beton. Kromě rovnice kontinuity je nutné dodat ještě další fyzikální vztahy. Zdroj: pixabay.com.</span><a class="headerlink" href="#id13" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>V mechanice kontinua podobně jako u vedení tepla neuvažujeme zdroje. Stavovou veličinou je hustota <span class="math notranslate nohighlight">\(\displaystyle \rho\)</span>, která popisuje množství látky v daném místě. Tato látka je přenášena tokem, který je roven součinu rychlosti <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span> a hustoty <span class="math notranslate nohighlight">\(\displaystyle \rho\)</span>. Rovnice kontinuity popisující proudění dané rychlostí <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span> má poté tvar
+<div class="math notranslate nohighlight">
+\[\frac{\partial \rho}{\partial t} + \nabla\cdot (\rho \vec {u}) = 0.\]</div>
+</p>
+<p>Tato rovnice napsána pro vzduch je jednou z rovnic používaných při <a class="reference external" href="http://www-history.mcs.st-and.ac.uk/HistTopics/Weather_forecasts.html">modelování vývoje počasí</a></p>
+<p>Pro nestlačitelnou tekutinu je hustota konstantní, což eliminuje
+nestacionární člen a redukuje rovnici na <div class="math notranslate nohighlight">
+\[ \nabla\cdot\vec
+u =0.\]</div>
+ Důsledkem této rovnosti je zvýšení rychlosti molekul
+pohybující se nestlačitelné tekutiny při proudění místem s menším
+průřezem.</p>
+<p><a class="reference external" href="https://cs.wikipedia.org/wiki/Rovnice_kontinuity#Rovnice_kontinuity_ve_st%C5%99edo%C5%A1kolsk%C3%A9_fyzice">Středoškolský makroskopický tvar</a> jednorozměrné rovnice kontinuity pro proudění nestlačitelné tekutiny je <div class="math notranslate nohighlight">
+\[S u = \mathrm{konst}.\]</div>
+</p>
+</section>
+</div></section>
+<section id="difuzni-rovnice">
+<h2><span class="section-number">11.6. </span>Difuzní rovnice<a class="headerlink" href="#difuzni-rovnice" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/MH8IzenZZCo">Minivideo</a> </div>
+<p>Difuzní rovnice je rovnice kontinuity doplněná o konstitutivní zákon. Ten je matematickým vyjádřením pozorování, že větší nerovnosti se vyhlazují intenzivnějším tokem. Do bilance dosadíme <span class="math notranslate nohighlight">\(\displaystyle \vec\jmath=-D\nabla u\)</span>. Dva zápory dají plus a vznikne <strong>difuzní rovnice</strong></p>
+<div class="math notranslate nohighlight" id="equation-vp-difuze">
+<span class="eqno">(11.3)<a class="headerlink" href="#equation-vp-difuze" title="Link to this equation">#</a></span>\[\frac{\partial u}{\partial t}=\sigma+\nabla\cdot\bigl(D\nabla u\bigr).\]</div>
+<div class="proof remark admonition" id="remark-20">
+<p class="admonition-title" id="remark-20"><span class="caption-number">Poznámka </span> (Fyzikální interpretace difuzní rovnice)</p>
+<section class="remark-content" id="proof-content">
+<ul class="simple">
+<li><p>Člen <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}\)</span> udává, jak rychle se mění hustota stavové veličiny <span class="math notranslate nohighlight">\(\displaystyle u\)</span>. Je stejný jako v rovnici kontinuity.</p></li>
+<li><p>Člen <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span> udává vydatnost zdrojů stavové veličiny. Je stejný jako v rovnici kontinuity.</p></li>
+<li><p>Člen <span class="math notranslate nohighlight">\(\displaystyle \nabla u\)</span> udává nerovnoměrnost v prostorovém rozložení stavové veličiny. Pomocí difuzní matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> a konstitutivního zákona tuto nerovnoměrnost přepočítáme na tok, který se snaží uvažovanou nerovnoměrnost vyrovnat. Tento tok je reprezentován výrazem <span class="math notranslate nohighlight">\(\displaystyle -D\nabla u\)</span>.</p></li>
+<li><p>Záporně vzatá divergence toku udává, jak tok v daném místě ztrácí na intenzitě. Vzhledem k zápornému znaménku v konstitutivním zákoně má záporně vzatá divergence tvar <div class="math notranslate nohighlight">
+\[\nabla\cdot \bigl(D\nabla u\bigr).\]</div>
+ Představuje přírůstek hustoty stavové veličiny v daném místě za jednotku času, způsobený zeslábnutím toku.</p></li>
+<li><p>Rovnice jako celek vyjadřuje, že navýšení hustoty stavové veličiny (tj. množství stavové veličiny v jednotkovém objemu) je součtem navýšení díky zdrojům a navýšení díky zeslabení toku v daném místě.</p></li>
+</ul>
+</section>
+</div><p>Pro naše materiály ji potřebujeme ve dvou podobách.</p>
+<p><strong>Vedení tepla.</strong> Stavovou veličinou, která se zachovává, je vnitřní energie ve formě tepla. Protože teplo neměříme přímo, je vhodnější model formulovat pro teplotu <span class="math notranslate nohighlight">\(\displaystyle T\)</span>. Vlevo proto přibude součin <span class="math notranslate nohighlight">\(\displaystyle \varrho c\)</span>,
+<div class="math notranslate nohighlight">
+\[\varrho c\frac{\partial T}{\partial t}=\nabla\cdot(\lambda\nabla T).\]</div>
+</p>
+<div class="proof remark admonition" id="remark-21">
+<p class="admonition-title" id="remark-21"><span class="caption-number">Poznámka </span> (Fyzikální interpretace rovnice vedení tepla)</p>
+<section class="remark-content" id="proof-content">
+<ul class="simple">
+<li><p>Veličina <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial t}\)</span> udává rychlost růstu teploty tělesa a koeficient <span class="math notranslate nohighlight">\(\displaystyle \varrho c\)</span> tuto hodnotu přepočítává na údaj, jak rychle roste vnitřní energie tělesa (kinetická energie molekul.)</p></li>
+<li><p>Výraz <span class="math notranslate nohighlight">\(\displaystyle \lambda\nabla T\)</span> udává (až na znaménko), jak se nerovnoměrnost v rozložení teploty vyrovnává tokem tepla. Přesněji, tok tepla je <span class="math notranslate nohighlight">\(\displaystyle -\lambda\nabla T\)</span>.</p></li>
+<li><p>Člen <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot(\lambda\nabla T)\)</span> udává, kolik tepla z celkového toku v daném místě zůstává a podílí se na zvýšení teploty. Vzhledem k absenci zdrojů je to také jediný mechanismus, jak v daném místě může vnitřní energie přibývat či ubývat.</p></li>
+<li><p>Rovnice jako celek vyjadřuje to, že pokud z daného místa více energie odtéká, než kolik do místa proudí, dojde v tomto místě k odpovídajícímu snížení teploty. V tomto bodě je totiž divergence toku <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot (-\lambda\nabla T)\)</span> kladná a výraz z rovnice <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot (\lambda\nabla T)\)</span> je proto záporný.</p></li>
+</ul>
+</section>
+</div><p>V některých případech nemusí být člen charakterizující zdroje
+nulový. Teplo může vznikat například při tření nebo při průchodu
+elektrického proudu transformací z jiného druhu energie. Dále teplo vzniká například při betonování po <a class="reference external" href="http://www.ebeton.cz/pojmy/hydratacni-teplo">přidání vody do cementu</a>, známý je problém jak <a class="reference external" href="http://www.ebeton.cz/encyklopedie/hooverova-prehrada">uchladit Hooverovu přehradu</a> při stavbě.</p>
+<p><strong>Vlhkost ve dřevě.</strong> Stavovou veličinou je koncentrace vody <span class="math notranslate nohighlight">\(\displaystyle c\)</span> a zdroje nejsou,
+<div class="math notranslate nohighlight">
+\[\frac{\partial c}{\partial t}=\nabla\cdot(D\nabla c).\]</div>
+
+V odborné literatuře o dřevě se jí říká <em>druhý Fickův zákon</em>. Popisuje sušení dřeva i to, jak hotový nábytek přijímá vlhkost ze vzduchu.</p>
+<p>V praxi je dřevo často s jistou přesností homogenní, ale difuzní
+koeficient dřeva závisí na vlhkosti, tedy vztah mezi gradientem
+vlhkosti a difuzním tokem není lineární. Přesto i v tomto případě
+používáme Fickův zákon, ovšem složky difuzního koeficientu
+nepovažujeme za konstanty, jsou závislé na <span class="math notranslate nohighlight">\(\displaystyle c\)</span> a jejím prostřednictvím
+i na <span class="math notranslate nohighlight">\(\displaystyle x\)</span>.</p>
+<p>Zvolíme-li osy ve směru vláken a napříč, je matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> diagonální a ve dvou rozměrech platí
+<div class="math notranslate nohighlight">
+\[\frac{\partial c}{\partial t}=\frac{\partial}{\partial x}\left(D_x\frac{\partial c}{\partial x}\right)+\frac{\partial}{\partial y}\left(D_y\frac{\partial c}{\partial y}\right).\]</div>
+</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-22">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.12 </span> (Difuzní rovnice podrobněji)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Difuzní rovnice je rovnice kontinuity s dosazeným konstitutivním vztahem
+pro tok.  Použijeme-li pro kvantifikaci souvislosti toku a gradientu
+lineární aproximaci, je možné psát
+<div class="math notranslate nohighlight">
+\[      \vec \jmath=-D\nabla u,\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle D\)</span> konstanta
+úměrnosti. Pokud tok <span class="math notranslate nohighlight">\(\displaystyle \vec \jmath\)</span> a gradient <span class="math notranslate nohighlight">\(\displaystyle \nabla u\)</span> leží v jedné přímce,
+je <span class="math notranslate nohighlight">\(\displaystyle D\)</span> reálné číslo, jinak je <span class="math notranslate nohighlight">\(\displaystyle D\)</span> matice.
+Spojením rovnice kontinuity
+<div class="math notranslate nohighlight">
+\[
+      {\frac{\partial u}{\partial t}=\sigma -\nabla\cdot \vec \jmath}   \]</div>
+
+a vztahu  pro tok stavové veličiny dostáváme rovnici
+<div class="math notranslate nohighlight">
+\[
+      {\frac{\partial u}{\partial t}=\sigma - \nabla\cdot \bigl(-D\nabla u\bigr)}.\]</div>
+
+Tuto rovnici je možno upravit na tvar
+<div class="math notranslate nohighlight">
+\[
+      {\frac{\partial u}{\partial t}=\sigma + \nabla\cdot \bigl(D\nabla u\bigr)},\]</div>
+
+který se nazývá <em>difuzní rovnice</em>.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-23">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.13 </span> (Vedení tepla podrobněji)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id14">
+<img alt="../_images/teplo.jpg" src="../_images/teplo.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.14 </span><span class="caption-text">Stromy umí ochlazovat své okolí. Ulice v Melbourne vyfocená termokamerou to dokazuje. A difuzní rovnice toto dokáže modelovat. Photograph: City of Melbourne. Zdroj: theguardian.com.</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Důležitým speciálním případem difuzní rovnice je rovnice vedení tepla.
+Stavovou veličinou, která se zachovává v úlohách s vedením tepla, je vnitřní energie ve
+formě tepla. Zpravidla nemá smysl uvažovat členy vyjadřující
+zdroje, tj. <span class="math notranslate nohighlight">\(\displaystyle \sigma =0\)</span>. Protože teplo neměříme přímo, je vhodnější
+model formulovat pro teplotu <span class="math notranslate nohighlight">\(\displaystyle T\)</span>. Jsou-li <span class="math notranslate nohighlight">\(\displaystyle \varrho\)</span> a <span class="math notranslate nohighlight">\(\displaystyle c\)</span> po řadě hustota a měrná tepelná kapacita materiálu, má člen vyjadřující změnu hustoty
+energie v daném místě tvar
+<span class="math notranslate nohighlight">\(\displaystyle \varrho c\frac{\partial T}{\partial t}.\)</span> Úměrnost mezi gradientem
+teploty a tokem tepla zprostředkovává
+<em>Fourierův zákon</em>. Difuzní rovnice má v tomto případě tvar
+<div class="math notranslate nohighlight">
+\[{\varrho c\frac{\partial T}{\partial t}=  \nabla\cdot\bigl(D\nabla T\bigr)}\]</div>
+</p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id15">
+<img alt="../_images/vrstvy.png" src="../_images/vrstvy.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.15 </span><span class="caption-text">Na rozhraní vrstev ve vrstveném materiálu je spojité teplotní pole a tok tepla.  Zdroj: Cengel, Ghajar: Heat and Mass Transfer.</span><a class="headerlink" href="#id15" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Tato rovnice je zobecnění rovnice vedení tepla v jedné dimenzi, kterou jsme
+odvodili primitivními prostředky (jenom pomocí parciálních derivací, bez gradientu a divergence) ve tvaru
+<div class="math notranslate nohighlight">
+\[\rho c\frac{\partial T}{\partial t}=\frac{\partial}{\partial x}\left(D\frac{\partial T}{\partial x}\right)\]</div>
+
+v této přednášce výše.</p>
+<p>Rovnice vedení tepla se používá například při <em>tepelné ochraně budov</em>, při modelování <em>tepelných ostrovů</em> v krajině, při <em>tepelné modifikaci dřeva</em>, nebo při studiu <em>permafrostu</em>.</p>
+<p>V literatuře věnované problematice dřeva se rovnice vedení tepla ve dřevě označuje jako Druhý Fourierův zákon (P. Horáček, Fyzikální a mechanické vlastnosti dřeva I, str. 88).</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-24">
+<span id="pr-vektorove-pole-voda-v-poreznim-materialu"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 11.14 </span> (Voda v porézním materiálu)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id16">
+<img alt="../_images/drevo.jpg" src="../_images/drevo.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.16 </span><span class="caption-text">Difuzní rovnice se používá k modelování sušení dřeva. Zdroj: pixabay.com.</span><a class="headerlink" href="#id16" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>V porézním materiálu voda prostupuje materiálem a zachovává se její
+množství, což bude stavová veličina. Hustotu tohoto množství, tj. obsah vody v jednotce
+objemu, označíme <span class="math notranslate nohighlight">\(\displaystyle c\)</span> a pro tuto veličinu formulujeme matematický
+model. Zdroje neuvažujeme. Úměrnost mezi gradientem koncentrace vody a
+jejím tokem zprostředkovává <em>Fickův
+zákon</em>. Modelem je potom  difuzní rovnice bez zdrojů.
+<div class="math notranslate nohighlight">
+\[
+      {\frac{\partial c}{\partial t}= \nabla\cdot \bigl(D\nabla c\bigr)}
+	  \]</div>
+
+Tato rovnice se používá například při modelování procesu
+<em>sušení dřeva</em> v sušárnách nebo při modelování <em>dřeva
+ve vlhkém prostředí</em>. Pro proudění vzduchu v atmosféře se naproti tomu používá rovnice kontinuity, ve které je tok dán rychlostí větru. Je jednou z rovnic pro <em>předpovídání počasí</em>.</p>
+<p>V literatuře věnované problematice dřeva se rovnice difuze použitá na modelování vlhkosti ve dřevě označuje jako Druhý Fickův zákon (A. Požgaj a kol., Štruktúra a vlastnosti dreva, str. 202, P. Horáček, Fyzikální a mechanické vlastnosti dřeva I, str. 60).</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-25">
+<span id="pr-vektorove-pole-rovnice-podzemni-vody"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 11.15 </span> (Rovnice podzemní vody)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id17">
+<img alt="../_images/voda1.jpg" src="../_images/voda1.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.17 </span><span class="caption-text">Difuzní rovnice umí popsat proudění podzemní vody. Díky tomu dokážeme zabránit kontaminacím pitné vody z chemických provozů. Zdroj: pixabay.com.</span><a class="headerlink" href="#id17" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Proudění podzemní vody je vlastně úloha s řekou se zasypaným
+korytem. Taková voda teče ve srovnání s povrchovou vodou velmi pomalu,
+protože prosakuje půdou. Prostor, kde se podzemní voda nachází, se
+nazývá <em>zvodeň</em>. Stejně jako řeka v korytě na povrchu, i voda
+v podzemní zvodni teče v jistém smyslu „z kopce“. V tomto případě
+však kromě nadmořské výšky může hrát roli i rozdíl tlaků nebo další
+efekty. Vliv všech těchto efektů shrnujeme do jediného pojmu
+<em>piezometrická výška</em>. Směr „z kopce“ pro podzemní vodu je
+poté směr poklesu piezometrické výšky. V daném místě se může voda
+hromadit, to poznáme nárůstem hladiny spodní vody. Také může
+z hlediska zvodně část vody zanikat, například pokud je zde čerpaná
+studna nebo průsak do jiné zvodně. Voda může ve zvodni i vznikat,
+například zasakovacím vrtem nebo průsakem dešťových srážek. Pokud do
+celkové bilance započteme rozdíl mezi přítokem a odtokem a všechny
+zdroje a spotřebiče, množství vody se zachovává.</p>
+<p>Podzemní zvodeň je typickým porézním materiálem, přesto k modelování
+vody v tomto prostředí přistupujeme speciálním způsobem. Úloha se většinou uvažuje ve dvou dimenzích, protože
+horizontální rozměry zvodně jsou mnohem větší než její
+hloubka. Zachovává se množství vody, ale stejně
+jako u vedení tepla je výhodné formulovat model pro lépe
+měřitelnou veličinu, <em>piezometrickou výšku</em>
+<span class="math notranslate nohighlight">\(\displaystyle h\)</span>. Přírůstek množství podzemní vody za časovou jednotku na jednotkové ploše v daném
+místě zvodně má tvar <span class="math notranslate nohighlight">\(\displaystyle S_S \frac{\partial h}{\partial t}\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle S_S\)</span> je
+<em>specifická zásobnost</em>.  Úměrnost mezi gradientem piezometrické výšky a
+filtračním tokem  zprostředkovává <em>Darcyho
+zákon</em>. Difuzní rovnice  má (s konstantou úměrnosti <span class="math notranslate nohighlight">\(\displaystyle T\)</span>, <em>transmisivitou</em>) tvar
+<div class="math notranslate nohighlight">
+\[ {S_S\frac{\partial h}{\partial t}=  \sigma + \nabla\cdot \bigl(T\nabla h\bigr).}\]</div>
+ Tato rovnice se nazývá <em>rovnice podzemní vody</em>. Zdroje jsou nejčastěji zasakovací nebo odvodňovací vrty, dále studny, poldry, výkopy nebo zářezy. Informace získané z rovnice podzemní vody se využívají například
+k ochraně lomů, dolů a stavebních jam před <em>zaplavením</em>, k hospodaření s <em>pitnou vodou</em>,  k ochraně před šířením <em>kontaminace z chemických
+provozů</em>. Aplikace jsou dále v detekci zdroje kontaminace pitné vody a odhadu rychlosti  šíření kontaminace, včetně
+<em>kontaminace slanou mořskou vodou</em> v přímořských oblastech.</p>
+<p>U proudění s napjatou hladinou (mezi dvěma nepropustnými vrstvami, angl. <em>confined aquifer</em>) transmisivita závisí pouze na fyzikálních vlastnostech zvodně. Například pro homogenní izotropní materiál je konstantní. U proudění s volnou hladinou (bez horní nepropustné vrstvy, angl. <em>unconfined aquifer</em>) je transmisivita úměrná tloušťce vrstvy obsahující vodu. Zpravidla nulovou hodnotu piezometrické hladiny volíme na dolní nepropustné vrstvě a potom platí <span class="math notranslate nohighlight">\(\displaystyle T=kh\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle k\)</span> závisí pouze na fyzikálních vlastnostech půdy. Proto se často rovnice podzemní vody pro proudění s volnou hladinou zapisuje ve tvaru
+<div class="math notranslate nohighlight">
+\[ {S_S\frac{\partial h}{\partial t}=  \sigma + \nabla\cdot \bigl(kh\nabla h\bigr).}\]</div>
+</p>
+</section>
+</div><section id="proc-silny-dilec-schne-tak-dlouho">
+<span id="pr-vektorove-pole-proc-silny-dilec-schne-tak-dlouho"></span><h3><span class="section-number">11.6.1. </span>Proč silný dílec schne tak dlouho<a class="headerlink" href="#proc-silny-dilec-schne-tak-dlouho" title="Link to this heading">#</a></h3>
+<p>V přednášce o diferenciálních rovnicích jsme vlhkost dílce popsali jediným číslem. Difuzní rovnice sleduje vlhkost v každém místě a prozradí i vliv tloušťky. Stačí k tomu rozměrová analýza.</p>
+<p><strong>Příklad.</strong> Voda z dílce uniká dvěma protilehlými plochami. Cesta ze středu na povrch má délku <span class="math notranslate nohighlight">\(\displaystyle \ell\)</span>, tedy polovinu tloušťky. Jak závisí doba schnutí na <span class="math notranslate nohighlight">\(\displaystyle \ell\)</span>?</p>
+<p><strong>Řešení.</strong> Pro stálý difuzní koeficient platí <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2}\)</span>. Difuzní koeficient má jednotku <span class="math notranslate nohighlight">\(\displaystyle \mathrm m^2/\mathrm s\)</span>. Z veličin <span class="math notranslate nohighlight">\(\displaystyle D\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \ell\)</span> lze čas sestavit jen jedním způsobem,
+<div class="math notranslate nohighlight">
+\[t\sim\frac{\ell^2}{D}.\]</div>
+
+Dvakrát silnější dílec tedy schne čtyřikrát déle. Řádově pro <span class="math notranslate nohighlight">\(\displaystyle D=5\cdot10^{-10}\,\mathrm m^2/\mathrm s\)</span> a dílec tloušťky <span class="math notranslate nohighlight">\(\displaystyle 20\,\mathrm{mm}\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle \ell=0{,}01\,\mathrm m\)</span>, vychází
+<div class="math notranslate nohighlight">
+\[t\sim\frac{(0{,}01)^2}{5\cdot 10^{-10}}=2\cdot 10^5\,\mathrm s\approx 2{,}3\text{ dne}.\]</div>
+
+Není to přesná doba sušení, jen její měřítko. Skutečný difuzní koeficient závisí na dřevině, teplotě i vlhkosti.</p>
+<p>Stejná úvaha platí pro prohřívání dílce v lisu. Dvakrát silnější vrstva se prohřívá čtyřikrát déle.</p>
+</section>
+</section>
+<section id="jak-rovnici-cist-a-zjednodusit">
+<h2><span class="section-number">11.7. </span>Jak rovnici číst a zjednodušit<a class="headerlink" href="#jak-rovnici-cist-a-zjednodusit" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/5hy6lB1O4KQ">Minivideo</a> </div>
+<p>Difuzní rovnici budete nejčastěji zadávat do programu nebo hledat v literatuře. Důležité je poznat, co která podoba předpokládá. To je snadné, jenom je potřeba vědět, na co se dívat.</p>
+<p>Obecný tvar v kartézských souřadnicích je</p>
+<div class="math notranslate nohighlight" id="equation-vp-obecna">
+<span class="eqno">(11.4)<a class="headerlink" href="#equation-vp-obecna" title="Link to this equation">#</a></span>\[\frac{\partial u}{\partial t} =\sigma +
+\frac{\partial }{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)+
+\frac{\partial }{\partial y}\left(D_y\frac{\partial u}{\partial y}\right)+
+\frac{\partial }{\partial z}\left(D_z\frac{\partial u}{\partial z}\right).
+\]</div>
+<p>Ve dvou rozměrech chybí poslední člen. Pokud máte před sebou podobnou rovnici, ve které některý člen chybí, znamená to, že tato rovnice v sobě již obsahuje jisté předpoklady. Ty se pokusíme identifikovat. Některý člen může být lehce modifikovaný, například na levé straně mohou figurovat dodatečné multiplikativní konstanty (například v případě rovnice vedení tepla) nebo člen popisující zdroje může být nekonstantní (například při studiu vývoje populace se zahrnutím prostorového rozložení používáme logistický růst <span class="math notranslate nohighlight">\(\displaystyle \sigma = ru\left(1-\frac uK\right)\)</span>), zajímavé však pro nás jsou podstatné odlišnosti shrnuté v následujících odrážkách. Vždy je to „něco za něco“. Jednodušší rovnice se lépe dále zpracovává, ale neumí zachytit plnou škálu efektů, které jsou v obecné rovnici.</p>
+<p>Výrazu <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial}{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)\)</span>, ve kterém je mezi dvěma derivacemi ještě koeficient, se říká <em>kvaziderivace</em>. Je-li <span class="math notranslate nohighlight">\(\displaystyle D_x\)</span> konstanta, smíme ji podle pravidla pro derivaci konstantního násobku vytknout před derivaci a zbude násobek druhé derivace,
+<div class="math notranslate nohighlight">
+\[\frac{\partial}{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)=D_x\frac{\partial^2u}{\partial x^2}.\]</div>
+</p>
+<p>Jasná kuchařka, jak identifikovat předpoklady vedoucí ke konkrétní formě difuzní rovnice, může vypadat následovně.</p>
+<ul class="simple">
+<li><p>Je v rovnici člen <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}\)</span> s derivací podle času? Pokud ano, je rovnice <em>nestacionární</em> a dokáže popsat časový vývoj děje. Pokud ne, jedná se o <em>stacionární</em> rovnici popisující děj po dosažení ustáleného stavu. Stacionární rovnice je jednodušší, ale nedokáže zachytit časový vývoj.</p></li>
+<li><p>Je v rovnici člen bez časové a prostorové derivace? Tj. v našem označení <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span>? Pokud ano, popisuje tento člen vydatnost zdrojů nebo spotřebičů a rovnice je schopna zachytit situace, kdy stavová veličina vzniká nebo zaniká. Pokud ne, jedná se o <em>bezzdrojovou rovnici</em>. Takové rovnice popisují stav, kdy se stavová veličina může jenom přemisťovat nebo kumulovat. Bezzdrojová rovnice je jednodušší, ale nedokáže modelovat vznik či zánik stavové veličiny.</p></li>
+<li><p>Jsou přítomny všechny prostorové souřadnice, nebo jenom některé? Počet prostorových souřadnic definuje <em>dimenzi problému</em>, tj. určuje, zda se jedná o úlohu v prostoru, v rovině nebo na přímce.</p></li>
+<li><p>Jsou všechny difuzní koeficienty stejné (například <span class="math notranslate nohighlight">\(\displaystyle D\)</span>), nebo jsou odlišeny (například indexy <span class="math notranslate nohighlight">\(\displaystyle D_x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle D_y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle D_z\)</span>)? Pokud jsou stejné, jedná se o <em>izotropní</em> materiál a rovnice dokáže popsat pouze materiál mající ve všech směrech stejné vlastnosti. Pokud jsou difuzní koeficienty odlišeny, jedná se o <em>anizotropní</em> nebo <em>ortotropní</em> materiál a dokážeme s ní popsat i materiály mající díky své struktuře jiné vlastnosti v jednotlivých směrech.</p></li>
+<li><p>Jsou difuzní koeficienty uvnitř derivací ve členech typu <div class="math notranslate nohighlight">
+\[\frac{\partial }{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)\]</div>
+ nebo jsou difuzní členy zjednodušeny do tvaru <div class="math notranslate nohighlight">
+\[D_x\frac{\partial ^2 u}{\partial x^2}\]</div>
+ s druhými derivacemi? Pokud jsou zjednodušeny do druhého tvaru se součinem difuzního koeficientu a druhé derivace, znamená to, že rovnice je sice jednodušší, ale rovnice je schopna popsat pouze materiál, který je <em>homogenní</em> a konstitutivní zákon v tomto materiálu je <em>lineární</em>. V opačném případě (nehomogenita materiálu, nelinearita materiálu, případně obojí) necháváme difuzní koeficienty uvnitř derivace, tak jak to je v obecném případě. Rovnice je komplikovanější, ale umožňuje práci s obecnějšími materiály.</p></li>
+</ul>
+<p>Nehomogenita a nelinearita mají v rovnici stejný projev, ale jinou příčinu. U nehomogenního materiálu je koeficient v každém místě jiný, závisí tedy na poloze. U nelineárního materiálu závisí koeficient na samotné veličině <span class="math notranslate nohighlight">\(\displaystyle u\)</span>, a protože se <span class="math notranslate nohighlight">\(\displaystyle u\)</span> mění s polohou, mění se s polohou i koeficient. V obou případech ho nesmíme vytknout. Vidíme-li tedy v rovnici kvaziderivace, víme, že aspoň jeden z předpokladů homogenity a linearity není splněn, ale ze samotného tvaru nepoznáme, který. Druhé derivace naopak znamenají, že platí oba.</p>
+<p><strong>K čemu se která varianta hodí.</strong> Někdy umíme vyřešit nestacionární rovnici a máme dynamiku jak rychle roste stavová veličina, například jak rychle roste teplota v materiálu. To je nejlepší scénář, někdy však může být nerealizovatelný. Někdy ale umíme vyřešit jenom stacionární rovnici a najdeme jenom rozložení stavové veličiny po dosažení rovnovážného stavu. To je také dobrá a užitečná informace sama o sobě. Navíc může sloužit jako odrazový můstek k řešení nestacionární rovnice tak, že nestacionární řešení hledáme jako součet stacionárního řešení a odchylky, která s časem mizí.</p>
+<p><strong>Příklad.</strong> Napište difuzní rovnici ve dvou rozměrech pro ustálený děj se zdroji v materiálu, který je homogenní, anizotropní a má nelineární materiálový zákon.</p>
+<p><strong>Řešení.</strong> Děj je ustálený, vlevo proto bude nula. Zdroje popisuje člen <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span>. Kvůli anizotropii rozlišíme <span class="math notranslate nohighlight">\(\displaystyle D_x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle D_y\)</span>. Materiál je sice homogenní, ale koeficienty závisejí na <span class="math notranslate nohighlight">\(\displaystyle u\)</span>, a proto zůstanou uvnitř derivací,
+<div class="math notranslate nohighlight">
+\[0=\sigma+\frac{\partial}{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)+\frac{\partial}{\partial y}\left(D_y\frac{\partial u}{\partial y}\right).\]</div>
+</p>
+<p><strong>Příklad.</strong> Co předpokládá rovnice <span class="math notranslate nohighlight">\(\displaystyle 0=\lambda\frac{\partial^2T}{\partial x^2}\)</span> a jaké má řešení?</p>
+<p><strong>Řešení.</strong> Děj je ustálený, bez zdrojů, jednorozměrný a vodivost je všude stejná. Druhá derivace je nulová, první je proto konstantní a teplota je lineární funkce <span class="math notranslate nohighlight">\(\displaystyle T=C_1x+C_2\)</span>. Přesně takový průběh jsme měli v každé vrstvě stěny. Dvě konstanty určíme ze dvou podmínek na okrajích.</p>
+<p><strong>Příklad.</strong> Můžeme takto zjednodušit rovnici pro celou stěnu ze dřeva a izolace?</p>
+<p><strong>Řešení.</strong> Ne. Vodivost se na rozhraní mění, a proto musí zůstat uvnitř derivace. Platí <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm d}{\mathrm dx}\left(\lambda\frac{\mathrm dT}{\mathrm dx}\right)=0\)</span>, tedy tok <span class="math notranslate nohighlight">\(\displaystyle \lambda\frac{\mathrm dT}{\mathrm dx}\)</span> je konstantní, ale spád teploty ne. Druhou derivaci smíme použít jen uvnitř jednotlivých vrstev.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-26">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.16 </span> (Rovnice vedení tepla ve 2D v různých podmínkách)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id18">
+<img alt="../_images/VCJR_modifikace_pravidelne.jpg" src="../_images/VCJR_modifikace_pravidelne.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.18 </span><span class="caption-text">Teplotní modifikace dřeva ve VCJR v Útěchově. Díky jednoduché geometrii vzorků je možno provést i přesný analytický výpočet teplotního pole. Výřez ukazuje detail čtyř vzorků. Jeden z nich je nařezán šikmo. V takovém případě je výpočet mnohem obtížnější než u vzorků, jejichž tvar respektuje anatomické směry ve dřevě. Zdroj: J. Dömény.</span><a class="headerlink" href="#id18" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id19">
+<img alt="../_images/VCJR_sindel.jpg" src="../_images/VCJR_sindel.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.19 </span><span class="caption-text">Teplotní modifikace šindele ve VCJR v Útěchově. Řídí se stejnou rovnicí jako hranoly na obrázku výše. Vinou komplikovaného tvaru je však matematické modelování teplotního pole možné jenom numerickou cestou. Skutečně, v podobných úlohách hraje geometrie úlohy důležitou roli a netriviální geometrie zpravidla znemožní efektivní řešení analytickou cestou. Zdroj: J. Dömény.</span><a class="headerlink" href="#id19" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id20">
+<img alt="../_images/rtb.png" src="../_images/rtb.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 11.20 </span><span class="caption-text">Nestacionární rovnice vedení tepla. Měření teplotních charakteristik pomocí sledování odezvy na teplotní impuls na ÚNOD LDF MENDELU. Zdroj: R. Slávik.</span><a class="headerlink" href="#id20" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Uvažujme rovnici vedení tepla ve dvou rozměrech a v prostředí bez zdrojů.</p>
+<div class="math notranslate nohighlight" id="equation-vp3">
+<span class="eqno">(11.5)<a class="headerlink" href="#equation-vp3" title="Link to this equation">#</a></span>\[\rho c\frac{\partial T}{\partial t}=\nabla\cdot (D\nabla T)\]</div>
+<p><strong>Stacionární stav</strong></p>
+<p>Stacionární stav znamená, že stavové veličiny nezávisí na čase. Derivace podle času je v takovém případě nulová. Rovnice <a class="reference internal" href="#equation-vp3">(11.5)</a> se redukuje na
+<div class="math notranslate nohighlight">
+\[\nabla\cdot (D\nabla T)=0.\]</div>
+</p>
+<p><strong>Homogenní izotropní materiál a lineární materiálové vztahy</strong></p>
+<p>Materiál má ve všech místech (homogenní) a ve všech směrech (izotropní) stejné vlastnosti.
+Veličina <span class="math notranslate nohighlight">\(\displaystyle D\)</span> je reálná skalární veličina (konstanta).</p>
+<p>Podle pravidla derivace konstantního násobku se rovnice <a class="reference internal" href="#equation-vp3">(11.5)</a> redukuje na<br />
+<div class="math notranslate nohighlight">
+\[\rho c\frac{\partial T}{\partial t}=D\nabla\cdot (\nabla T)\]</div>
+
+a ve složkách
+<div class="math notranslate nohighlight">
+\[\rho c\frac{\partial T}{\partial t}=D\left(\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}\right).\]</div>
+
+Pro <span class="math notranslate nohighlight">\(\displaystyle \tau=\frac{Dt}{\rho c}\)</span> (změna jednotky času) dostáváme
+<div class="math notranslate nohighlight">
+\[\frac{\partial T}{\partial \tau}=\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}.\]</div>
+</p>
+<p><strong>Ortotropní materiál, nehomogenní nebo nelineární</strong></p>
+<p>Materiál má dva charakteristické směry související s rovinami
+symetrie. Zvolíme soustavu souřadnic tak, aby osy byly orientovány ve
+směru vlastních vektorů.</p>
+<p>Veličina <span class="math notranslate nohighlight">\(\displaystyle D\)</span> je diagonální matice. Pro <div class="math notranslate nohighlight">
+\[\begin{split}D=\begin{pmatrix}D_x &amp; 0\\ 0&amp; D_y\end{pmatrix}\end{split}\]</div>
+ je tvar rovnice <a class="reference internal" href="#equation-vp3">(11.5)</a> ve složkách
+<div class="math notranslate nohighlight">
+\[\rho c\frac{\partial T}{\partial t}=\frac{\partial }{\partial x}\left(D_x\frac{\partial T}{\partial x}\right)
++\frac{\partial }{\partial y}\left(D_y\frac{\partial T}{\partial y}\right).\]</div>
+</p>
+<p><strong>Homogenní ortotropní materiál a lineární materiálové vztahy</strong></p>
+<p>Materiál má dva charakteristické směry související s rovinami symetrie a materiálové charakteristiky jsou ve všech místech stejné a nezávislé na <span class="math notranslate nohighlight">\(\displaystyle T\)</span>.
+Stejné jako předchozí případ, ale <span class="math notranslate nohighlight">\(\displaystyle D_x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle D_y\)</span> jsou konstanty. Podle pravidla pro derivaci konstantního násobku se rovnice <a class="reference internal" href="#equation-vp3">(11.5)</a> redukuje na
+<div class="math notranslate nohighlight">
+\[\rho c\frac{\partial T}{\partial t}=D_x\frac{\partial^2 T}{\partial x^2}+D_y\frac{\partial^2 T}{\partial y^2}.\]</div>
+</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-27">
+<span id="pr-vektorove-pole-sireni-epidemie"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 11.17 </span> (Difuzní rovnice a šíření epidemie)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Jste frustrovaní, že k rovnici nemáme řešení? Bohužel ho není obecně možné najít. Rovnici dokážeme přesně vyřešit jenom ve velmi speciálních případech. I bez vyřešení však z rovnice získáváme užitečné informace. Navíc rovnice může být stavebním kamenem složitějšího modelu. Místo slibů konkrétní příklad zase na jiné (ale aktuální) téma.</p>
+<p>V článku  <a class="reference external" href="https://arxiv.org/pdf/2101.12011">A Local and Time Resolution of the COVID-19 Propagation—A
+Two-Dimensional Approach for Germany Including Diffusion
+Phenomena to Describe the Spatial Spread of the
+COVID-19 Pandemic</a>
+je prostorové šíření epidemie COVID modelováno difuzní rovnicí (1) ve tvaru
+<div class="math notranslate nohighlight">
+\[\frac{\partial c}{\partial t}=q+\nabla\cdot \left(D\nabla c\right),\]</div>
+
+což je přesně rovnice, se kterou jsme pracovali zde. Je to rovnice ve své  nejobecnější formě, aby bylo možno zachytit</p>
+<ul class="simple">
+<li><p>časový vývoj (o ten nám jde),</p></li>
+<li><p>nehomogenitu v šíření (například ve městech je jiná rychlost šíření než na venkově) a</p></li>
+<li><p>existenci zdrojů (vir se umí množit).</p></li>
+</ul>
+<p>Tato rovnice se řeší pro Německo, což znemožňuje kvůli složité geometrii nalezení analytického přesného řešení. To totiž umíme v prakticky použitelné formě najít jenom pro obdélník a několik málo dalších množin. Proto se tento model řeší numericky. V prvním odstavci podkapitoly 4 článku je numerický model pro jednotlivé spolkové země označen číslem (7) a redukce na soustavu lineárních rovnic (8). V následujícím odstavci je zmíněna Jacobiho metoda pro numerické řešení soustav lineárních rovnic. S touto metodou se setkáme v přednášce o soustavách rovnic.</p>
+<p>Model je dokonce možné doplnit dynamikou růstu zahrnující nárůst nejenom vlivem difuze, ale i vlivem množení viru v daném místě. Přesněji, v odstavci 6 odkazovaného článku se model doplňuje rovnicemi (9) až (11)  ve tvaru
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{\mathrm dS_j}{\mathrm dt}&amp;=-\kappa_j\frac {I_j}{N_j}{S_j},\\
+\frac{\mathrm dI_j}{\mathrm dt}&amp;=\kappa_j\frac {I_j}{N_j}{S_j}-\eta_j I_j,\\
+\frac{\mathrm dR_j}{\mathrm dt}&amp;=\eta_j I_j.
+\end{aligned} \end{split}\]</div>
+
+Toto jsou již naši staří známí ze světa derivací funkce jedné proměnné. Například první rovnice vyjadřuje, že počet <span class="math notranslate nohighlight">\(\displaystyle S_j\)</span> lidí zdravých a náchylných k onemocnění COVID19 ve spolkové zemi s indexem <span class="math notranslate nohighlight">\(\displaystyle j\)</span> se snižuje rychlostí přímo úměrnou současně množství náchylných lidí a množství <span class="math notranslate nohighlight">\(\displaystyle I_j\)</span> infikovaných lidí a nepřímo úměrnou celkové velikosti populace v této zemi <span class="math notranslate nohighlight">\(\displaystyle N_j\)</span>. Konstanta úměrnosti je <span class="math notranslate nohighlight">\(\displaystyle \kappa_j\)</span> a abychom se mohli spolehnout na to, že tato konstanta je kladná, je úbytek skupiny dosud zdravých lidí zachycen záporným znaménkem na pravé straně rovnice. Podobně je možné interpretovat další rovnice, je to vlastně klasický <a class="reference external" href="https://www.matfyz.cz/clanky/matematika-koronaviru-matematicke-modely-sireni-epidemie">SIR model epidemie</a>. Prolistujte si výše odkazovaný anglický článek o modelování epidemie v Německu a všimněte si, že se nic ručně nemusí počítat. Rovnice se nasimulují v počítači a člověk jenom plní ty úlohy, které počítače neumí a nikdy umět nemůžou: sestaví model na základě své představy o fungování procesu a poté interpretuje výstup ze simulace.</p>
+</section>
+</div></section>
+<section id="co-se-deje-na-povrchu-okrajove-podminky">
+<h2><span class="section-number">11.8. </span>Co se děje na povrchu: okrajové podmínky<a class="headerlink" href="#co-se-deje-na-povrchu-okrajove-podminky" title="Link to this heading">#</a></h2>
+<p>Rovnice popisuje vnitřek materiálu. Program ji nevyřeší, dokud mu neřekneme, co se děje na povrchu a jaký byl stav na začátku. Nechť je stěna na intervalu <span class="math notranslate nohighlight">\(\displaystyle 0\leq x\leq L\)</span>. Podmínky na pravém povrchu <span class="math notranslate nohighlight">\(\displaystyle x=L\)</span> jsou nejčastěji tří druhů.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Situace</p></th>
+<th class="head text-left"><p>Zápis</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>povrch má danou teplotu, například se dotýká vyhřáté desky lisu</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle T(L)=T_1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>povrch je dokonale izolovaný, tok je nulový</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle -\lambda\frac{\partial T}{\partial x}(L)=0\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>povrch ochlazuje vzduch, tok je úměrný rozdílu teplot</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle -\lambda\frac{\partial T}{\partial x}(L)=\alpha\bigl(T(L)-T_{\text{okolí}}\bigr)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Číslo <span class="math notranslate nohighlight">\(\displaystyle \alpha\)</span> je součinitel přestupu tepla. Pro vlhkost jsou podmínky stejné. Čelo dílce natřené nepropustným nátěrem odpovídá nulovému toku. U nestacionárního děje přidáme ještě <em>počáteční podmínku</em>, tedy rozložení teploty nebo vlhkosti v čase <span class="math notranslate nohighlight">\(\displaystyle t=0\)</span>.</p>
+</section>
+<section id="shrnuti-hlavni-myslenky">
+<h2><span class="section-number">11.9. </span>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/TjyB3kP2uXE">Minivideo</a> </div>
+<ul class="simple">
+<li><p>Pomocí gradientu a aparátu lineární algebry můžeme vyjádřit vztah mezi pohybem fyzikální veličiny a mechanismem, který tento pohyb iniciuje. Většinou se jedná o vztah mezi vektorovým polem toku a gradientem jistého skalárního pole.</p></li>
+<li><p>Pomocí parciálních derivací a divergence dokážeme určit, jestli se v nějakém místě veličina proudící tímto místem „ztrácí“ nebo „přibývá“.</p></li>
+<li><p>Dokážeme dokonce s rozumnou interpretací, čím případné ubývání přenášené veličiny může být způsobeno (zdroje a spotřebiče nebo akumulace v daném místě), zformulovat rovnici, která dané proudění plně popisuje. Výsledkem jsou rovnice vedení tepla, rovnice difuze, rovnice proudění podzemní vody a jiné.</p></li>
+<li><p>Obecná rovnice odvozená podle předchozích bodů je obecná a pro práci na konkrétní úloze se ji snažíme nějak blíže specifikovat. Například zjednodušit, pokud máme informaci o charakteru materiálových vztahů (lineární/nelineární) a materiálu (homogenní/nehomogenní). Jiným zjednodušením je, pokud se zajímáme o stacionární stav, který se nastolí po dosažení rovnováhy.</p></li>
+<li><p>Pro teplo je vztahem mezi tokem a gradientem Fourierův zákon, pro vlhkost Fickův. V ustáleném stavu teče všemi vrstvami stěny stejný tok a tepelné odpory <span class="math notranslate nohighlight">\(\displaystyle \frac d\lambda\)</span> se sčítají.</p></li>
+<li><p>Doba schnutí i prohřívání roste s druhou mocninou tloušťky.</p></li>
+</ul>
+<div class="proof algorithm dropdown admonition" id="algorithm-28">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 11.18 </span> (Shrnutí více matematickou formou)</p>
+<section class="algorithm-content" id="proof-content">
+<ul class="simple">
+<li><p>Ukázali jsme si, že má smysl založit model na bilanci, která vyjadřuje, že rychlost růstu stavové veličiny je součtem příspěvku vygenerovaného zdroji a příspěvku přineseného tokem.</p></li>
+<li><p>Rychlost růstu je derivace podle času, <div class="math notranslate nohighlight">
+\[\frac {\partial u}{\partial t}.\]</div>
+</p></li>
+<li><p>Příspěvek přinesený tokem je roven zeslabení toku v daném místě. Zeslabení toku vypočteme jako záporně vzaté zesílení toku, tj. záporně vzatou divergenci toku, <div class="math notranslate nohighlight">
+\[-\nabla\cdot \vec j.\]</div>
+</p></li>
+<li><p>Celková bilance se poté nazývá rovnice kontinuity a má tvar <div class="math notranslate nohighlight">
+\[
+\frac {\partial u}{\partial t}=\sigma - \nabla\cdot \vec j. \]</div>
+</p></li>
+<li><p>Tok <span class="math notranslate nohighlight">\(\displaystyle \vec j\)</span> zpravidla vypočteme jako záporně vzatý gradient stavové veličiny vynásobený difuzní maticí, tj. <div class="math notranslate nohighlight">
+\[\vec j=-D\nabla u.\]</div>
+</p></li>
+<li><p>Spojením předchozích vztahů dostáváme difuzní rovnici
+<div class="math notranslate nohighlight">
+\[
+\frac {\partial u}{\partial t}=\sigma + \nabla\cdot \left(D\nabla u\right). \]</div>
+ To je rovnice popisující obecně transport energie nebo hmoty prostředím. Například vedení tepla nebo difuzi vody při sušení dřeva.</p></li>
+<li><p>Pro konkrétní výpočet je často nutné rovnici zapsat v souřadnicích. Například pokud máme dvojrozměrný model a směr souřadných os zvolíme ve vlastních směrech matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> (potom matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> bude diagonální s diagonálními prvky například <span class="math notranslate nohighlight">\(\displaystyle D_x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle D_y\)</span>), má difuzní rovnice tvar
+<div class="math notranslate nohighlight">
+\[ \frac {\partial u}{\partial t}=\sigma + \frac{\partial }{\partial x}\left(D_x \frac{\partial u}{\partial x}\right ) + \frac{\partial }{\partial y}\left(D_y \frac{\partial u}{\partial y}\right ). \]</div>
+</p></li>
+<li><p>Pokud je materiál homogenní a má lineární materiálovou odezvu, je dokonce možné rovnici dále zjednodušit na</p></li>
+</ul>
+<div class="math notranslate nohighlight" id="equation-n">
+<span class="eqno">(11.6)<a class="headerlink" href="#equation-n" title="Link to this equation">#</a></span>\[ \frac {\partial u}{\partial t}=\sigma + D_x\frac{\partial^2 u }{\partial x^2 } + D_y\frac{\partial^2 u }{\partial y^2 } .
+\]</div>
+<p>Tato formulace je jednodušší než předešlá, protože obsahuje druhé derivace místo kvaziderivací.</p>
+<ul class="simple">
+<li><p>Pokud je rovnice například stacionární (stavová veličina nezávisí na čase, derivace podle času je nulová), bezzdrojová (neobsahuje zdroje ani spotřebiče, veličina <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span> je nulová), z homogenního a lineárního materiálu (viz předchozí bod) redukuje se rovnice <a class="reference internal" href="#equation-n">(11.6)</a> na</p></li>
+</ul>
+<div class="math notranslate nohighlight" id="equation-s">
+<span class="eqno">(11.7)<a class="headerlink" href="#equation-s" title="Link to this equation">#</a></span>\[ 0= D_x\frac{\partial^2 u }{\partial x^2 } + D_y\frac{\partial^2 u }{\partial y^2 } . 
+\]</div>
+<p>Tato rovnice je jednodušší než „plná rovnice“ <a class="reference internal" href="#equation-n">(11.6)</a> a proto ji dokážeme řešit i ve složitějších podmínkách.</p>
+<ul class="simple">
+<li><p>Pokud je materiál z předchozího bodu ještě navíc izotropní, tj.  pokud má stejné vlastnosti ve všech směrech, je <span class="math notranslate nohighlight">\(\displaystyle D_x=D_y\)</span> a rovnici je možno vydělit do tvaru <div class="math notranslate nohighlight">
+\[ 0= \frac{\partial^2 u }{\partial x^2 } + \frac{\partial^2 u }{\partial y^2 } .\]</div>
+ V přednášce o soustavách rovnic uvidíme, že zapojením druhých diferencí pro numerickou aproximaci druhé derivace se model redukuje na soustavu lineárních rovnic.</p></li>
+</ul>
+</section>
+</div><p><strong>Ke zkoušce</strong> si odneste hlavně difuzní rovnici. Z jejího tvaru se určuje, zda je děj stacionární, zda jsou přítomny zdroje a zda je materiál homogenní, lineární a izotropní. Jindy je naopak zadaný děj a materiál a rovnici je třeba napsat v kartézských souřadnicích. Dále se zkouší rovnice kontinuity a význam jejích členů, definice a význam divergence a to, kdy musí být součinitel v materiálovém zákonu matice. Široká škála příkladů má ukázat široký záběr obecné formulace. Na zkoušku se naučte obecnou rovnici a její speciální případy si přečtěte jenom informativně. Do paměti si uložte rovnice popisující modelování tepla a vlhkosti ve dřevě, budou se vám hodit ve studiu.</p>
+<section id="otazky-z-pisemek">
+<span id="pisemky-vektorove-pole"></span><h3><span class="section-number">11.9.1. </span>Otázky z písemek<a class="headerlink" href="#otazky-z-pisemek" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Model transportního děje má tvar <div class="math notranslate nohighlight">
+\[0=\frac{\partial}{\partial x}\left(D\frac{\partial u}{\partial x}\right)+\frac{\partial}{\partial y}\left(D\frac{\partial u}{\partial y}\right)+\sigma.\]</div>
+ Pro jaký materiál a děj je tato rovnice vhodná? Je děj stacionární nebo nestacionární? Je materiál homogenní nebo nehomogenní? Mají materiálové vlastnosti lineární nebo nelineární charakter? Jsou v materiálu přítomny zdroje nebo ne? Je materiál izotropní nebo anizotropní?</p></li>
+<li><p>Odpovězte na stejné otázky pro model <div class="math notranslate nohighlight">
+\[\frac{\partial u}{\partial t}=D_x\frac{\partial^2u}{\partial x^2}+D_y\frac{\partial^2u}{\partial y^2}+\sigma.\]</div>
+</p></li>
+<li><p>Model studovaný v literatuře má tvar <div class="math notranslate nohighlight">
+\[\frac{\partial u}{\partial t}=\left(D_x\frac{\partial^2u}{\partial x^2}+D_y\frac{\partial^2u}{\partial y^2}\right)^2.\]</div>
+ Je toto možné považovat za speciální tvar difuzní rovnice? Pokud ano, napište, pro jaký případ je tento model zapsán. Pokud ne, odpověď zdůvodněte (například napište, co v rovnici přebývá a nesmí tam být, nebo naopak co tam chybí a musí to tam být).</p></li>
+<li><p>Napište difuzní rovnici v kartézských souřadnicích pro homogenní materiál, ale jinak co nejobecnější materiálové vlastnosti (anizotropní materiál s nelineární materiálovou charakteristikou). Uvažujte dvě dimenze, přítomnost zdrojů a stacionární děj. Napište i nestacionární variantu a vysvětlete, k čemu se hodí stacionární a k čemu nestacionární varianta.</p></li>
+<li><p>Napište rovnici popisující stacionární vedení tepla nebo stacionární difuzi ve dvourozměrné desce a za přítomnosti pouze spotřebičů (žádné zdroje). Uvažujte co nejjednodušší materiálové vlastnosti (izotropní, homogenní, platí lineární materiálové vztahy). Pokud takový případ nemůže nastat, vysvětlete proč. Pokud může nastat, napište, jak se v rovnici projeví, že jsou přítomny pouze spotřebiče.</p></li>
+<li><p>Napište rovnici kontinuity, vysvětlete fyzikální význam jejích jednotlivých členů a napište, kdy tuto rovnici používáme (buď obecně nebo jeden konkrétní případ).</p></li>
+<li><p>V odvození difuzní rovnice se používá rovnice kontinuity a divergence toku. Jak je divergence toku definována (napište vzorec v kartézských souřadnicích) a jaký je její fyzikální význam?</p></li>
+<li><p>Většina konstitučních zákonů má pro malé podněty tvar přímé úměrnosti. Ukažte, že tato skutečnost vyplývá z lineární aproximace. Vysvětlete jak.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Děj je stacionární, protože rovnice neobsahuje derivaci podle času. Koeficient <span class="math notranslate nohighlight">\(\displaystyle D\)</span> zůstal uvnitř derivací, materiál je tedy nehomogenní nebo má nelineární vlastnosti. Alespoň jedno z toho musí platit, jinak by se rovnice dala zjednodušit s použitím druhých derivací. Zdroje jsou přítomny, popisuje je člen <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span>. Materiál je izotropní, protože v obou směrech je stejný koeficient <span class="math notranslate nohighlight">\(\displaystyle D\)</span>.</p></li>
+<li><p>Děj je nestacionární, rovnice obsahuje derivaci podle času. Materiál je homogenní a jeho vlastnosti jsou lineární, protože v rovnici jsou druhé derivace podle prostorových proměnných. Zdroje jsou přítomny (člen <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span>). Materiál je anizotropní, protože koeficienty <span class="math notranslate nohighlight">\(\displaystyle D_x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle D_y\)</span> jsou různé.</p></li>
+<li><p>Ne. Přebývá druhá mocnina na pravé straně. V difuzní rovnici je pravá strana součtem vydatnosti zdrojů a členů s prostorovými derivacemi, které vyjadřují zeslabení toku. Bez mocniny by šlo o nestacionární děj bez zdrojů v homogenním anizotropním materiálu s lineárními vlastnostmi.</p></li>
+<li><p>Koeficienty <span class="math notranslate nohighlight">\(\displaystyle D_x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle D_y\)</span> závisejí na <span class="math notranslate nohighlight">\(\displaystyle u\)</span>, a proto musí zůstat uvnitř derivací. Stacionární varianta je <div class="math notranslate nohighlight">
+\[0=\sigma+\frac{\partial}{\partial x}\left(D_x\frac{\partial u}{\partial x}\right)+\frac{\partial}{\partial y}\left(D_y\frac{\partial u}{\partial y}\right),\]</div>
+ v nestacionární je na levé straně místo nuly <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}\)</span>. Stacionární varianta popisuje rozložení veličiny po dosažení ustáleného stavu a snáz se řeší. Nestacionární popisuje časový vývoj, například jak rychle se dílec prohřívá nebo vysychá.</p></li>
+<li><p>Nastat může, například když deskou teče teplo z okrajů dovnitř a uvnitř se odebírá. Rovnice je <div class="math notranslate nohighlight">
+\[0=\sigma+D\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right).\]</div>
+ Spotřebiče jsou zdroje se zápornou vydatností, projeví se tedy tím, že <span class="math notranslate nohighlight">\(\displaystyle \sigma&lt;0\)</span> všude, kde působí.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}=\sigma-\nabla\cdot\vec\jmath\)</span>. Člen <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}\)</span> udává, jak rychle v daném místě roste množství veličiny v jednotce objemu, <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span> je vydatnost zdrojů (záporná u spotřebičů) a <span class="math notranslate nohighlight">\(\displaystyle -\nabla\cdot\vec\jmath\)</span> je zeslabení toku, tedy to, co tok v místě zanechá. Používáme ji pro transportní děje, například pro vedení tepla nebo sušení dřeva.</p></li>
+<li><p>Pro tok <span class="math notranslate nohighlight">\(\displaystyle \vec\jmath=(P,Q,R)\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot\vec\jmath=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\)</span>. Udává, o kolik více veličiny z jednotkového objemu v daném místě za jednotku času vytéká, než do něj vtéká.</p></li>
+<li><p>Odezvu <span class="math notranslate nohighlight">\(\displaystyle f\)</span> na podnět <span class="math notranslate nohighlight">\(\displaystyle x\)</span> nahradíme pro malé podněty lineární aproximací v okolí nuly, <span class="math notranslate nohighlight">\(\displaystyle f(x)\approx f(0)+f'(0)x\)</span>. Nulový podnět nevyvolá odezvu, a proto <span class="math notranslate nohighlight">\(\displaystyle f(0)=0\)</span> a zbude <span class="math notranslate nohighlight">\(\displaystyle f(x)\approx f'(0)x\)</span>. To je přímá úměrnost s konstantou <span class="math notranslate nohighlight">\(\displaystyle f'(0)\)</span>.</p></li>
+</ol>
+</div>
+</section>
+<section id="kontrolni-otazky">
+<h3><span class="section-number">11.9.2. </span>Kontrolní otázky<a class="headerlink" href="#kontrolni-otazky" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Který člen difuzní rovnice zmizí v ustáleném stavu? Znamená ustálený stav, že teplo neteče?</p></li>
+<li><p>Deska z masivu tloušťky <span class="math notranslate nohighlight">\(\displaystyle 30\,\mathrm{mm}\)</span> má <span class="math notranslate nohighlight">\(\displaystyle \lambda=0{,}15\,\mathrm W/(\mathrm m\,\mathrm K)\)</span>. Jaký tok jí prochází, je-li rozdíl povrchových teplot <span class="math notranslate nohighlight">\(\displaystyle 10\,^\circ\mathrm C\)</span>?</p></li>
+<li><p>Vypočtěte divergenci pole <span class="math notranslate nohighlight">\(\displaystyle \vec q=(3x,-y)\)</span>. Teče někde víc ven, nebo dovnitř?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Zmizí <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial t}\)</span>. Teplo teče dál, jen se rozložení teploty nemění. Do každého místa bez zdrojů přitéká stejně, jako z něj odtéká.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle q=0{,}15\cdot\frac{10}{0{,}03}=50\,\mathrm W/\mathrm m^2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot\vec q=3-1=2\)</span>. Divergence je všude kladná, z každého místa více vytéká, než do něj vtéká.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../anizotropie/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Anizotropie</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../mechanika/index.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">12. </span>Napětí a deformace</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tok-a-jeho-pricina">11.1. Tok a jeho příčina</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ustaleny-tok-stenou">11.2. Ustálený tok stěnou</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kdyz-se-teplota-meni-bilance">11.3. Když se teplota mění: bilance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divergence">11.4. Divergence</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-gradientu-a-divergence">11.4.1. Výpočet gradientu a divergence</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnice-kontinuity">11.5. Rovnice kontinuity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#difuzni-rovnice">11.6. Difuzní rovnice</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-silny-dilec-schne-tak-dlouho">11.6.1. Proč silný dílec schne tak dlouho</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jak-rovnici-cist-a-zjednodusit">11.7. Jak rovnici číst a zjednodušit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#co-se-deje-na-povrchu-okrajove-podminky">11.8. Co se děje na povrchu: okrajové podmínky</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">11.9. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">11.9.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">11.9.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

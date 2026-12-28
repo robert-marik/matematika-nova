@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>13. Soustavy rovnic, opakování semestru &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cviceni/cviceni13';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="prev" title="12. Napětí a deformace" href="cviceni12.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body class="cviceni" data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Soustavy rovnic, opakování semestru</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-rovnic-jako-nasobeni-matic">13.1. Soustava rovnic jako násobení matic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-dvou-rovnic">13.2. Soustava dvou rovnic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-linearnich-rovnic-s-jedinym-resenim">13.3. Soustava lineárních rovnic s jediným řešením</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#teplota-v-tyci-jacobiho-metodou">13.4. Teplota v tyči Jacobiho metodou</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#osazeny-cep-ze-dvou-prvku">13.5. Osazený čep ze dvou prvků</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posouzeni-simulace">13.6. Posouzení simulace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opakovani-spolecne-ulohy">13.7. Opakování: společné úlohy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opakovani-ulohy-pro-vyrobu-nabytku">13.8. Opakování: úlohy pro výrobu nábytku</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="soustavy-rovnic-opakovani-semestru">
+<h1><span class="section-number">13. </span>Soustavy rovnic, opakování semestru<a class="headerlink" href="#soustavy-rovnic-opakovani-semestru" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><ul class="simple">
+<li><p>Zapíšeme soustavu rovnic maticí a vyřešíme ji přímo i Jacobiho metodou.</p></li>
+<li><p>Sestavíme malou úlohu metody konečných prvků.</p></li>
+<li><p>Zopakujeme semestr na úlohách z jednotlivých témat.</p></li>
+</ul>
+</div></blockquote>
+<section id="soustava-rovnic-jako-nasobeni-matic">
+<span id="pr-cv13-soustava-rovnic-jako-nasobeni-matic"></span><h2><span class="section-number">13.1. </span>Soustava rovnic jako násobení matic<a class="headerlink" href="#soustava-rovnic-jako-nasobeni-matic" title="Link to this heading">#</a></h2>
+<p>Zapište soustavu rovnic pomocí maticového násobení
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  \begin{aligned}
+2x_1-3x_2+2x_3&amp;{}=12\\
+2x_1+\phantom{1}x_2+\phantom{1}x_3&amp;{}=21\\
+-x_1+3x_2+\phantom{1}x_3&amp;{}=0\\
+\end{aligned}
+\end{split}\]</div>
+</p>
+<div class="proof example dropdown admonition" id="example-0">
+<p class="admonition-title" id="example-0"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  \begin{pmatrix}
+  2 &amp; -3 &amp; 2 \\ 2 &amp; 1 &amp; 1 \\ -1 &amp; 3&amp; 1
+\end{pmatrix}
+\begin{pmatrix}
+  x_1\\x_2\\x_3
+\end{pmatrix} = \begin{pmatrix}
+  12\\21\\0
+\end{pmatrix}
+\end{split}\]</div>
+</section>
+</div></section>
+<section id="soustava-dvou-rovnic">
+<span id="pr-cv13-soustava-dvou-rovnic"></span><h2><span class="section-number">13.2. </span>Soustava dvou rovnic<a class="headerlink" href="#soustava-dvou-rovnic" title="Link to this heading">#</a></h2>
+<p>Soustavy dvou rovnic o dvou neznámých můžeme řešit dosazovací nebo sčítací metodou. Dosazovací metoda je jednodušší, ale sčítací metodu je snadné rozšířit na libovolný počet rovnic a libovolný počet neznámých. Zopakujeme si (ze střední školy) obě metody.</p>
+<p>Truhlárna vyrábí stolek a lavici. Na stolek potřebuje <span class="math notranslate nohighlight">\(\displaystyle 2\)</span> hodiny práce a <span class="math notranslate nohighlight">\(\displaystyle 3\)</span> metry čtvereční desky, na lavici <span class="math notranslate nohighlight">\(\displaystyle 1\)</span> hodinu a <span class="math notranslate nohighlight">\(\displaystyle 4\)</span> metry čtvereční. Za týden odpracovala <span class="math notranslate nohighlight">\(\displaystyle 40\)</span> hodin a spotřebovala <span class="math notranslate nohighlight">\(\displaystyle 85\)</span> metrů čtverečních. Kolik kterých výrobků vyrobila?</p>
+<div class="proof example dropdown admonition" id="example-1">
+<p class="admonition-title" id="example-1"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Počet stolků označíme <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, počet lavic <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Platí
+<div class="math notranslate nohighlight">
+\[2x+y=40,\qquad 3x+4y=85.\]</div>
+
+<strong>Dosazovací metoda.</strong> Z první rovnice je <span class="math notranslate nohighlight">\(\displaystyle y=40-2x\)</span>. Po dosazení <span class="math notranslate nohighlight">\(\displaystyle 3x+160-8x=85\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle 5x=75\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x=15\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y=10\)</span>.</p>
+<p><strong>Sčítací metoda.</strong> První rovnici vynásobíme číslem <span class="math notranslate nohighlight">\(\displaystyle -4\)</span> a přičteme k druhé. Dostaneme <span class="math notranslate nohighlight">\(\displaystyle -5x=-75\)</span>, tedy opět <span class="math notranslate nohighlight">\(\displaystyle x=15\)</span> a z první rovnice <span class="math notranslate nohighlight">\(\displaystyle y=10\)</span>.</p>
+<p>Truhlárna vyrobila <span class="math notranslate nohighlight">\(\displaystyle 15\)</span> stolků a <span class="math notranslate nohighlight">\(\displaystyle 10\)</span> lavic. Zkouška: <span class="math notranslate nohighlight">\(\displaystyle 30+10=40\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 45+40=85\)</span>.</p>
+</section>
+</div></section>
+<section id="soustava-linearnich-rovnic-s-jedinym-resenim">
+<span id="pr-cv13-soustava-s-jedinym-resenim"></span><h2><span class="section-number">13.3. </span>Soustava lineárních rovnic s jediným řešením<a class="headerlink" href="#soustava-linearnich-rovnic-s-jedinym-resenim" title="Link to this heading">#</a></h2>
+<p>Vyřešte soustavu rovnic.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  \begin{pmatrix}
+1 &amp;2 &amp;2 \\
+2 &amp;2 &amp;-1\\
+2 &amp;3 &amp;1 \\
+\end{pmatrix}
+\begin{pmatrix}
+  x_1\\x_2\\x_3
+\end{pmatrix} =  \begin{pmatrix}
+  3\\1\\-1
+\end{pmatrix}
+\end{split}\]</div>
+<p>Soustava rovnic je asi nejdůležitější aplikace lineární algebry, ale v dnešním světě není důvod ji řešit ručně. Je však užitečné si alespoň základní manipulace vyzkoušet na jednoduchém příkladě. Tento moc času nezabere.</p>
+<div class="proof example dropdown admonition" id="example-2">
+<p class="admonition-title" id="example-2"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Rozepíšeme soustavu do rovnic
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x_1+2x_2+2x_3&amp;=3\\
+2x_1+2x_2-x_3&amp;=1\\
+2x_1+3x_2+x_3&amp;=-1
+\end{aligned}\end{split}\]</div>
+
+a z druhé i třetí rovnice vyloučíme <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span> odečtením dvojnásobku první rovnice,
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+-2x_2-5x_3&amp;=-5\\
+-x_2-3x_3&amp;=-7.
+\end{aligned}\end{split}\]</div>
+
+Z druhé rovnice je <span class="math notranslate nohighlight">\(\displaystyle x_2=7-3x_3\)</span>. Dosazení do první dává <span class="math notranslate nohighlight">\(\displaystyle -14+6x_3-5x_3=-5\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle x_3=9\)</span>. Zpětně <span class="math notranslate nohighlight">\(\displaystyle x_2=7-27=-20\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x_1=3-2\cdot(-20)-2\cdot 9=25\)</span>.</p>
+<p>Zkouška v poslední rovnici: <span class="math notranslate nohighlight">\(\displaystyle 2\cdot25+3\cdot(-20)+9=-1\)</span>.</p>
+</section>
+</div></section>
+<section id="teplota-v-tyci-jacobiho-metodou">
+<span id="pr-cv13-teplota-v-tyci-jacobiho-metodou"></span><h2><span class="section-number">13.4. </span>Teplota v tyči Jacobiho metodou<a class="headerlink" href="#teplota-v-tyci-jacobiho-metodou" title="Link to this heading">#</a></h2>
+<p>Konce tyče mají teplotu <span class="math notranslate nohighlight">\(\displaystyle 20\,^\circ\mathrm C\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 80\,^\circ\mathrm C\)</span>. Uvnitř sledujeme tři stejně vzdálené body. V ustáleném stavu je teplota každého bodu průměrem teplot obou sousedů.</p>
+<ol class="arabic simple">
+<li><p>Sestavte soustavu rovnic a zapište ji maticí.</p></li>
+<li><p>Proveďte dva kroky Jacobiho metody z nulového odhadu.</p></li>
+<li><p>Uhodněte přesné řešení z toho, co víte o ustáleném vedení tepla, a ověřte ho.</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-3">
+<p class="admonition-title" id="example-3"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Platí <span class="math notranslate nohighlight">\(\displaystyle x_1=\frac{20+x_2}2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_2=\frac{x_1+x_3}2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_3=\frac{x_2+80}2\)</span>. Po úpravě
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;2\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=\begin{pmatrix}20\\0\\80\end{pmatrix}.\end{split}\]</div>
+</p></li>
+<li><p>První krok dá <span class="math notranslate nohighlight">\(\displaystyle x_1=10\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_2=0\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_3=40\)</span>. Druhý krok dá <span class="math notranslate nohighlight">\(\displaystyle x_1=10\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_2=\frac{10+40}2=25\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_3=40\)</span>.</p></li>
+<li><p>V homogenní tyči je teplota lineární funkcí polohy, a proto <span class="math notranslate nohighlight">\(\displaystyle 35\)</span>, <span class="math notranslate nohighlight">\(\displaystyle 50\)</span>, <span class="math notranslate nohighlight">\(\displaystyle 65\,^\circ\mathrm C\)</span>. Kontrola: <span class="math notranslate nohighlight">\(\displaystyle \frac{20+50}2=35\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{35+65}2=50\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{50+80}2=65\)</span>.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="osazeny-cep-ze-dvou-prvku">
+<span id="pr-cv13-osazeny-cep-ze-dvou-prvku"></span><h2><span class="section-number">13.5. </span>Osazený čep ze dvou prvků<a class="headerlink" href="#osazeny-cep-ze-dvou-prvku" title="Link to this heading">#</a></h2>
+<p>Čep délky <span class="math notranslate nohighlight">\(\displaystyle 400\,\mathrm{mm}\)</span> má v levé polovině průřez <span class="math notranslate nohighlight">\(\displaystyle 400\,\mathrm{mm}^2\)</span>, v pravé <span class="math notranslate nohighlight">\(\displaystyle 200\,\mathrm{mm}^2\)</span>. Modul pružnosti je <span class="math notranslate nohighlight">\(\displaystyle 12\,000\,\mathrm{MPa}\)</span>. Levý konec je upevněný, pravý táhneme silou <span class="math notranslate nohighlight">\(\displaystyle 1000\,\mathrm N\)</span>. Každou polovinu považujte za jeden prvek.</p>
+<ol class="arabic simple">
+<li><p>Určete tuhosti prvků <span class="math notranslate nohighlight">\(\displaystyle k=\frac{EA}{h}\)</span>.</p></li>
+<li><p>Sestavte matici tuhosti pro všechny tři uzly a zaveďte upevnění.</p></li>
+<li><p>Vypočtěte posunutí uzlů a napětí v obou prvcích.</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-4">
+<p class="admonition-title" id="example-4"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle k_1=\frac{12\,000\cdot400}{200}=24\,000\,\mathrm N/\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle k_2=\frac{12\,000\cdot200}{200}=12\,000\,\mathrm N/\mathrm{mm}\)</span>.</p></li>
+<li><p>V prostředním uzlu se tuhosti sečtou,
+<div class="math notranslate nohighlight">
+\[\begin{split}K=\begin{pmatrix}24\,000&amp;-24\,000&amp;0\\-24\,000&amp;36\,000&amp;-12\,000\\0&amp;-12\,000&amp;12\,000\end{pmatrix}.\end{split}\]</div>
+
+Protože <span class="math notranslate nohighlight">\(\displaystyle u_0=0\)</span>, vynecháme první řádek a sloupec a zbude
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}36\,000&amp;-12\,000\\-12\,000&amp;12\,000\end{pmatrix}\begin{pmatrix}u_1\\u_2\end{pmatrix}=\begin{pmatrix}0\\1000\end{pmatrix}.\end{split}\]</div>
+</p></li>
+<li><p>Sečtením rovnic <span class="math notranslate nohighlight">\(\displaystyle 24\,000u_1=1000\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle u_1\approx0{,}042\,\mathrm{mm}\)</span>. Z první rovnice <span class="math notranslate nohighlight">\(\displaystyle u_2=3u_1=0{,}125\,\mathrm{mm}\)</span>. Napětí je <span class="math notranslate nohighlight">\(\displaystyle \sigma=E\varepsilon\)</span>, v levém prvku <span class="math notranslate nohighlight">\(\displaystyle 12\,000\cdot\frac{0{,}0417}{200}=2{,}5\,\mathrm{MPa}\)</span>, v pravém <span class="math notranslate nohighlight">\(\displaystyle 12\,000\cdot\frac{0{,}125-0{,}0417}{200}=5\,\mathrm{MPa}\)</span>. Kontrola: <span class="math notranslate nohighlight">\(\displaystyle \frac{1000}{400}=2{,}5\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \frac{1000}{200}=5\)</span>.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="posouzeni-simulace">
+<span id="pr-cv13-posouzeni-simulace"></span><h2><span class="section-number">13.6. </span>Posouzení simulace<a class="headerlink" href="#posouzeni-simulace" title="Link to this heading">#</a></h2>
+<p>Kolegyně počítala průhyb lavice na třech sítích a dostala <span class="math notranslate nohighlight">\(\displaystyle 3{,}1\,\mathrm{mm}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle 4{,}4\,\mathrm{mm}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 4{,}6\,\mathrm{mm}\)</span>. Ruční odhad pro prostě podepřený nosník je <span class="math notranslate nohighlight">\(\displaystyle 4{,}7\,\mathrm{mm}\)</span>, pro nosník na obou koncích vetknutý <span class="math notranslate nohighlight">\(\displaystyle 0{,}9\,\mathrm{mm}\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Je poslední síť dost jemná?</p></li>
+<li><p>Které podepření je v simulaci zadáno?</p></li>
+<li><p>Jak byste ověřili zatížení?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-5">
+<p class="admonition-title" id="example-5"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Změna mezi druhou a třetí sítí je asi <span class="math notranslate nohighlight">\(\displaystyle 5\,\%\)</span>, mezi první a druhou byla <span class="math notranslate nohighlight">\(\displaystyle 42\,\%\)</span>. Výsledek se ustaluje. Pro běžný návrh stačí, pro jistotu lze provést ještě jedno zjemnění.</p></li>
+<li><p>Odpovídá prostě podepřenému nosníku.</p></li>
+<li><p>Součet svislých sil v podporách musí být roven celkovému zatížení.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="opakovani-spolecne-ulohy">
+<span id="pr-cv13-opakovani-spolecne-ulohy"></span><h2><span class="section-number">13.7. </span>Opakování: společné úlohy<a class="headerlink" href="#opakovani-spolecne-ulohy" title="Link to this heading">#</a></h2>
+<p>Tyto úlohy jsou pro průmyslový design i výrobu nábytku. Skutečné otázky z písemek najdete na konci jednotlivých přednášek.</p>
+<ol class="arabic simple">
+<li><p>Lepený spoj chladne podle funkce <span class="math notranslate nohighlight">\(\displaystyle T=20+60e^{-0{,}1t}\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle T\)</span> je ve stupních Celsia a <span class="math notranslate nohighlight">\(\displaystyle t\)</span> v minutách. Vypočtěte <span class="math notranslate nohighlight">\(\displaystyle T'(10)\)</span>, uveďte jednotku a slovní význam.</p></li>
+<li><p>Průhyb police je úměrný čtvrté mocnině rozpětí. Odhadněte pomocí derivace, o kolik procent vzroste, zvětší-li se rozpětí o <span class="math notranslate nohighlight">\(\displaystyle 3\,\%\)</span>.</p></li>
+<li><p>Deska tloušťky <span class="math notranslate nohighlight">\(\displaystyle 30\,\mathrm{mm}\)</span> s vodivostí <span class="math notranslate nohighlight">\(\displaystyle 0{,}15\,\mathrm W/(\mathrm m\,\mathrm K)\)</span> je polepená vrstvou plsti tloušťky <span class="math notranslate nohighlight">\(\displaystyle 10\,\mathrm{mm}\)</span> s vodivostí <span class="math notranslate nohighlight">\(\displaystyle 0{,}05\,\mathrm W/(\mathrm m\,\mathrm K)\)</span>. Rozdíl povrchových teplot je <span class="math notranslate nohighlight">\(\displaystyle 12\,^\circ\mathrm C\)</span>. Určete ustálený tok tepla a pokles teploty na každé vrstvě.</p></li>
+<li><p>Jaké předpoklady jsou skryté v rovnici <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2}\)</span>?</p></li>
+<li><p>Ověřte, že vektor <span class="math notranslate nohighlight">\(\displaystyle (1,1)\)</span> je vlastním vektorem matice <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}3&amp;1\\1&amp;3\end{pmatrix}\)</span>, a určete vlastní číslo. Co to znamená, popisuje-li matice napětí?</p></li>
+<li><p>Po zjemnění sítě se průhyb v simulaci změnil z <span class="math notranslate nohighlight">\(\displaystyle 2{,}0\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 2{,}6\,\mathrm{mm}\)</span>. Co uděláte dál?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-6">
+<p class="admonition-title" id="example-6"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle T'(t)=-6e^{-0{,}1t}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle T'(10)=-6e^{-1}\approx-2{,}2\,^\circ\mathrm C/\mathrm{min}\)</span>. Po deseti minutách spoj chladne rychlostí asi <span class="math notranslate nohighlight">\(\displaystyle 2{,}2\)</span> stupně za minutu.</p></li>
+<li><p>Přibližně o <span class="math notranslate nohighlight">\(\displaystyle 4\cdot3\,\%=12\,\%\)</span>.</p></li>
+<li><p>Odpory jsou <span class="math notranslate nohighlight">\(\displaystyle \frac{0{,}03}{0{,}15}=0{,}2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \frac{0{,}01}{0{,}05}=0{,}2\)</span>, celkem <span class="math notranslate nohighlight">\(\displaystyle 0{,}4\,\mathrm m^2\mathrm K/\mathrm W\)</span>. Tok je <span class="math notranslate nohighlight">\(\displaystyle \frac{12}{0{,}4}=30\,\mathrm W/\mathrm m^2\)</span>. Na každé vrstvě klesne teplota o <span class="math notranslate nohighlight">\(\displaystyle 6\,^\circ\mathrm C\)</span>.</p></li>
+<li><p>Jednorozměrný děj bez zdrojů v homogenním materiálu, ve kterém difuzní koeficient nezávisí na koncentraci. Rovnice je nestacionární.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}3&amp;1\\1&amp;3\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}4\\4\end{pmatrix}=4\begin{pmatrix}1\\1\end{pmatrix}\)</span>, vlastní číslo je <span class="math notranslate nohighlight">\(\displaystyle 4\)</span>. Ve směru <span class="math notranslate nohighlight">\(\displaystyle (1,1)\)</span> působí hlavní napětí <span class="math notranslate nohighlight">\(\displaystyle 4\)</span> a na řezu kolmém k tomuto směru není smyk.</p></li>
+<li><p>Změna je <span class="math notranslate nohighlight">\(\displaystyle 30\,\%\)</span>, síť je příliš hrubá. Budu ji dál zjemňovat, dokud se výsledek neustálí, a porovnám ho s ručním odhadem.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="opakovani-ulohy-pro-vyrobu-nabytku">
+<span id="pr-cv13-opakovani-ulohy-pro-vyrobu-nabytku"></span><h2><span class="section-number">13.8. </span>Opakování: úlohy pro výrobu nábytku<a class="headerlink" href="#opakovani-ulohy-pro-vyrobu-nabytku" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Otevřený box se čtvercovým dnem má mít objem <span class="math notranslate nohighlight">\(\displaystyle 108\,\mathrm{dm}^3\)</span>. Najděte rozměry, při kterých je spotřeba desky na dno a čtyři stěny nejmenší. Tloušťku desky zanedbejte.</p></li>
+<li><p>Vlhkost dílce tloušťky <span class="math notranslate nohighlight">\(\displaystyle 20\,\mathrm{mm}\)</span> je v hloubce <span class="math notranslate nohighlight">\(\displaystyle x\)</span> dána funkcí <span class="math notranslate nohighlight">\(\displaystyle w(x)=14-0{,}06(x-10)^2\)</span> v procentech. Vypočtěte střední hodnotu vlhkosti.</p></li>
+<li><p>Vlhkost dílce <span class="math notranslate nohighlight">\(\displaystyle m\)</span> (v procentech) klesá rychlostí <span class="math notranslate nohighlight">\(\displaystyle 0{,}2(m-10)\)</span> procentních bodů za den a na začátku je <span class="math notranslate nohighlight">\(\displaystyle 30\,\%\)</span>. Sestavte diferenciální rovnici, vyřešte ji a určete, kdy vlhkost klesne na <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span>.</p></li>
+<li><p>Uzavřený profil má vnější rozměry <span class="math notranslate nohighlight">\(\displaystyle 40\times60\,\mathrm{mm}\)</span> a dutinu <span class="math notranslate nohighlight">\(\displaystyle 30\times50\,\mathrm{mm}\)</span> se společným středem. Určete kvadratický moment pro ohyb, při kterém je výška průřezu <span class="math notranslate nohighlight">\(\displaystyle 60\,\mathrm{mm}\)</span>, a porovnejte ho s plným průřezem.</p></li>
+<li><p>Teplota v desce je <span class="math notranslate nohighlight">\(\displaystyle T=x^2-3y^2\)</span>, vodivost je <span class="math notranslate nohighlight">\(\displaystyle \lambda=2\)</span> (bez jednotek). Určete tok tepla a jeho divergenci. Deska nemá zdroje. Ohřívá se, nebo chladne?</p></li>
+<li><p>Najděte hlavní napětí a hlavní směry pro tenzor napětí <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}4&amp;2\\2&amp;1\end{pmatrix}\,\mathrm{MPa}\)</span>.</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-7">
+<p class="admonition-title" id="example-7"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Strana dna je <span class="math notranslate nohighlight">\(\displaystyle a\)</span>, výška <span class="math notranslate nohighlight">\(\displaystyle h=\frac{108}{a^2}\)</span>. Spotřeba je <span class="math notranslate nohighlight">\(\displaystyle S(a)=a^2+4ah=a^2+\frac{432}a\)</span>. Z rovnice <span class="math notranslate nohighlight">\(\displaystyle S'(a)=2a-\frac{432}{a^2}=0\)</span> plyne <span class="math notranslate nohighlight">\(\displaystyle a^3=216\)</span>, <span class="math notranslate nohighlight">\(\displaystyle a=6\,\mathrm{dm}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle h=3\,\mathrm{dm}\)</span>. Pro menší <span class="math notranslate nohighlight">\(\displaystyle a\)</span> je derivace záporná, pro větší kladná, jde tedy o minimum. Spotřeba je <span class="math notranslate nohighlight">\(\displaystyle 108\,\mathrm{dm}^2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac1{20}\int_0^{20}\left(14-0{,}06(x-10)^2\right)\mathrm dx=14-\frac{0{,}06}{20}\left[\frac{(x-10)^3}3\right]_0^{20}=14-\frac{0{,}06}{20}\cdot\frac{2000}3=12\,\%\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dm}{\mathrm dt}=-0{,}2(m-10)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle m(0)=30\)</span>. Separací <span class="math notranslate nohighlight">\(\displaystyle \int\frac{\mathrm dm}{m-10}=-0{,}2\int\mathrm dt\)</span>, odkud <span class="math notranslate nohighlight">\(\displaystyle m=10+20e^{-0{,}2t}\)</span>. Podmínka <span class="math notranslate nohighlight">\(\displaystyle 12=10+20e^{-0{,}2t}\)</span> dává <span class="math notranslate nohighlight">\(\displaystyle t=\frac{\ln 10}{0{,}2}\approx11{,}5\)</span> dne.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle I=\frac{40\cdot60^3-30\cdot50^3}{12}=\frac{8\,640\,000-3\,750\,000}{12}=407\,500\,\mathrm{mm}^4\)</span>. Plný průřez má <span class="math notranslate nohighlight">\(\displaystyle 720\,000\,\mathrm{mm}^4\)</span>. Profil má <span class="math notranslate nohighlight">\(\displaystyle 57\,\%\)</span> tuhosti plného průřezu, ale jen <span class="math notranslate nohighlight">\(\displaystyle 37{,}5\,\%\)</span> jeho materiálu.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \nabla T=\begin{pmatrix}2x\\-6y\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec q=-2\nabla T=\begin{pmatrix}-4x\\12y\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \nabla\cdot\vec q=-4+12=8\)</span>. Divergence je kladná, z každého místa více tepla odtéká, než přitéká, a deska chladne.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle (4-\lambda)(1-\lambda)-4=\lambda^2-5\lambda=0\)</span>, hlavní napětí jsou <span class="math notranslate nohighlight">\(\displaystyle 5\,\mathrm{MPa}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 0\)</span>. Pro <span class="math notranslate nohighlight">\(\displaystyle \lambda=5\)</span> je směr <span class="math notranslate nohighlight">\(\displaystyle (2,1)\)</span>, pro <span class="math notranslate nohighlight">\(\displaystyle \lambda=0\)</span> směr <span class="math notranslate nohighlight">\(\displaystyle (-1,2)\)</span>. Materiál je tedy ve skutečnosti namáhán jen tahem v jediném směru.</p></li>
+</ol>
+</section>
+</div></section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cviceni12.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">12. </span>Napětí a deformace</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-rovnic-jako-nasobeni-matic">13.1. Soustava rovnic jako násobení matic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-dvou-rovnic">13.2. Soustava dvou rovnic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-linearnich-rovnic-s-jedinym-resenim">13.3. Soustava lineárních rovnic s jediným řešením</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#teplota-v-tyci-jacobiho-metodou">13.4. Teplota v tyči Jacobiho metodou</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#osazeny-cep-ze-dvou-prvku">13.5. Osazený čep ze dvou prvků</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posouzeni-simulace">13.6. Posouzení simulace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opakovani-spolecne-ulohy">13.7. Opakování: společné úlohy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opakovani-ulohy-pro-vyrobu-nabytku">13.8. Opakování: úlohy pro výrobu nábytku</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>9. Determinanty, inverze, vlastní čísla a směry &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cviceni/cviceni09';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="10. Anizotropie a transformace tenzoru" href="cviceni10.html" />
+    <link rel="prev" title="8. Matice a transformace tvaru" href="cviceni08.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body class="cviceni" data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Determinanty, inverze, vlastní čísla a směry</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obsah-dilce-z-vykresu">9.1. Obsah dílce z výkresu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-determinantu">9.2. Výpočet determinantů</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vraceni-transformace">9.3. Vrácení transformace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vektor-ktery-neni-vlastnim-smerem">9.4. Vektor, který není vlastním směrem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vektor-ktery-je-vlastnim-smerem">9.5. Vektor, který je vlastním směrem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-s-nulami-na-prave-strane">9.6. Soustava s nulami na pravé straně</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vlastni-cisla-a-vektory-matice-2-times-2">9.7. Vlastní čísla a vektory matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transformace-matice-2-times-2-na-diagonalni-tvar">9.8. Transformace matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span> na diagonální tvar</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="determinanty-inverze-vlastni-cisla-a-smery">
+<h1><span class="section-number">9. </span>Determinanty, inverze, vlastní čísla a směry<a class="headerlink" href="#determinanty-inverze-vlastni-cisla-a-smery" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><ul class="simple">
+<li><p>Naučíme se počítat determinanty a inverzní matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span> a najít vlastní čísla a vlastní směry.</p></li>
+<li><p>Vlastní čísla umí numericky najít počítače, WolframAlpha, Python, Matlab, … Ručně počítáme jen malé matice, abychom výsledkům rozuměli.</p></li>
+<li><p>Některé výpočty jsou v <a class="reference external" href="https://gist.github.com/robert-marik/87a5c146c98a8dc0840633e96a417214">zápisníku pro Python</a>.</p></li>
+</ul>
+</div></blockquote>
+<section id="obsah-dilce-z-vykresu">
+<span id="pr-cv09-obsah-dilce-z-vykresu"></span><h2><span class="section-number">9.1. </span>Obsah dílce z výkresu<a class="headerlink" href="#obsah-dilce-z-vykresu" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Trojúhelníková police do rohu má na výkresu vrcholy <span class="math notranslate nohighlight">\(\displaystyle (0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (80,20)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (30,60)\)</span> v centimetrech. Vypočtěte její obsah pomocí determinantu.</p></li>
+<li><p>Výkres dílce o obsahu <span class="math notranslate nohighlight">\(\displaystyle 0{,}4\,\mathrm{m}^2\)</span> upravíme v grafickém programu maticí <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}1{,}5&amp;0{,}5\\0&amp;2\end{pmatrix}\)</span>. Jaký obsah bude mít upravený dílec?</p></li>
+<li><p>Studentka omylem použila matici <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}2&amp;4\\1&amp;2\end{pmatrix}\)</span> a z výkresu zbyla jediná čára. Vysvětlete proč.</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-0">
+<p class="admonition-title" id="example-0"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Vektory stran vycházejících z počátku jsou <span class="math notranslate nohighlight">\(\displaystyle (80,20)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (30,60)\)</span>. Rovnoběžník s těmito stranami má obsah <div class="math notranslate nohighlight">
+\[\begin{split}\begin{vmatrix}80&amp;30\\20&amp;60\end{vmatrix}=80\cdot 60-30\cdot 20=4200.\end{split}\]</div>
+ Trojúhelník je jeho polovina, police má tedy obsah <span class="math notranslate nohighlight">\(\displaystyle 2100\,\mathrm{cm}^2=0{,}21\,\mathrm{m}^2\)</span>.</p></li>
+<li><p>Determinant je <span class="math notranslate nohighlight">\(\displaystyle 1{,}5\cdot 2-0{,}5\cdot 0=3\)</span>. Obsah se zvětší třikrát na <span class="math notranslate nohighlight">\(\displaystyle 1{,}2\,\mathrm{m}^2\)</span>.</p></li>
+<li><p>Determinant je <span class="math notranslate nohighlight">\(\displaystyle 2\cdot 2-4\cdot 1=0\)</span>. Oba sloupce jsou násobkem vektoru <span class="math notranslate nohighlight">\(\displaystyle (2,1)\)</span>, takže se každý bod zobrazí na přímku s tímto směrem. Obsah je nulový a úpravu nelze vrátit zpět.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="vypocet-determinantu">
+<span id="pr-cv09-vypocet-determinantu"></span><h2><span class="section-number">9.2. </span>Výpočet determinantů<a class="headerlink" href="#vypocet-determinantu" title="Link to this heading">#</a></h2>
+<p>Určete následující determinanty.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle D_1=  \begin{vmatrix}    2 &amp; -1 \\ 4 &amp;3  \end{vmatrix}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle D_2=  \begin{vmatrix}    2 &amp; -1 \\ x-4 &amp;y-3  \end{vmatrix}\)</span>
+(<span class="math notranslate nohighlight">\(\displaystyle D_2=0\)</span> je přímka daná bodem <span class="math notranslate nohighlight">\(\displaystyle (4,3)\)</span> a směrovým vektorem <span class="math notranslate nohighlight">\(\displaystyle (2,-1)\)</span>)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle D_3=  \begin{vmatrix}    2-\lambda &amp; -1 \\ 4 &amp; 3-\lambda  \end{vmatrix}\)</span> (charakteristický polynom matice z prvního bodu)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle D_4=  \begin{vmatrix}    1 &amp; -1 &amp; 0\\ 2 &amp; 3 &amp; 1 \\ -1 &amp;-1 &amp; 2\end{vmatrix}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle D_5=  \begin{vmatrix}    a &amp; -1 &amp; 0\\ 2 &amp; 3 &amp; 1 \\ -1 &amp;-1 &amp; 2\end{vmatrix}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle D_6=  \begin{vmatrix}    2-\lambda &amp; 0 &amp; 0\\ 0 &amp; 3-\lambda &amp; 0 \\ 0 &amp; 0&amp; 7-\lambda \end{vmatrix}\)</span>  (charakteristický polynom diagonální matice)</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-1">
+<p class="admonition-title" id="example-1"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  \begin{aligned}
+    D_1&amp;=2\cdot 3 - (-1)\cdot 4=6+4=10\\
+    D_2&amp;=2\cdot(y-3)-(-1)\cdot (x-4)=2y-6+x-4=x+2y-10\\
+    D_3&amp;=(2-\lambda)\cdot(3-\lambda)-(-1)\cdot 4 = \lambda^2-5\lambda+10\\
+    D_4&amp;=1\cdot 3\cdot 2+2\cdot(-1)\cdot 0+(-1)\cdot(-1)\cdot 1\\&amp;\quad-\bigl[0\cdot 3\cdot(-1)+1\cdot(-1)\cdot 1+2\cdot(-1)\cdot 2\bigr]=7+5=12\\
+    D_5&amp;=6a+0+1-(0-a-4)=7a+5\\
+    D_6&amp;=(2-\lambda)(3-\lambda)(7-\lambda)
+\end{aligned}
+\end{split}\]</div>
+</section>
+</div></section>
+<section id="vraceni-transformace">
+<span id="pr-cv09-vraceni-transformace"></span><h2><span class="section-number">9.3. </span>Vrácení transformace<a class="headerlink" href="#vraceni-transformace" title="Link to this heading">#</a></h2>
+<p>Dílec na výkresu jsme upravili maticí <span class="math notranslate nohighlight">\(\displaystyle A=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Najděte inverzní matici a ověřte ji vynásobením.</p></li>
+<li><p>Otvor pro šroub má po úpravě souřadnice <span class="math notranslate nohighlight">\(\displaystyle (7,5)\)</span>. Kde byl před úpravou?</p></li>
+<li><p>Která matice vrátí otočení o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> proti směru hodinových ručiček?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-2">
+<p class="admonition-title" id="example-2"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Determinant je <span class="math notranslate nohighlight">\(\displaystyle 2\cdot 1-1\cdot 1=1\)</span>. Prvky na hlavní diagonále prohodíme, zbylým změníme znaménko a vydělíme determinantem. <div class="math notranslate nohighlight">
+\[\begin{split}A^{-1}=\begin{pmatrix}1&amp;-1\\-1&amp;2\end{pmatrix},\qquad A^{-1}A=\begin{pmatrix}1&amp;-1\\-1&amp;2\end{pmatrix}\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\end{split}\]</div>
+</p></li>
+<li><p>Původní poloha je <div class="math notranslate nohighlight">
+\[\begin{split}A^{-1}\begin{pmatrix}7\\5\end{pmatrix}=\begin{pmatrix}7-5\\-7+10\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix}.\end{split}\]</div>
+ Kontrola: <span class="math notranslate nohighlight">\(\displaystyle A\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}7\\5\end{pmatrix}\)</span>.</p></li>
+<li><p>Otočení má matici <span class="math notranslate nohighlight">\(\displaystyle R=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\)</span>. Matice rotace je ortogonální, stačí ji tedy transponovat, <span class="math notranslate nohighlight">\(\displaystyle R^{-1}=R^T=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\)</span>. Je to otočení o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> po směru hodinových ručiček.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="vektor-ktery-neni-vlastnim-smerem">
+<span id="pr-cv09-vektor-ktery-neni-vlastnim-smerem"></span><h2><span class="section-number">9.4. </span>Vektor, který není vlastním směrem<a class="headerlink" href="#vektor-ktery-neni-vlastnim-smerem" title="Link to this heading">#</a></h2>
+<p>Ukažte, že vektor <span class="math notranslate nohighlight">\(\displaystyle \vec a=  \begin{pmatrix}    1\\2  \end{pmatrix}\)</span>
+není vlastním směrem matice <div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{pmatrix}  3&amp; 0 \\ 2 &amp;4\end{pmatrix}.\end{split}\]</div>
+</p>
+<div class="proof example dropdown admonition" id="example-3">
+<p class="admonition-title" id="example-3"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Pomocí maticového násobení vidíme, že platí
+<div class="math notranslate nohighlight">
+\[\begin{split} A\vec a=\begin{pmatrix}  3&amp; 0 \\ 2 &amp;4\end{pmatrix}\begin{pmatrix}  1\\2\end{pmatrix}=\begin{pmatrix}  3\\2\end{pmatrix}+2\begin{pmatrix}  0\\4\end{pmatrix}=\begin{pmatrix}  3\\10\end{pmatrix}.\end{split}\]</div>
+</p>
+<p>Výsledkem zobrazení vektoru pomocí matice je vektor, který není násobkem původního vektoru (podle první komponenty by se muselo jednat o trojnásobek, ale to nekoresponduje s druhou komponentou) a proto se nejedná o vlastní vektor matice.</p>
+</section>
+</div></section>
+<section id="vektor-ktery-je-vlastnim-smerem">
+<span id="pr-cv09-vektor-ktery-je-vlastnim-smerem"></span><h2><span class="section-number">9.5. </span>Vektor, který je vlastním směrem<a class="headerlink" href="#vektor-ktery-je-vlastnim-smerem" title="Link to this heading">#</a></h2>
+<p>Ukažte, že vektor <span class="math notranslate nohighlight">\(\displaystyle \vec a=  \begin{pmatrix}    2\\3  \end{pmatrix}\)</span>  je vlastním směrem matice <div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{pmatrix}  6&amp; 0 \\ 3 &amp;4\end{pmatrix}\end{split}\]</div>
+  a určete příslušné vlastní číslo.</p>
+<div class="proof example dropdown admonition" id="example-4">
+<p class="admonition-title" id="example-4"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Pomocí maticového násobení vidíme, že platí
+<div class="math notranslate nohighlight">
+\[\begin{split}A\vec a=\begin{pmatrix}  6&amp; 0 \\ 3 &amp;4\end{pmatrix}\begin{pmatrix}  2\\3\end{pmatrix}=2\begin{pmatrix}  6\\3\end{pmatrix}+3\begin{pmatrix}  0\\4\end{pmatrix}=\begin{pmatrix}  12\\18\end{pmatrix}.\end{split}\]</div>
+</p>
+<p>Výsledkem zobrazení vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec a\)</span> pomocí matice je vektor <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}  12\\18\end{pmatrix},\)</span> který je šestinásobkem původního vektoru <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}  2\\3\end{pmatrix}\)</span>.
+Protože je obraz násobkem vzoru, jedná se o vlastní vektor matice. Příslušné vlastní číslo je <span class="math notranslate nohighlight">\(\displaystyle 6\)</span>, protože se vektor zobrazuje na svůj šestinásobek.</p>
+</section>
+</div></section>
+<section id="soustava-s-nulami-na-prave-strane">
+<span id="pr-cv09-soustava-s-nulami-na-prave-strane"></span><h2><span class="section-number">9.6. </span>Soustava s nulami na pravé straně<a class="headerlink" href="#soustava-s-nulami-na-prave-strane" title="Link to this heading">#</a></h2>
+<p>Při hledání vlastních vektorů řešíme soustavy, které mají na pravé straně samé nuly. Najděte všechna řešení následujících soustav.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}3&amp;-6\\-1&amp;2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}3&amp;-6\\1&amp;2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}\)</span></p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-5">
+<p class="admonition-title" id="example-5"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Determinant je <span class="math notranslate nohighlight">\(\displaystyle 3\cdot 2-(-6)\cdot(-1)=0\)</span>. První rovnice je <span class="math notranslate nohighlight">\(\displaystyle (-3)\)</span>násobkem druhé, takže stačí druhá rovnice <span class="math notranslate nohighlight">\(\displaystyle -x+2y=0\)</span>. Volbou <span class="math notranslate nohighlight">\(\displaystyle y=1\)</span> dostaneme <span class="math notranslate nohighlight">\(\displaystyle x=2\)</span>. Řešením je vektor <span class="math notranslate nohighlight">\(\displaystyle (2,1)\)</span> a každý jeho násobek, tedy <span class="math notranslate nohighlight">\(\displaystyle (2t,t)\)</span> pro libovolné reálné <span class="math notranslate nohighlight">\(\displaystyle t\)</span>.</p></li>
+<li><p>Determinant je <span class="math notranslate nohighlight">\(\displaystyle 3\cdot 2-(-6)\cdot 1=12\neq 0\)</span>. Jediným řešením je <span class="math notranslate nohighlight">\(\displaystyle x=0\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y=0\)</span>. Ověříme to i přímo. Z první rovnice je <span class="math notranslate nohighlight">\(\displaystyle x=2y\)</span> a po dosazení do druhé <span class="math notranslate nohighlight">\(\displaystyle 4y=0\)</span>.</p></li>
+</ol>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-6">
+<span id="pr-cv09-soustava-s-nekonecne-mnoha-resenimi"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 9.9 </span> (Soustava lineárních rovnic s nekonečně mnoha řešeními)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Vyřešte soustavu rovnic.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  \begin{pmatrix}
+3 &amp;-1 &amp;-1 &amp;-1\\ 
+2 &amp;1 &amp;1 &amp;-2 \\
+1 &amp;-2 &amp;-2 &amp;1 \\
+3 &amp;-1 &amp;-1 &amp;1 \\
+\end{pmatrix}
+\begin{pmatrix}
+  x_1 \\ x_2 \\x_3\\x_4
+\end{pmatrix} =  \begin{pmatrix}
+  0 \\ 0 \\0\\0
+\end{pmatrix}
+\end{split}\]</div>
+<p><em>Soustava s nekonečně mnoha řešeními typicky vychází při
+hledání vlastních vektorů matice. Na tomto příkladě si osaháme případ
+homogenní soustavy a jednoparametrického řešení, tj. případ, který
+při výpočtu vlastních vektorů vychází nejčastěji.</em></p>
+<div class="proof example dropdown admonition" id="example-7">
+<p class="admonition-title" id="example-7"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>První a čtvrtá rovnice mají stejnou levou stranu až na poslední člen. Zapíšeme je jako
+<div class="math notranslate nohighlight">
+\[3x_1-x_2-x_3=x_4,\qquad 3x_1-x_2-x_3=-x_4.\]</div>
+
+Musí tedy platit <span class="math notranslate nohighlight">\(\displaystyle x_4=-x_4\)</span>, neboli <span class="math notranslate nohighlight">\(\displaystyle x_4=0\)</span>. Zbývají rovnice
+<div class="math notranslate nohighlight">
+\[3x_1-(x_2+x_3)=0,\qquad 2x_1+(x_2+x_3)=0,\qquad x_1-2(x_2+x_3)=0.\]</div>
+
+Sečtením prvních dvou dostaneme <span class="math notranslate nohighlight">\(\displaystyle 5x_1=0\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle x_1=0\)</span>. Potom <span class="math notranslate nohighlight">\(\displaystyle x_2+x_3=0\)</span> a třetí rovnice je také splněna. Zvolíme <span class="math notranslate nohighlight">\(\displaystyle x_2=t\)</span> a všechna řešení jsou
+<div class="math notranslate nohighlight">
+\[(x_1,x_2,x_3,x_4)=(0,t,-t,0),\qquad t\in\mathbb R.\]</div>
+
+Řešení tvoří násobky jediného nenulového vektoru <span class="math notranslate nohighlight">\(\displaystyle (0,1,-1,0)\)</span>, stejně jako u vlastních vektorů.</p>
+</section>
+</div></section>
+</div></section>
+<section id="vlastni-cisla-a-vektory-matice-2-times-2">
+<span id="pr-cv09-vlastni-cisla-a-vektory-matice-22"></span><h2><span class="section-number">9.7. </span>Vlastní čísla a vektory matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span><a class="headerlink" href="#vlastni-cisla-a-vektory-matice-2-times-2" title="Link to this heading">#</a></h2>
+<p>Najděte vlastní čísla matice <div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{pmatrix}  -2 &amp; 2 \\ 2 &amp;1\end{pmatrix}\end{split}\]</div>
+
+a jim příslušné vlastní vektory.</p>
+<div class="proof example dropdown admonition" id="example-8">
+<p class="admonition-title" id="example-8"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Vlastní čísla jsou nulovými body determinantu
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{vmatrix}  -2-\lambda &amp;2 \\ 2 &amp; 1-\lambda\end{vmatrix}=(-2-\lambda)(1-\lambda)-(2)(2)=\lambda^2+\lambda-6=(\lambda-2)(\lambda+3).\end{split}\]</div>
+</p>
+<p><strong>Vlastní číslo <span class="math notranslate nohighlight">\(\displaystyle \lambda_1=2\)</span>.</strong>
+Protože platí <div class="math notranslate nohighlight">
+\[\begin{split}A-2 I=\begin{pmatrix}  -2 &amp; 2\\2&amp;1\end{pmatrix}-\begin{pmatrix}  2&amp;0\\0&amp;2\end{pmatrix}=\begin{pmatrix}  -4 &amp; 2\\ 2 &amp;-1\end{pmatrix},\end{split}\]</div>
+
+řešíme soustavu
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}-4 &amp; 2\\ 2 &amp;-1\end{pmatrix}\begin{pmatrix}  x_1\\x_2\end{pmatrix}=\begin{pmatrix}  0\\0\end{pmatrix},\end{split}\]</div>
+
+která má nekonečně mnoho řešení. Musíme najít alespoň jedno nenulové řešení. Pokud zapíšeme jako soustavu rovnic, dostáváme druhou rovnici ve tvaru
+<div class="math notranslate nohighlight">
+\[2x_1-x_2=0\]</div>
+ a první rovnice je jejím násobkem. Volbou <span class="math notranslate nohighlight">\(\displaystyle x_1=1\)</span> dostáváme <span class="math notranslate nohighlight">\(\displaystyle x_2=2x_1=2\)</span> a vlastní vektor příslušný vlastnímu číslu <span class="math notranslate nohighlight">\(\displaystyle \lambda_1=2\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \vec e_1= \begin{pmatrix}
+  1\\2
+\end{pmatrix}.\)</span> Tento vektor je dán jednoznačně až na nenulový konstantní násobek.</p>
+<p><strong>Vlastní číslo <span class="math notranslate nohighlight">\(\displaystyle \lambda_2=-3\)</span>.</strong>
+Protože platí <div class="math notranslate nohighlight">
+\[\begin{split}A-(-3) I=\begin{pmatrix}  -2 &amp; 2\\2&amp;1\end{pmatrix}+\begin{pmatrix}  3&amp;0\\0&amp;3\end{pmatrix}=\begin{pmatrix}  1 &amp; 2\\ 2 &amp;4\end{pmatrix},\end{split}\]</div>
+řešíme soustavu <div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}1 &amp; 2\\ 2 &amp;4\end{pmatrix}\begin{pmatrix}  x_1\\x_2\end{pmatrix}=\begin{pmatrix}  0\\0\end{pmatrix},\end{split}\]</div>
+
+která má nekonečně mnoho řešení. Musíme najít alespoň jedno nenulové řešení. Pokud zapíšeme jako soustavu rovnic, dostáváme první rovnici ve tvaru
+<div class="math notranslate nohighlight">
+\[x_1+2x_2=0\]</div>
+ a druhá rovnice je jejím násobkem. Volbou <span class="math notranslate nohighlight">\(\displaystyle x_2=1\)</span> dostáváme <span class="math notranslate nohighlight">\(\displaystyle x_1=-2x_2=-2\)</span> a vlastní vektor příslušný vlastnímu číslu <span class="math notranslate nohighlight">\(\displaystyle \lambda_2=-3\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \vec e_2=\begin{pmatrix}   -2\\1\end{pmatrix}.\)</span> Tento vektor je dán jednoznačně až na nenulový konstantní násobek.</p>
+<p><strong>Poznámka.</strong> Protože je matice symetrická, jsou vlastní vektory na sebe kolmé. Proto není nutné druhý vektor počítat, ale stačí vzít libovolný vektor kolmý k prvnímu vlastnímu vektoru. V praxi tedy stačí vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec e_1\)</span> prohodit komponenty a na první nebo druhé pozici změnit znaménko. Tím dostaneme vektor <span class="math notranslate nohighlight">\(\displaystyle \vec e_2\)</span>.</p>
+</section>
+</div></section>
+<section id="transformace-matice-2-times-2-na-diagonalni-tvar">
+<span id="pr-cv09-transformace-na-diagonalni-tvar"></span><h2><span class="section-number">9.8. </span>Transformace matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span> na diagonální tvar<a class="headerlink" href="#transformace-matice-2-times-2-na-diagonalni-tvar" title="Link to this heading">#</a></h2>
+<p>Uvažujme symetrickou matici
+<div class="math notranslate nohighlight">
+\[\begin{split} A=  \begin{pmatrix}  3 &amp; 1\\  1 &amp; 3\end{pmatrix}.\end{split}\]</div>
+</p>
+<ol class="arabic simple">
+<li><p>Určete vlastní čísla a jednotkové vlastní vektory této matice.</p></li>
+<li><p>Sestavte matici <span class="math notranslate nohighlight">\(\displaystyle P\)</span> tak, aby ve sloupcích obsahovala jednotkové vlastní vektory.
+Pokud je to možné, napište matici <span class="math notranslate nohighlight">\(\displaystyle P\)</span> tak, aby její determinant byl kladný.</p></li>
+<li><p>Ověřte, že  <span class="math notranslate nohighlight">\(\displaystyle P^TAP=D\)</span>  je diagonální matice.</p></li>
+</ol>
+<p><em>Návod: Vlastní vektory příslušné různým vlastním číslům jsou na sebe kolmé.</em></p>
+<div class="proof example dropdown admonition" id="example-9">
+<p class="admonition-title" id="example-9"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Charakteristický polynom je
+<div class="math notranslate nohighlight">
+\[\begin{split}  \begin{vmatrix}    3-\lambda &amp; 1\\1 &amp; 3-\lambda  \end{vmatrix}  =(3-\lambda)^2-1=9-6\lambda+\lambda^2-1=\lambda^2-6\lambda+8=(\lambda-4)(\lambda-2)\end{split}\]</div>
+
+a vlastní čísla jsou <span class="math notranslate nohighlight">\(\displaystyle \lambda_1=2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \lambda_2=4\)</span>.
+Protože platí
+<div class="math notranslate nohighlight">
+\[\begin{split}A-\lambda_1 I  =  \begin{pmatrix}    3-2 &amp; 1 \\    1 &amp;3-2  \end{pmatrix}  =    \begin{pmatrix}    1 &amp; 1 \\    1 &amp;1  \end{pmatrix},\end{split}\]</div>
+
+je vlastní vektor příslušný vlastní hodnotě <span class="math notranslate nohighlight">\(\displaystyle \lambda_1\)</span> řešením soustavy
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}    1 &amp; 1 \\ 1 &amp;1  \end{pmatrix}\begin{pmatrix}  x_1\\x_2\end{pmatrix}=  \begin{pmatrix}    0\\0  \end{pmatrix}\end{split}\]</div>
+
+To je vlastně dvakrát zopakovaná rovnice
+<div class="math notranslate nohighlight">
+\[  x_1+x_2=0,\]</div>
+
+která má řešení například <span class="math notranslate nohighlight">\(\displaystyle x_1=1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x_2=-1\)</span>. Protože délka vektoru <span class="math notranslate nohighlight">\(\displaystyle (1,-1)\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \sqrt{1^2+(-1)^2}=\sqrt 2\)</span>, jednotkový vlastní vektor je <span class="math notranslate nohighlight">\(\displaystyle e_1=\left(\frac 1{\sqrt 2}, -\frac 1 {\sqrt 2}\right)^T\)</span>. Podobně by se dal najít jednotkový vlastní vektor příslušný druhé vlastní hodnotě, ale protože oba vektory musí být na sebe kolmé, stačí vzít jednotkový vektor, který je k <span class="math notranslate nohighlight">\(\displaystyle e_1\)</span> kolmý, například
+<span class="math notranslate nohighlight">\(\displaystyle e_2=\left(\frac 1{\sqrt 2}, \frac 1 {\sqrt 2}\right)^T\)</span>. Matici <span class="math notranslate nohighlight">\(\displaystyle P\)</span> můžeme vzít
+s <span class="math notranslate nohighlight">\(\displaystyle e_1\)</span> v prvním a <span class="math notranslate nohighlight">\(\displaystyle e_2\)</span> ve druhém sloupci, tj.
+<div class="math notranslate nohighlight">
+\[\begin{split}    P=  \begin{pmatrix}      \frac 1{\sqrt 2} &amp; \frac 1{\sqrt 2}\\      -\frac {1}{\sqrt 2} &amp; \frac 1{\sqrt 2}    \end{pmatrix}.  \end{split}\]</div>
+
+Rychlý výpočet ukazuje, že matice <span class="math notranslate nohighlight">\(\displaystyle P\)</span> má determinant roven jedné. Kdyby vyšel roven minus jedné, stačí prohodit sloupce nebo jeden sloupec vynásobit faktorem <span class="math notranslate nohighlight">\(\displaystyle -1\)</span>.</p>
+<p>Pokud ještě před násobením matic vytkneme opakující se faktor z obou matic, násobením dostáváme
+<div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}  P^TAP&amp;=\begin{pmatrix}      \frac 1{\sqrt 2} &amp; -\frac 1{\sqrt 2}\\      \frac {1}{\sqrt 2} &amp; \frac 1{\sqrt 2}    \end{pmatrix}        \begin{pmatrix}    3 &amp; 1 \\ 1 &amp;3  \end{pmatrix}  \begin{pmatrix}      \frac 1{\sqrt 2} &amp; \frac 1{\sqrt 2}\\      -\frac {1}{\sqrt 2} &amp; \frac 1{\sqrt 2}    \end{pmatrix}\\&amp;    =\frac 1{\sqrt 2}\frac 1{\sqrt 2}    \begin{pmatrix}      1 &amp; -1 \\ 1 &amp;1    \end{pmatrix}        \begin{pmatrix}    3 &amp; 1 \\ 1 &amp;3  \end{pmatrix}    \begin{pmatrix}      1 &amp; 1 \\ -1 &amp;1    \end{pmatrix}    \\&amp;=    \frac 1{2}    \begin{pmatrix}      1 &amp; -1 \\ 1 &amp;1    \end{pmatrix}    \begin{pmatrix}      2 &amp; 4 \\-2 &amp; 4    \end{pmatrix}    \\&amp;=    \frac 1{ 2}    \begin{pmatrix}      4&amp; 0 \\ 0&amp; 8    \end{pmatrix}=    \begin{pmatrix}      2&amp; 0 \\0&amp; 4    \end{pmatrix}.  \end{aligned}\end{split}\]</div>
+
+Podle očekávání vyšla diagonální matice s vlastními hodnotami v hlavní diagonále.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-10">
+<span id="pr-cv09-pomer-delky-vzoru-a-obrazu-vektoru"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 9.10 </span> (Poměr délky vzoru a obrazu vektoru)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Pro matici <div class="math notranslate nohighlight">
+\[\begin{split}A= \begin{pmatrix}   3&amp;1\\1&amp;3 \end{pmatrix}\end{split}\]</div>
+ z příkladu o transformaci na diagonální tvar a vektor <div class="math notranslate nohighlight">
+\[\begin{split}\vec u=\begin{pmatrix}  -1\\2\end{pmatrix}\end{split}\]</div>
+
+určete podíl délky obrazu <span class="math notranslate nohighlight">\(\displaystyle A\vec u\)</span> a vzoru <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span> při zobrazení pomocí matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span>. Ověřte, že tento podíl leží mezi menší a větší vlastní hodnotou, které vyšly v tomto příkladě.</p>
+<div class="proof example dropdown admonition" id="example-11">
+<p class="admonition-title" id="example-11"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Platí
+<div class="math notranslate nohighlight">
+\[\begin{split}A\vec u=\begin{pmatrix}  3&amp;1\\1&amp;3\end{pmatrix}\begin{pmatrix}  -1\\2\end{pmatrix}=-\begin{pmatrix}  3\\1\end{pmatrix}+2\begin{pmatrix}  1\\3\end{pmatrix}=\begin{pmatrix}  -1\\5\end{pmatrix}\end{split}\]</div>
+
+a výpočtem délek vektorů
+dostáváme
+<div class="math notranslate nohighlight">
+\[||\vec u||=\sqrt{(-1)^2+(2)^2}=\sqrt 5\]</div>
+
+a
+<div class="math notranslate nohighlight">
+\[||A\vec u||=\sqrt{(-1)^2+(5)^2}=\sqrt {26}.\]</div>
+
+Podíl délek je
+<div class="math notranslate nohighlight">
+\[\frac{||A\vec u||}{||\vec u||}=\frac{\sqrt {26}}{\sqrt 5}\approx 2.28\]</div>
+
+což je podle očekávání hodnota mezi menší a větší vlastní hodnotou, tedy mezi čísly <span class="math notranslate nohighlight">\(\displaystyle 2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 4\)</span>.</p>
+</section>
+</div></section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-12">
+<span id="pr-cv09-vlastni-cisla-a-vektory-matice-33"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 9.11 </span> (Vlastní čísla a vektory matice 3×3)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Nejobecnější symetrická matice zachovávající směr vektoru  <span class="math notranslate nohighlight">\(\displaystyle (1,0,0)^T\)</span> má v prvním řádku a prvním sloupci jenom jeden nenulový prvek, prvek v hlavní diagonále.</p>
+<p>Uvažujme matici
+<div class="math notranslate nohighlight">
+\[\begin{split}A=  \begin{pmatrix}  5 &amp; 0 &amp; 0\\  0 &amp; 2 &amp; 2\\  0 &amp; 2 &amp; 5\end{pmatrix},\end{split}\]</div>
+
+která je tohoto typu.
+Určete vlastní čísla a zbylé vlastní vektory matice.</p>
+<div class="proof example dropdown admonition" id="example-13">
+<p class="admonition-title" id="example-13"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Podle zadání víme, že jeden z vlastních vektorů je <span class="math notranslate nohighlight">\(\displaystyle e_1=(1,0,0)^T\)</span> a protože se zobrazí na pětinásobek, je příslušná vlastní hodnota <span class="math notranslate nohighlight">\(\displaystyle \lambda_1=5\)</span>. Charakteristický polynom je
+<div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}  \begin{vmatrix}  5-\lambda &amp; 0 &amp; 0\\  0 &amp; 2-\lambda &amp; 2\\  0 &amp; 2 &amp; 5-\lambda\end{vmatrix}&amp;=(5-\lambda)(2-\lambda)(5-\lambda)-(5-\lambda)\times 2\times 2\\&amp; =(5-\lambda)\Bigl[(2-\lambda)(5-\lambda) -4\Bigr]\\&amp;=(5-\lambda)(\lambda^2 -7\lambda +6)=(5-\lambda)(\lambda-1)(\lambda-6)\end{aligned}\end{split}\]</div>
+
+Další dvě vlastní hodnoty jsou <span class="math notranslate nohighlight">\(\displaystyle \lambda_2=1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \lambda_3=6\)</span>.</p>
+<p>Uvažujme matici
+<div class="math notranslate nohighlight">
+\[\begin{split}  A-1 I=  \begin{pmatrix}    4 &amp; 0 &amp; 0\\    0 &amp; 1 &amp; 2\\    0 &amp; 2&amp; 4  \end{pmatrix}.\end{split}\]</div>
+
+Soustava
+<div class="math notranslate nohighlight">
+\[\begin{split}  \begin{pmatrix}    4 &amp; 0 &amp; 0\\    0 &amp; 1 &amp; 2\\    0 &amp; 2&amp; 4  \end{pmatrix}  \begin{pmatrix}    x_1\\x_2\\x_3  \end{pmatrix}  =  \begin{pmatrix}    0 \\0\\0  \end{pmatrix}\end{split}\]</div>
+
+má řešení <span class="math notranslate nohighlight">\(\displaystyle x_1=0\)</span> (plyne z první rovnice) a například <span class="math notranslate nohighlight">\(\displaystyle x_2=2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x_3=-1\)</span> (plyne z druhé a třetí rovnice, které jsou jedna násobkem druhé). Vlastní vektor příslušný vlastní hodnotě <span class="math notranslate nohighlight">\(\displaystyle \lambda_2=1\)</span> je <span class="math notranslate nohighlight">\(\displaystyle e_2=(0,2,-1)^T\)</span>.</p>
+<p>Uvažujme matici
+<div class="math notranslate nohighlight">
+\[\begin{split}  A-6 I=  \begin{pmatrix}    -1 &amp; 0 &amp; 0\\    0 &amp; -4 &amp; 2\\    0 &amp; 2&amp; -1  \end{pmatrix}.\end{split}\]</div>
+
+Soustava
+<div class="math notranslate nohighlight">
+\[\begin{split}  \begin{pmatrix}    -1 &amp; 0 &amp; 0\\    0 &amp; -4 &amp; 2\\    0 &amp; 2&amp; -1  \end{pmatrix}  \begin{pmatrix}    x_1\\x_2\\x_3  \end{pmatrix}  =  \begin{pmatrix}    0 \\0\\0  \end{pmatrix}\end{split}\]</div>
+
+má řešení <span class="math notranslate nohighlight">\(\displaystyle x_1=0\)</span> (plyne z první rovnice) a například <span class="math notranslate nohighlight">\(\displaystyle x_2=1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x_3=2\)</span> (plyne z druhé a třetí rovnice, které jsou jedna násobkem druhé). Vlastní vektor příslušný vlastní hodnotě <span class="math notranslate nohighlight">\(\displaystyle \lambda_3=6\)</span> je <span class="math notranslate nohighlight">\(\displaystyle e_3=(0,1,2)^T\)</span>.</p>
+</section>
+</div></section>
+</div></section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cviceni08.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">8. </span>Matice a transformace tvaru</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cviceni10.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Anizotropie a transformace tenzoru</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obsah-dilce-z-vykresu">9.1. Obsah dílce z výkresu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-determinantu">9.2. Výpočet determinantů</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vraceni-transformace">9.3. Vrácení transformace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vektor-ktery-neni-vlastnim-smerem">9.4. Vektor, který není vlastním směrem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vektor-ktery-je-vlastnim-smerem">9.5. Vektor, který je vlastním směrem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-s-nulami-na-prave-strane">9.6. Soustava s nulami na pravé straně</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vlastni-cisla-a-vektory-matice-2-times-2">9.7. Vlastní čísla a vektory matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transformace-matice-2-times-2-na-diagonalni-tvar">9.8. Transformace matice <span class="math notranslate nohighlight">\(\displaystyle 2\times 2\)</span> na diagonální tvar</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

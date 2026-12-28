@@ -1,0 +1,1548 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>2. Citlivost a lineární aproximace &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'derivace_II/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="3. Optimalizace a rozměrová analýza" href="../derivace_III/index.html" />
+    <link rel="prev" title="1. Derivace jako rychlost změny" href="../derivace_I/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Citlivost a lineární aproximace</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jak-citlive-reakce-na-zmenu-vstupu">2.1. Jak citlivě? Reakce na změnu vstupu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linearni-aproximace">2.2. Lineární aproximace</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#procentni-zmeny">2.2.1. Procentní změny</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vice-vstupu-najednou-parcialni-derivace">2.3. Více vstupů najednou: parciální derivace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-jsou-materialove-zakony-linearni">2.4. Proč jsou materiálové zákony lineární</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivace-z-namerenych-dat">2.5. Derivace z naměřených dat</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#druha-derivace-a-zakriveni">2.6. Druhá derivace a zakřivení</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reseni-rovnic-newtonova-metoda">2.7. Řešení rovnic: Newtonova metoda</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">2.8. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">2.8.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">2.8.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="citlivost-a-linearni-aproximace">
+<h1><span class="section-number">2. </span>Citlivost a lineární aproximace<a class="headerlink" href="#citlivost-a-linearni-aproximace" title="Link to this heading">#</a></h1>
+<div class="admonition-o-cem-je-tato-prednaska admonition">
+<p class="admonition-title">O čem je tato přednáška</p>
+<p><strong>Otázka z praxe.</strong> Police má mít tloušťku <span class="math notranslate nohighlight">\(\displaystyle 18\,\mathrm{mm}\)</span>, ale výrobce dodal desku o tři desetiny milimetru tenčí. Vadí to? A který rozměr je třeba hlídat nejpřísněji?</p>
+<p>Po této přednášce budete umět</p>
+<ul class="simple">
+<li><p>odhadnout pomocí derivace, co způsobí malá změna vstupní veličiny,</p></li>
+<li><p>poznat, kdy takový odhad přestává stačit,</p></li>
+<li><p>porovnat vliv několika veličin najednou a určit, která rozhoduje,</p></li>
+<li><p>vysvětlit, co znamená druhá derivace a k čemu slouží Newtonova metoda.</p></li>
+</ul>
+</div>
+<div class="admonition-pripomenuti-derivaci-z-ptaci-perspektivy admonition">
+<p class="admonition-title">Připomenutí derivací z ptačí perspektivy</p>
+<p>S využitím aparátu derivací jsme v minulé přednášce poznali a naučili nebo naučíme se ve cvičení řešit úlohy tří základních různých typů:</p>
+<ol class="arabic simple">
+<li><p><em>K funkci najdi její derivaci, tj. rychlost změny.</em> Toto je klasické derivování, případně doplněné o slovní interpretaci derivace. Použijeme vzorce a jedná se o čistě manuální dovednost. Vstupem je funkce, výstupem její derivace a případně slovní interpretace této derivace. Příkladů je spousta na webu i v učebnicích.</p></li>
+<li><p><em>Ze zadaného vztahu mezi dvěma veličinami najdi vztah mezi rychlostmi změn těchto veličin.</em> Jako vedlejší produkt mimo jiné využíváme dovednosti derivování z předchozího bodu a vždy derivujeme složenou funkci: vzorec vyjadřující jednu veličinu pomocí druhé je vnější složka a druhá veličina, resp. její závislost na čase, je složka vnitřní. Vstupem je vztah mezi veličinami a rychlost, s jakou se jedna z veličin mění, výstupem je rychlost, s jakou se mění veličina druhá.</p></li>
+<li><p><em>Ze zadaného slovního popisu nějakého děje sestav matematický model.</em> Ve slovním modelu je zmíněna rychlost, tu matematicky přepisujeme jako derivaci a tato rychlost je v nějaké relaci s ostatními veličinami. Odsud sestavujeme rovnici. Vstupem je mechanismus popisující vývoj systému, výstupem matematický model ve formě rovnice obsahující neznámou funkci popisující stav systému a její derivaci. V průběhu semestru se takovéto rovnice naučíme řešit, nejprve se však detailněji koukneme na to, abychom poznali i další role derivace.</p></li>
+</ol>
+</div>
+<section id="jak-citlive-reakce-na-zmenu-vstupu">
+<h2><span class="section-number">2.1. </span>Jak citlivě? Reakce na změnu vstupu<a class="headerlink" href="#jak-citlive-reakce-na-zmenu-vstupu" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/uKO6IZwraOQ">Minivideo</a> </div>
+<div class="obtekat"><figure><a href="https://um.mendelu.cz/marik/manim/Chyby" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/Chyby.jpg"></a><figcaption>Derivace ukazuje, jak citlivě funkční hodnoty reagují na změny ve vstupních datech. Pokud jsou například vstupní data pro funkci produktem nějakého měření, zjistíme, jak se nepřesnosti v tomto měření projeví na nepřesnostech vypočtených funkčních hodnot. <a href="https://um.mendelu.cz/marik/manim/Chyby" class=but-prez target=_blank>Otevřít prezentaci</a></figcaption></figure></div>
+<p>V minulé přednášce jsme derivaci četli jako rychlost. Nahlížíme-li derivaci v bodě z hlediska citlivosti reakce funkce na změnu vstupních dat, udává, jaký vliv má jednotková změna ve vstupních datech na změnu funkční hodnoty. Pokud změna ve vstupních datech není jednotková, ale násobek jednotkové změny, je i odezva násobná.</p>
+<div class="proof remark admonition" id="remark-0">
+<p class="admonition-title" id="remark-0"><span class="caption-number">Poznámka </span> (Derivace jako měřítko citlivosti)</p>
+<section class="remark-content" id="proof-content">
+<p>Změní-li se <span class="math notranslate nohighlight">\(\displaystyle x\)</span> z hodnoty <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> o malou hodnotu <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>, změní se funkce přibližně o
+<div class="math notranslate nohighlight">
+\[\Delta f\approx f'(x_0)\,\Delta x.\]</div>
+
+Tato aproximace je použitelná pro malé hodnoty <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>.</p>
+</section>
+</div><p>Co se rozumí malou hodnotou <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>, závisí na více faktorech, například i na tom, jak se funkce „vzpírá“ tomu, být aproximována výrazem úměrným <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>. Na konkrétních číslech to uvidíme níže u police.</p>
+<p>Celým semestrem nás bude provázet jednoduchá police.</p>
+<div class="admonition-police admonition">
+<p class="admonition-title">Police</p>
+<p>Deska délky <span class="math notranslate nohighlight">\(\displaystyle L=800\,\mathrm{mm}\)</span>, šířky <span class="math notranslate nohighlight">\(\displaystyle b=250\,\mathrm{mm}\)</span> a tloušťky <span class="math notranslate nohighlight">\(\displaystyle h=18\,\mathrm{mm}\)</span> leží na koncích na podpěrách. Je z materiálu s modulem pružnosti <span class="math notranslate nohighlight">\(\displaystyle E=2500\,\mathrm{MPa}\)</span>, což řádově odpovídá dřevotřísce. Nese rovnoměrné zatížení <span class="math notranslate nohighlight">\(\displaystyle q=0{,}3\,\mathrm{N}/\mathrm{mm}\)</span>, asi <span class="math notranslate nohighlight">\(\displaystyle 24\,\mathrm{kg}\)</span> knih. Největší průhyb je uprostřed a mechanika pro něj dává vzorec</p>
+<div class="math notranslate nohighlight" id="equation-police-pruhyb">
+<span class="eqno">(2.1)<a class="headerlink" href="#equation-police-pruhyb" title="Link to this equation">#</a></span>\[w=\frac{5qL^4}{32Ebh^3}.\]</div>
+</div>
+<p>Odkud vzorec pochází, uvidíme v přednáškách o integrálu. Zatím ho použijeme hotový. Nezapočítává <em>dotvarování</em>, tedy to, že průhyb desek na bázi dřeva při trvalém zatížení postupně roste.</p>
+<p id="pr-derivace-ii-pruhyb-police-z-tenci-desky"><strong>Příklad (tenčí deska).</strong> Jak se změní průhyb police, bude-li deska o <span class="math notranslate nohighlight">\(\displaystyle 0{,}3\,\mathrm{mm}\)</span> tenčí?</p>
+<p><strong>Řešení.</strong> Všechny veličiny kromě <span class="math notranslate nohighlight">\(\displaystyle h\)</span> jsou konstantní. Po dosazení
+<div class="math notranslate nohighlight">
+\[w(h)=\frac{30\,720}{h^3}=30\,720\,h^{-3},\qquad w(18)\approx 5{,}27\,\mathrm{mm},\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle h\)</span> i <span class="math notranslate nohighlight">\(\displaystyle w\)</span> jsou v milimetrech. Derivace je
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dw}{\mathrm dh}=30\,720\cdot(-3)h^{-4}=-\frac{92\,160}{h^4},\qquad w'(18)\approx-0{,}88.\]</div>
+
+Každý milimetr tloušťky navíc tedy sníží průhyb zhruba o <span class="math notranslate nohighlight">\(\displaystyle 0{,}88\,\mathrm{mm}\)</span>. Pro <span class="math notranslate nohighlight">\(\displaystyle \Delta h=-0{,}3\,\mathrm{mm}\)</span> vychází
+<div class="math notranslate nohighlight">
+\[\Delta w\approx-0{,}88\cdot(-0{,}3)\approx 0{,}26\,\mathrm{mm}.\]</div>
+
+Průhyb vzroste z <span class="math notranslate nohighlight">\(\displaystyle 5{,}27\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 5{,}53\,\mathrm{mm}\)</span>. Přesný výpočet dává <span class="math notranslate nohighlight">\(\displaystyle w(17{,}7)=5{,}54\,\mathrm{mm}\)</span>.</p>
+<div class="proof remark admonition" id="remark-1">
+<p class="admonition-title" id="remark-1"><span class="caption-number">Poznámka </span> (Smysl předchozího příkladu)</p>
+<section class="remark-content" id="proof-content">
+<p>Proč nepočítáme přesně? Stačila by selská logika a změna funkce <span class="math notranslate nohighlight">\(\displaystyle w=\frac k{h^3}\)</span> by byla</p>
+<div class="math notranslate nohighlight" id="equation-2-2">
+<span class="eqno">(2.2)<a class="headerlink" href="#equation-2-2" title="Link to this equation">#</a></span>\[\Delta w=\frac k{(h+\Delta h)^3}-\frac k{h^3}.\]</div>
+<p>Odpověď je překvapivá: pomocí derivací je vyjádření změny v naprosté většině případů jednodušší. V tomto našem případě máme
+<div class="math notranslate nohighlight">
+\[\Delta w\approx -\frac{3k}{h^4}\Delta h,\]</div>
+
+což je na další práci mnohem příjemnější výraz než rozdíl dvou zlomků <a class="reference internal" href="#equation-2-2">(2.2)</a>. Změna průhybu je přímo úměrná změně tloušťky a číslo <span class="math notranslate nohighlight">\(\displaystyle -0{,}88\)</span> milimetru na milimetr platí pro všechny malé odchylky najednou.</p>
+<p>Skutečnost, že vzorec platí pouze pro malé <span class="math notranslate nohighlight">\(\displaystyle \Delta h\)</span>, nás nijak neomezuje. Většinou se tento aparát používá tam, kde se chyba limitním přechodem „stáhne na nulu“. Navíc ukazujeme koncept. <em>Důležité je si z příkladu odnést, že derivace umožní analyzovat, jak vypočítané veličiny reagují na změny ve vstupních datech. Výsledkem může být například maximální teoretická přesnost, se kterou je možné vypočítat výslednou veličinu při vstupních datech zatížených chybou nebo nějakým způsobem nejistých (zákon šíření chyb).</em></p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-2">
+<span id="pr-derivace-ii-rust-stromu-a-pruhyb-nosniku"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 2.1 </span> (Další příklady: průhyb nosníku a růst stromu)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Příklad.</strong> Nosník výšky <span class="math notranslate nohighlight">\(\displaystyle h\)</span>, šířky <span class="math notranslate nohighlight">\(\displaystyle a\)</span> a délky <span class="math notranslate nohighlight">\(\displaystyle L\)</span> je uprostřed
+zatížený silou <span class="math notranslate nohighlight">\(\displaystyle F\)</span>. Průhyb <span class="math notranslate nohighlight">\(\displaystyle s\)</span> uprostřed nosníku je dán vztahem</p>
+<div class="math notranslate nohighlight" id="equation-2-1">
+<span class="eqno">(2.3)<a class="headerlink" href="#equation-2-1" title="Link to this equation">#</a></span>\[s=\frac {F L^3}{4Eah^3},\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle E\)</span> je materiálová
+konstanta. Pro <span class="math notranslate nohighlight">\(\displaystyle h=20\,\mathrm{cm}\)</span> je průhyb
+<span class="math notranslate nohighlight">\(\displaystyle s=10\,\mathrm{cm}\)</span>. Zjistěte, jak se průhyb mění při změnách výšky nosníku. Odhadněte, jak se průhyb změní, pokud se <span class="math notranslate nohighlight">\(\displaystyle h\)</span> sníží na
+<span class="math notranslate nohighlight">\(\displaystyle 18\,\mathrm{cm}\)</span>?</p>
+<p><strong>Řešení.</strong> Relevantními veličinami jsou <span class="math notranslate nohighlight">\(\displaystyle s\)</span> a <span class="math notranslate nohighlight">\(\displaystyle h\)</span> a vzorec je tedy
+možno shrnout do tvaru <div class="math notranslate nohighlight">
+\[s=\frac k{h^3},\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle k\)</span> je konstanta
+charakterizující danou situaci. Pro zadané hodnoty výšky a průhybu
+vychází konstanta <div class="math notranslate nohighlight">
+\[k=s h^3=10\times 20^3=80\,000.\]</div>
+ Vzorec <a class="reference internal" href="#equation-2-1">(2.3)</a> tedy
+redukujeme na <div class="math notranslate nohighlight">
+\[s={80\,000}{h^{-3}}.\]</div>
+ Derivováním obdržíme
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm ds}{\mathrm dh}=80\,000\times(-3)
+h^{-4}=-\frac{3\times 80\,000}{h^4}.\]</div>
+ Změna výšky nosníku je <div class="math notranslate nohighlight">
+\[\Delta
+h=18-20=-2\,\mathrm{cm}\]</div>
+ a tomu odpovídá změna průhybu <div class="math notranslate nohighlight">
+\[\Delta
+s=-\frac{3\times 80\,000}{(20)^4}(-2)=3\,\mathrm{cm}.\]</div>
+ Průhyb se tedy
+zvětší o <span class="math notranslate nohighlight">\(\displaystyle 3\,\mathrm{cm}\)</span>.</p>
+<p><strong>Příklad (růst stromu).</strong> Strom má v roce 2019 výšku 3 metry a roste
+rychlostí 0.5 metru za rok. V roce <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je jeho výška dána vzorcem
+<div class="math notranslate nohighlight">
+\[h(x)=3+0.5(x-2019).\]</div>
+</p>
+</section>
+</div></section>
+<section id="linearni-aproximace">
+<h2><span class="section-number">2.2. </span>Lineární aproximace<a class="headerlink" href="#linearni-aproximace" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/-3h53Ivl_Pc">Minivideo</a> </div>
+<p>V následujících pasážích se budeme věnovat lineární aproximaci funkce. To je nahrazení funkce s jakkoli složitým funkčním předpisem funkcí s tím nejjednodušším možným předpisem: lineární funkcí. Tím se pochopitelně dopouštíme jisté nepřesnosti a je to něco za něco: k popisu úlohy máme poté k dispozici jednodušší funkce, ale výpočty jsou zatíženy chybou. Někdy tato chyba může být tak velká, že je idea lineární aproximace naprosto nepoužitelná. Ale jindy se jedná o nástroj, který prakticky neřešitelnou úlohu převede na úlohu snadno zvládnutelnou. Linearizace nelineárních úloh je jedním ze základních inženýrských postupů. V mnoha případech dává samotná dobré výsledky a řeší zadaný problém, v jiných případech slouží jako odrazový můstek ke zvládnutí nelineárního problému.</p>
+<p>Princip je neuvěřitelně jednoduchý: odhad změny z předchozího odstavce přičteme k funkční hodnotě a tím máme odhad funkční hodnoty po změně.</p>
+<div class="proof theorem admonition" id="theorem-3">
+<p class="admonition-title" id="theorem-3"><span class="caption-number">Věta </span> (Lineární aproximace)</p>
+<section class="theorem-content" id="proof-content">
+<p>Buď <span class="math notranslate nohighlight">\(\displaystyle f\)</span> funkce, která má v bodě <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> derivaci. Pro <span class="math notranslate nohighlight">\(\displaystyle x\)</span> blízké k <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> platí přibližný vzorec
+<div class="math notranslate nohighlight">
+\[f(x)\approx f(x_0)+f'(x_0)(x-x_0),\]</div>
+
+neboli
+<div class="math notranslate nohighlight">
+\[f(x+\Delta x)\approx f(x)+f'(x)\,\Delta x.\]</div>
+</p>
+</section>
+</div><div class="proof remark admonition" id="remark-4">
+<p class="admonition-title" id="remark-4"><span class="caption-number">Poznámka </span> (Slovní interpretace vzorce pro lineární aproximaci)</p>
+<section class="remark-content" id="proof-content">
+<p>Výše uvedený vzorec není těžké rozšifrovat.</p>
+<ul class="simple">
+<li><p>Veličina <span class="math notranslate nohighlight">\(\displaystyle f(x)\)</span> je funkční hodnota v bodě <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, tu chceme odhadnout.</p></li>
+<li><p>Veličina <span class="math notranslate nohighlight">\(\displaystyle f(x_0)\)</span> je známá funkční hodnota v bodě <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span>, to je
+výchozí bod pro odhad.</p></li>
+<li><p>Veličina <span class="math notranslate nohighlight">\(\displaystyle f'(x_0)\)</span> je rychlost změny, tedy odhad změny veličiny <span class="math notranslate nohighlight">\(\displaystyle f\)</span> způsobený jednotkovou změnou vstupních dat (zvýšení hodnoty <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> o jednotku). Tento faktor ještě v dalším kroku musíme přizpůsobit tomu, že změna vstupních dat není jednotková, což uděláme s využitím přímé úměrnosti.</p></li>
+<li><p>Veličina <span class="math notranslate nohighlight">\(\displaystyle f'(x_0)(x-x_0)\)</span> je odhad změny veličiny <span class="math notranslate nohighlight">\(\displaystyle f\)</span> vyvolané
+změnou veličiny <span class="math notranslate nohighlight">\(\displaystyle x\)</span> z <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> o <span class="math notranslate nohighlight">\(\displaystyle \Delta x=x-x_0\)</span> tak, jak jsme jej
+používali výše.</p></li>
+</ul>
+</section>
+</div><div class="proof remark admonition" id="remark-5">
+<p class="admonition-title" id="remark-5"><span class="caption-number">Poznámka </span> (Význam vzorce pro lineární aproximaci)</p>
+<section class="remark-content" id="proof-content">
+<ul class="simple">
+<li><p>Vzorec umožňuje nahradit složitý funkční předpis předpisem jednodušším (lineární funkce jsou jedny z nejtriviálnějších).</p></li>
+<li><p>K použití vzorce stačí znát jeden bod grafu a funkční hodnotu a hodnotu derivace v tomto bodě.</p></li>
+<li><p>Aproximace je pouze lokální, použitelná pouze v určitém okolí uvažovaného bodu. Jak velké toto okolí může být a jaké chyby se dopouštíme při lineární aproximaci je různé pro různé funkce. Obecně platí, že čím blíže jsme k bodu <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span>, tím je tato aproximace přesnější.</p></li>
+</ul>
+</section>
+</div><p><strong>Aproximace platí jen v okolí výchozího bodu.</strong> Ukažme si to na polici.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Tloušťka <span class="math notranslate nohighlight">\(\displaystyle h\)</span></p></th>
+<th class="head text-right"><p>Lineární odhad průhybu</p></th>
+<th class="head text-right"><p>Přesný průhyb</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>17,7 mm</p></td>
+<td class="text-right"><p>5,53 mm</p></td>
+<td class="text-right"><p>5,54 mm</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>20 mm</p></td>
+<td class="text-right"><p>3,51 mm</p></td>
+<td class="text-right"><p>3,84 mm</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>25 mm</p></td>
+<td class="text-right"><p>−0,88 mm</p></td>
+<td class="text-right"><p>1,97 mm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pro tři desetiny milimetru je odhad výborný a pro dva milimetry ještě použitelný. Pro sedm milimetrů dává nesmysl, protože police se nemůže prohnout nahoru.</p>
+<figure class="align-default" id="id1">
+<img alt="../_images/police_tecna.png" src="../_images/police_tecna.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.1 </span><span class="caption-text">Průhyb police v závislosti na tloušťce desky a jeho lineární aproximace v bodě <span class="math notranslate nohighlight">\(\displaystyle h=18\,\mathrm{mm}\)</span>. V blízkosti bodu dotyku obě čáry splývají, dál se rozcházejí.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<div class='obtekat'>
+<figure class="align-default" id="id2">
+<img alt="../_images/linapprox.svg" src="../_images/linapprox.svg" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.2 </span><span class="caption-text">Následující obrázek demonstruje skutečnost, že lineární aproximace je pouze lokální. Funkce sinus má nelineární graf a žádná lineární funkce ji nemůže aproximovat na celém definičním oboru. Pokud se však zaměříme na malý kousek grafu (žlutý obdélník), je lineární aproximace možná a použitelná.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Lineární aproximace funkce je vlastně aproximace tečnou. Protože
+pojem tečna ze střední školy chápeme jenom intuitivně, můžeme nyní pomocí
+derivace tečnu dokonce definovat. Z geometrického pohledu je tečna přímka
+bodem <span class="math notranslate nohighlight">\(\displaystyle [x_0,f(x_0)]\)</span>, která má směrnici <span class="math notranslate nohighlight">\(\displaystyle f'(x_0)\)</span>. Proto se o derivaci
+často mluví jako o směrnici tečny.</p>
+<div class="proof definition admonition" id="definition-6">
+<p class="admonition-title" id="definition-6"><span class="caption-number">Definice </span> (Tečna)</p>
+<section class="definition-content" id="proof-content">
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle f\)</span> je funkce, která má v bodě <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> derivaci <span class="math notranslate nohighlight">\(\displaystyle f'(x_0)\)</span>. Přímka <div class="math notranslate nohighlight">
+\[y=f(x_0)+f'(x_0)(x-x_0)\]</div>
+ se nazývá <em>tečna ke grafu funkce</em> <span class="math notranslate nohighlight">\(\displaystyle f\)</span> v bodě <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span>.</p>
+</section>
+</div><p>Derivace je tedy směrnice tečny a tečna udává směr křivky v daném bodě. Díky souvislosti derivace s tečnou je derivace jedinečným nástrojem při popisu vlastností křivek. Příslušná oblast se nazývá diferenciální geometrie a je to jakási oblast mezi geometrií a diferenciálním počtem.</p>
+<p><strong>Příklad (užitečné aproximace pro malá <span class="math notranslate nohighlight">\(\displaystyle x\)</span>).</strong> Pro výchozí bod <span class="math notranslate nohighlight">\(\displaystyle x_0=0\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[\sin x\approx x,\qquad \cos x\approx 1,\qquad (1+x)^n\approx 1+nx.\]</div>
+
+Odvodíme třetí z nich. Pro <span class="math notranslate nohighlight">\(\displaystyle f(x)=(1+x)^n\)</span> je <span class="math notranslate nohighlight">\(\displaystyle f'(x)=n(1+x)^{n-1}\)</span>, takže <span class="math notranslate nohighlight">\(\displaystyle f(0)=1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f'(0)=n\)</span>. První dva vzorce platí pro úhly v radiánech a použijeme je u malých pootočení.</p>
+<div class="obtekat"><figure><a href="https://umr.mendelu.cz/marik/manim/Linearni_aproximace" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/Linearni_aproximace.jpg"></a><figcaption>Lineární aproximace může pomoci zjednodušit komplikované funkční vztahy v případě, kdy vstupní data nejsou příliš variabilní. <a href="https://um.mendelu.cz/marik/manim/Linearni_aproximace" class=but-prez target=_blank>Otevřít prezentaci</a> <a href="https:\\youtu.be/aOvVJzeWy3o" class=but-video target=_blank>Spustit video</a></figcaption></figure></div>
+<div class="proof algorithm dropdown admonition" id="algorithm-7">
+<span id="pr-derivace-ii-gravitace-a-kineticka-energie"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 2.2 </span> (Lineární aproximace ve fyzikálních zákonech: gravitace a kinetická energie)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Mnoho důležitých aplikací vzorců pro malá <span class="math notranslate nohighlight">\(\displaystyle x\)</span> ve fyzice je na webu <a class="reference external" href="http://fyzikalniolympiada.cz/studijni-texty">fyzikální olympiády</a> v dokumentu <a class="reference external" href="http://fyzikalniolympiada.cz/texty/aproxim.pdf">Aproximace ve fyzikálních úlohách</a>.</p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id3">
+<img alt="../_images/chimborazo.jpg" src="../_images/chimborazo.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.3 </span><span class="caption-text">Vrcholek hory Chimborazo je místo nejvzdálenější od středu  Země. Roli hraje nadmořská výška a zploštění Země. Gravitační  zrychlení zde je nejmenší.  Zdroj: pixabay.com</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p><strong>Příklad (gravitační potenciál v malých výškách nad zemí).</strong>
+Gravitační potenciál <span class="math notranslate nohighlight">\(\displaystyle V\)</span> ve vzdálenosti <span class="math notranslate nohighlight">\(\displaystyle r\)</span> od středu koule
+o hmotnosti <span class="math notranslate nohighlight">\(\displaystyle M\)</span> je dán vztahem <div class="math notranslate nohighlight">
+\[V(r)=-G\frac Mr=-GMr^{-1},\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle G\)</span>
+je gravitační konstanta. Najdeme lineární aproximaci v bodě <span class="math notranslate nohighlight">\(\displaystyle R\)</span>.</p>
+<p>Dosazením obdržíme <div class="math notranslate nohighlight">
+\[V(R)=-GMR^{-1}\]</div>
+ a derivováním <div class="math notranslate nohighlight">
+\[\frac{\mathrm
+dV}{\mathrm dr}=GMr^{-2}, \quad \frac{\mathrm dV(R)}{\mathrm
+dr}=GMR^{-2}.  \]</div>
+ Odsud poté získáme lineární aproximaci <div class="math notranslate nohighlight">
+\[V(r)\approx
+-GMR^{-1}+GMR^{-2}(r-R)\]</div>
+ Pro Zemi jako kouli o poloměru <span class="math notranslate nohighlight">\(\displaystyle R\)</span> je <span class="math notranslate nohighlight">\(\displaystyle r-R\)</span>
+výška nad Zemí <span class="math notranslate nohighlight">\(\displaystyle h\)</span> a aproximaci je možno po přeznačení napsat ve tvaru
+<div class="math notranslate nohighlight">
+\[V(r)\approx V_0 +gh.\]</div>
+ V tomto označení je <span class="math notranslate nohighlight">\(\displaystyle V_0=-GMR^{-1}\)</span> konstanta
+související s volbou nulové hladiny potenciálu a vzhledem
+k libovolnosti volby nulové hladiny je tato hodnota
+nepodstatná. Veličina <span class="math notranslate nohighlight">\(\displaystyle g=GMR^{-2}\)</span> je tíhové zrychlení vyjádřené
+pomocí gravitační konstanty <span class="math notranslate nohighlight">\(\displaystyle G\)</span> a parametrů Země. Veličina <span class="math notranslate nohighlight">\(\displaystyle gh\)</span> je
+potenciál v tíhovém poli Země. Tuto veličinu známe lépe ze vzorce pro
+potenciální energii tělesa o hmotnosti <span class="math notranslate nohighlight">\(\displaystyle m\)</span>, který má tvar <div class="math notranslate nohighlight">
+\[E=mgh.\]</div>
+</p>
+<p><a class="reference external" href="https://sagecell.sagemath.org/?z=eJxNjrEKgzAUAPdA_uFBB6Ngmlir7fDGji4OjoVHRQ22Rp6p31916nhwHDfSPBMWuihzc0usearU2hjgBD3T6oLzE73h5acl0BSkqLG4lNYYsytMrfsu4Dt4EIdBigqv-l5mRyfLj8yHln-DcSVWEUexFI3iGNNxP0iq8wYgRY-Nbl3XbaQY683qf4UjLIo=&amp;lang=sage">Online výpočet tíhového zrychlení</a></p>
+<p><strong>Příklad (potenciální a <a class="reference external" href="https://cs.wikipedia.org/wiki/Kinetick%C3%A1_energie">kinetická</a> energie).</strong>
+V předchozím příkladě je možné využít vztah
+<div class="math notranslate nohighlight">
+\[(1\pm x)^n\approx 1\pm nx
+,\quad \text{pro malé }x.\]</div>
+
+Přepsáním gravitačního potenciálu <span class="math notranslate nohighlight">\(\displaystyle V\)</span> do tvaru obsahujícího výšku nad zemí <span class="math notranslate nohighlight">\(\displaystyle h\)</span>
+a využitím lineární aproximace získáme
+ <div class="math notranslate nohighlight">
+\[V = -G \frac{M}{R+h} =-G \frac{M}{R}\left (1+\frac hR\right)^{-1} \approx -G \frac MR\left(1+(-1)\frac hR\right) =-G \frac{M}{R} + G \frac{M}{R^2} h\]</div>
+
+a po zavedení nových konstant
+<div class="math notranslate nohighlight">
+\[ V\approx V_0+ g h,\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle g=G \frac{M}{R^2}\)</span>.</p>
+<p>Podobně
+aproximací přesných vztahů plynoucích z Einsteinovy teorie relativity získáme složku energie související s pohybem, tj. kinetickou energii
+ <div class="math notranslate nohighlight">
+\[E=\frac{m_0c^2}{\sqrt{1-\frac {v^2}{c^2}}} =m_0 c^2 \left(1-\frac {v^2}{c^2}\right)^{-1/2} \approx m_0 c^2 \left(1+\left(-\frac 12\right)\left(-\frac {v^2}{c^2}\right)\right)=m_0c^2+\frac 12 m_0v^2 \]</div>
+
+pro <span class="math notranslate nohighlight">\(\displaystyle v\)</span> mnohem menší než <span class="math notranslate nohighlight">\(\displaystyle c\)</span>. Snadno rozšifrujeme, že s rychlostí souvisí jenom druhý sčítanec a že se jedná o klasický vzorec pro kinetickou energii <span class="math notranslate nohighlight">\(\displaystyle \frac 12 mv^2\)</span>.</p>
+<p>Ač se jedná „jenom“ o lineární aproximaci, je  vzorec <span class="math notranslate nohighlight">\(\displaystyle E=\frac 12 mv^2\)</span> dokonce mnohem použitelnější, protože výpočet kinetické energie pomocí univerzálně platného relativistického vzorce při malých rychlostech v praxi obvykle zhavaruje na <a class="reference external" href="https://gist.github.com/robert-marik/40a475b8a566bb1dc9ef58da2766228a">zaokrouhlovacích chybách</a>.</p>
+</section>
+</div><section id="procentni-zmeny">
+<h3><span class="section-number">2.2.1. </span>Procentní změny<a class="headerlink" href="#procentni-zmeny" title="Link to this heading">#</a></h3>
+<p>U vzorců, které jsou součinem mocnin, se výsledek dá zapamatovat velmi snadno. Zvětšíme-li <span class="math notranslate nohighlight">\(\displaystyle h\)</span> o malou část <span class="math notranslate nohighlight">\(\displaystyle p\)</span>, změní se <span class="math notranslate nohighlight">\(\displaystyle h^n\)</span> podle posledního vzorce na
+<div class="math notranslate nohighlight">
+\[\bigl(h(1+p)\bigr)^n=h^n(1+p)^n\approx h^n(1+np).\]</div>
+</p>
+<div class="proof remark admonition" id="remark-8">
+<p class="admonition-title" id="remark-8"><span class="caption-number">Poznámka </span> (Pravidlo pro mocniny)</p>
+<section class="remark-content" id="proof-content">
+<p>Změní-li se veličina o malé procento, změní se její <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tá mocnina přibližně o <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-násobek tohoto procenta.</p>
+</section>
+</div><p>Ze vzorce <a class="reference internal" href="#equation-police-pruhyb">(2.1)</a> tak můžeme číst vliv všech veličin bez počítání.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Veličina</p></th>
+<th class="head text-right"><p>Exponent</p></th>
+<th class="head text-right"><p>Zvětšení o 1 % změní průhyb přibližně o</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>rozpětí <span class="math notranslate nohighlight">\(\displaystyle L\)</span></p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>+4 %</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>zatížení <span class="math notranslate nohighlight">\(\displaystyle q\)</span></p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>+1 %</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>šířka <span class="math notranslate nohighlight">\(\displaystyle b\)</span></p></td>
+<td class="text-right"><p>−1</p></td>
+<td class="text-right"><p>−1 %</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>modul pružnosti <span class="math notranslate nohighlight">\(\displaystyle E\)</span></p></td>
+<td class="text-right"><p>−1</p></td>
+<td class="text-right"><p>−1 %</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>tloušťka <span class="math notranslate nohighlight">\(\displaystyle h\)</span></p></td>
+<td class="text-right"><p>−3</p></td>
+<td class="text-right"><p>−3 %</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Průhyb nejcitlivěji reaguje na rozpětí, potom na tloušťku. U procent nesmíme zapomenout, že jde o malé změny. Tuhost desky, tedy podíl zatížení a průhybu, je úměrná <span class="math notranslate nohighlight">\(\displaystyle bh^3\)</span>. Zvětšíme-li tloušťku o <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span>, odhadneme nárůst tuhosti o <span class="math notranslate nohighlight">\(\displaystyle 30\,\%\)</span>. Přesně je to <span class="math notranslate nohighlight">\(\displaystyle 1{,}1^3-1\approx 33\,\%\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Dvě desky tloušťky <span class="math notranslate nohighlight">\(\displaystyle 18\,\mathrm{mm}\)</span> položíme volně na sebe, nebo je slepíme v jednu. Kolikrát se zvětší tuhost proti jedné desce?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Volně položené desky si zatížení rozdělí a tuhost je dvojnásobná. Slepené se chovají jako jedna deska dvojnásobné tloušťky a tuhost je <span class="math notranslate nohighlight">\(\displaystyle 2^3=8\)</span>krát větší. Slepení tedy znamená čtyřikrát vyšší tuhost ze stejného množství materiálu. Změna tloušťky na dvojnásobek už není malá, a proto pravidlo o trojnásobku procent použít nelze.</p>
+
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../_images/nosniky_unod.jpg"><img alt="../_images/nosniky_unod.jpg" src="../_images/nosniky_unod.jpg" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Obr. 2.4 </span><span class="caption-text">Stejný pokus se třemi lištami. Tři volně položené lišty mají třikrát větší tuhost než jedna. Kdybychom je slepili, byla by tuhost <span class="math notranslate nohighlight">\(\displaystyle 3^3=27\)</span>krát větší. Slepením se tedy tuhost zvětší devětkrát.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+</section>
+</section>
+<section id="vice-vstupu-najednou-parcialni-derivace">
+<h2><span class="section-number">2.3. </span>Více vstupů najednou: parciální derivace<a class="headerlink" href="#vice-vstupu-najednou-parcialni-derivace" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/ewpboJPe-Dc">Minivideo</a> </div>
+<p>Průhyb police nezávisí na jedné veličině, ale na pěti. Taková závislost je <em>funkce více proměnných</em>. Má na vstupu více proměnných, na výstupu reálné číslo.</p>
+<p>Změna funkce více proměnných může být způsobena změnou libovolné nezávislé proměnné. Pokud sledujeme například ve stěně měnící se teplotní profil, zajímá nás, jak se teplota v jednotlivých místech stěny mění v čase a jak se teplota mění v řezu stěnou. Zdá se být rozumné oddělit obě změny a studovat každou samostatně. Buď v daném bodě fixovat polohu a sledovat časový vývoj v tomto bodě, nebo v daném čase udělat něco jako teplotní snímek a srovnávat teplotu ve vybraném bodě s okolními teplotami ve stejném čase. To vede k následujícímu přístupu, kdy u funkce více proměnných sledujeme reakci na změnu jedné jediné veličiny.</p>
+<p>Definice je stejná jako u derivace funkce jedné proměnné, změna je pouze v tom, že je přítomna i další proměnná.</p>
+<div class="proof definition admonition" id="definition-9">
+<p class="admonition-title" id="definition-9"><span class="caption-number">Definice </span> (Parciální derivace)</p>
+<section class="definition-content" id="proof-content">
+<p>Buď <span class="math notranslate nohighlight">\(\displaystyle f(x,y)\)</span> funkce dvou proměnných. Výraz
+<div class="math notranslate nohighlight">
+\[\frac{\partial f}{\partial x}:=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}h\]</div>
+ se nazývá <em>parciální derivace funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> podle <span class="math notranslate nohighlight">\(\displaystyle x\)</span></em>. Podobně
+<div class="math notranslate nohighlight">
+\[\frac{\partial f}{\partial y}:=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}h\]</div>
+ je <em>parciální derivace funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> podle <span class="math notranslate nohighlight">\(\displaystyle y\)</span></em>.</p>
+</section>
+</div><p>Podobně můžeme definovat parciální derivaci pro funkce libovolného konečného počtu proměnných. Počítáme je podle stejných vzorců jako dosud. Proměnná, přes kterou se nederivuje, má vlastně roli parametru, nijak se nemění.</p>
+<p><strong>Příklad.</strong> Pro <span class="math notranslate nohighlight">\(\displaystyle f(x,y)=x^2y+3y\)</span> je
+<div class="math notranslate nohighlight">
+\[\frac{\partial f}{\partial x}=2xy,\qquad\frac{\partial f}{\partial y}=x^2+3.\]</div>
+</p>
+<p>Změní-li se obě proměnné, vlivy se při malých změnách sečtou,
+<div class="math notranslate nohighlight">
+\[\Delta f\approx\frac{\partial f}{\partial x}\Delta x+\frac{\partial f}{\partial y}\Delta y.\]</div>
+</p>
+<p id="pr-derivace-ii-tolerance-hmotnosti-desky"><strong>Příklad (tolerance rozměrů).</strong> Deska má délku <span class="math notranslate nohighlight">\(\displaystyle a=800\pm 1\,\mathrm{mm}\)</span>, šířku <span class="math notranslate nohighlight">\(\displaystyle b=250\pm 1\,\mathrm{mm}\)</span>, tloušťku <span class="math notranslate nohighlight">\(\displaystyle h=18\pm 0{,}3\,\mathrm{mm}\)</span> a hustotu <span class="math notranslate nohighlight">\(\displaystyle \rho=650\,\mathrm{kg}/\mathrm m^3\)</span>. S jakou přesností známe její hmotnost?</p>
+<p><strong>Řešení.</strong> Hmotnost je <span class="math notranslate nohighlight">\(\displaystyle m=\rho abh=650\cdot 0{,}8\cdot 0{,}25\cdot 0{,}018=2{,}34\,\mathrm{kg}\)</span>. Určíme vliv každého rozměru.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Rozměr</p></th>
+<th class="head text-left"><p>Parciální derivace</p></th>
+<th class="head text-right"><p>Tolerance</p></th>
+<th class="head text-right"><p>Vliv na hmotnost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>délka <span class="math notranslate nohighlight">\(\displaystyle a\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \rho bh=2{,}93\,\mathrm{kg}/\mathrm m\)</span></p></td>
+<td class="text-right"><p>0,001 m</p></td>
+<td class="text-right"><p>0,003 kg</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>šířka <span class="math notranslate nohighlight">\(\displaystyle b\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \rho ah=9{,}36\,\mathrm{kg}/\mathrm m\)</span></p></td>
+<td class="text-right"><p>0,001 m</p></td>
+<td class="text-right"><p>0,009 kg</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>tloušťka <span class="math notranslate nohighlight">\(\displaystyle h\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \rho ab=130\,\mathrm{kg}/\mathrm m\)</span></p></td>
+<td class="text-right"><p>0,0003 m</p></td>
+<td class="text-right"><p>0,039 kg</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>V nejhorším případě se vlivy sečtou na <span class="math notranslate nohighlight">\(\displaystyle 0{,}051\,\mathrm{kg}\)</span>, tedy asi <span class="math notranslate nohighlight">\(\displaystyle 2{,}2\,\%\)</span> hmotnosti. Naprostou většinu nepřesnosti způsobuje tloušťka, přestože má nejpřísnější toleranci. Zpřesňovat délku by nemělo smysl.</p>
+<p>S parciálními derivacemi se setkáme i u veličin, které závisejí na čase i na poloze. Teplota uvnitř dílce v lisu je funkcí <span class="math notranslate nohighlight">\(\displaystyle T(x,t)\)</span>. Derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial t}\)</span> říká, jak rychle se dané místo ohřívá, a <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial T}{\partial x}\)</span>, jak prudce se teplota v daném okamžiku mění napříč dílcem.</p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id5">
+<img alt="../_images/termowood.jpg" src="../_images/termowood.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.5 </span><span class="caption-text">Teplotní modifikace dřeva ve VCJR v Útěchově. Jak rychle uvnitř roste teplota? Jak dlouho musíme tepelně opracovávat, aby se teplota dostatečně zvýšila v celém objemu? Zdroj: J. Dömény.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Derivace je vhodná ke studiu fyzikálních procesů na makroskopické
+úrovni těles. Pro vyjadřování procesů jako jsou rychlost změny teploty
+tělesa nebo množství tekutiny v daném objemu jsou vhodné (obyčejné)
+derivace.</p>
+<p>Například při studiu tepelného
+pole v materiálech rozlišujeme (pomocí takzvaného Biotova čísla) na
+jednu stranu případy, kdy vedení tepla není podstatné a těleso lze
+uvažovat jako celek mající ve všech částech stejnou teplotu, a na
+druhou stranu případy, kdy je nutné pracovat s prostorovým rozložením
+tepla v tělese. Druhá varianta typicky nastává například u úloh na
+tepelnou modifikaci dřeva, kdy teplo prostupuje do vzorku a musíme být
+schopni modelovat tento proces. Teplota se mění s časem i s
+polohou. Skutečně, v jeden okamžik mohou mít různé body různou teplotu
+a proto teplota závisí na poloze. Podobně, v daném místě se teplota
+může zvyšovat i snižovat a proto teplota závisí i na čase.  Při modelování
+takového procesu již musíme znát teplotu nejen jako funkci času, ale i
+jako funkci prostorových souřadnic.  Musíme tedy být schopni pracovat s
+modelem, kdy teplota, nebo obecně nějaká stavová veličina, závisí na
+více faktorech. To si vynucuje práci s funkcemi více proměnných a
+studium toho, jak se mění vzhledem k jednotlivým proměnným. To je
+přesně úkol pro diferenciální počet funkcí více proměnných a
+<em>parciální derivace</em>.</p>
+<p>Výsledkem tohoto přístupu je formulace zákonů v diferenciálním
+tvaru. Tento tvar říká, co se děje v konkrétním místě a dává lepší
+náhled na fyzikální podstatu. Tento přístup používáme, pokud není
+možný makroskopický pohled na těleso jako na jeden celek.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-10">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 2.3 </span> (Jak si funkci více proměnných představit)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Některé pojmy ztrácejí ve světě funkcí více proměnných smysl, například monotonie nebo inverzní funkce. Proměnné značíme pomocí jejich fyzikálního označení. Bez fyzikálního kontextu zpravidla používáme funkce dvou, tří, nebo <span class="math notranslate nohighlight">\(\displaystyle n\)</span> proměnných v následujícím tvaru.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f:\mathbb R^2\to\mathbb R\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f(x,y)\)</span> Geometricky můžeme chápat jako výšku přiřazenou bodu v rovině a výsledkem je <a class="reference external" href="https://sagecell.sagemath.org/?z=eJxNzc0OwiAQBOA7Ce-wN34CPbTxyM34HqhUm4AQQN19e1tTEy-Tb-YyL1-lIKE4m2tO0CgVGkrMvS-PGyyp5Nph69OVM87as87-EqYjuH2VB42adMAiLWo9WlpDGZBo7Gi-op8w-nOITqAwQLtpdbvntzv52IL6uxi2WaoP-CUxIw==&amp;lang=python&amp;interacts=eJyLjgUAARUAuQ==">plocha ve 3D</a>, nebo barvu přiřazenou bodu v rovině a výsledkem je <a class="reference external" href="https://sagecell.sagemath.org/?z=eJw1iksKhDAQBfeCd-hdEmw3jtvcwrUSRZmBHlvaD-nbG_wsHlUFL6KChyOINRHVuDybbBLnY6FtVcY0bT95NvC88S7dQrxZuD-AkFjWWF-qtyJMPyLfyD4iUOhHWp8YmFj6IG_-w-LNdz2MOwFGSShb&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">obarvená rovina</a>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f:\mathbb R^3\to\mathbb R\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f(x,y,z)\)</span> Geometricky můžeme chápat jako barvu přiřazenou bodu v prostoru a výsledkem je obarvený prostor.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f:\mathbb R^n\to\mathbb R\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f(x_1,x_2,\dots,x_n)\)</span> Geometrická představa zde není možná, chápeme čistě abstraktně.</p></li>
+</ul>
+</section>
+</div></section>
+<section id="proc-jsou-materialove-zakony-linearni">
+<h2><span class="section-number">2.4. </span>Proč jsou materiálové zákony lineární<a class="headerlink" href="#proc-jsou-materialove-zakony-linearni" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/yX6azlYcEs0">Minivideo</a> </div>
+
+<div class='obtekat'>
+<figure class="align-default" id="id6">
+<img alt="../_images/Stress_Strain_Ductile_Material.jpg" src="../_images/Stress_Strain_Ductile_Material.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.6 </span><span class="caption-text">Podnět a materiálová odezva v případě mechanického namáhání oceli s malým obsahem uhlíku. Pěkně vidíme lineární závislost v okolí počátku a odklon od lineární závislosti pro velké namáhání. Zdroj: https://en.wikipedia.org, Breakeydown</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>V inženýrské praxi často potřebujeme modelovat odezvu materiálu reagujícího na vnější podnět. Může se jednat například o změnu délky při mechanickém namáhání, tok tepla materiálem při tepelném namáhání, tok tekutiny porézním materiálem (dřevo, půda) při difuzi nebo rozdílu tlaků a podobně. Pokusíme se modelovat funkci dávající do souvislosti velikost podnětu a reakci materiálu.</p>
+<ul class="simple">
+<li><p>Je přirozené, že při nulovém podnětu není žádná odezva, a proto funkce prochází počátkem.</p></li>
+<li><p>S velikostí podnětu odezva na tento podnět roste, a proto funkce v okolí počátku má kladnou derivaci a roste.</p></li>
+<li><p>Z lineární aproximace vidíme, že pro <span class="math notranslate nohighlight">\(\displaystyle x_0=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f(0)=0\)</span> se vzorec pro lineární aproximaci redukuje na <div class="math notranslate nohighlight">
+\[f(x)\approx f'(0)x,\]</div>
+ tj. na přímou úměrnost.</p></li>
+<li><p>Ukazuje se, že v řadě praktických úloh je uvedená aproximace dobrá na dostatečně dlouhém intervalu a podle typu úlohy má tato aproximace povahu fyzikálního zákona a svůj vlastní název. Konstanta úměrnosti <span class="math notranslate nohighlight">\(\displaystyle f'(0)\)</span> je materiálová vlastnost, kterou najdeme v tabulkách.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Zákon</p></th>
+<th class="head text-left"><p>Podnět</p></th>
+<th class="head text-left"><p>Odezva</p></th>
+<th class="head text-left"><p>Konstanta</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Hookův</p></td>
+<td class="text-left"><p>deformace</p></td>
+<td class="text-left"><p>napětí</p></td>
+<td class="text-left"><p>modul pružnosti <span class="math notranslate nohighlight">\(\displaystyle E\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Fourierův</p></td>
+<td class="text-left"><p>spád teploty</p></td>
+<td class="text-left"><p>tok tepla</p></td>
+<td class="text-left"><p>tepelná vodivost <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Fickův</p></td>
+<td class="text-left"><p>spád koncentrace</p></td>
+<td class="text-left"><p>tok vlhkosti</p></td>
+<td class="text-left"><p>difuzní koeficient <span class="math notranslate nohighlight">\(\displaystyle D\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Darcyho</p></td>
+<td class="text-left"><p>spád tlaku (hydraulický gradient)</p></td>
+<td class="text-left"><p>tok tekutiny porézním materiálem</p></td>
+<td class="text-left"><p>koeficient filtrace <span class="math notranslate nohighlight">\(\displaystyle k\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pro velké podněty linearita selže. U oceli je to patrné z obrázku, u plastů a dřeva se to stává také. Důležitá je proto otázka, <em>do jaké hranice</em> lineární zákon platí, a tu je možné ověřit experimentálně.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-11">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 2.4 </span> (Materiálové vztahy: znaménka, směr a odvození)</p>
+<section class="algorithm-content" id="proof-content">
+<ul class="simple">
+<li><p>Nejčastěji se setkáme s <em>Hookovým zákonem</em> pro deformaci materiálu (relativní prodloužení je úměrné normálovému napětí), <em>Darcyho zákonem</em> pro tok tekutiny půdou (filtrační rychlost je úměrná záporně vzatému hydraulickému gradientu), <em>Fickovým zákonem</em> pro difuzi (hustota difuzního toku je úměrná záporně vzatému gradientu koncentrace) a <em>Fourierovým zákonem</em> pro vedení tepla v materiálu (hustota tepelného toku je úměrná záporně vzatému gradientu teploty). Později, v přednášce o zákonech zachování ve vektorovém poli ke konci semestru, si tyto závislosti naformulujeme ve vícerozměrném prostředí a hlavně ve tvaru, který umožní zohlednit práci s neizotropními materiály (různé fyzikální vlastnosti v různých směrech).</p></li>
+<li><p>Matematicky je tedy povaha přímé úměrnosti v materiálových vztazích zřejmá a experimentálně je možné ověřit, pro jaké oblasti platí. Toto nám však mnohdy nestačí a snažíme se tyto vztahy ještě odvodit ze základních fyzikálních vztahů a z představy jak daný proces funguje. To otevírá možnosti potvrdit si, že naše představa o chování materiálu je správná.</p></li>
+<li><p>V některých velmi speciálních případech dokonce umíme určit materiálovou charakteristiku výpočtem namísto měření. Pro praktické využití tato dovednost není významná (můžeme vypočítat například koeficient filtrace pro půdu složenou z částic ve tvaru stejně velkých kuliček, v praxi se však s takovým materiálem setkáme nanejvýš při speciálních aplikacích v laboratoři), ale dává nám to důležitý prostor pro ověření fyzikálních hypotéz a matematických postupů.</p></li>
+</ul>
+</section>
+</div></section>
+<section id="derivace-z-namerenych-dat">
+<h2><span class="section-number">2.5. </span>Derivace z naměřených dat<a class="headerlink" href="#derivace-z-namerenych-dat" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/U93Q3XaDnDA">Minivideo</a> </div>
+
+<div class='obtekat'>
+<figure class="align-default" id="id7">
+<img alt="../_images/diference.png" src="../_images/diference.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.7 </span><span class="caption-text">V praxi často pracujeme s daty získanými po skocích. Místo spojité funkce (křivky) tedy máme funkci definovanou v bodech (diskrétní funkce). I zde je nutné mít možnost měření rychlosti změny, která je co nejvíce kompatibilní s derivací.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Často nemáme vzorec, ale jen tabulku naměřených hodnot. Limitu z definice derivace potom vypočítat neumíme. Základním přístupem je limitní přechod vynechat,
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x+h)-f(x)}{h}.\]</div>
+
+Okamžitá rychlost je nahrazena průměrnou rychlostí na intervalu <span class="math notranslate nohighlight">\(\displaystyle (x,x+h)\)</span>. Tento podíl se nazývá <em>dopředná poměrná diference</em>. Podobně můžeme použít předchozí hodnotu místo následující,
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x)-f(x-h)}{h},\]</div>
+
+to je <em>zpětná poměrná diference</em>. Přesnější bývá jejich průměr, <em>centrální diference</em>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x+h)-f(x-h)}{2h}.\]</div>
+
+Využívá informaci z obou stran bodu <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, a proto dáváme centrální diferenci přednost všude, kde máme obě sousední hodnoty. Na kraji tabulky zbývá dopředná nebo zpětná diference.</p>
+<p id="pr-derivace-ii-derivace-teploty-ve-stene-z-mereni"><strong>Příklad (teplota ve stěně).</strong> Napříč stěnou je naměřena teplota podle tabulky. Určete derivaci teploty podle polohy v bodě <span class="math notranslate nohighlight">\(\displaystyle x=15\,\mathrm{cm}\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p><span class="math notranslate nohighlight">\(\displaystyle x\)</span> (cm)</p></th>
+<th class="head text-right"><p>0</p></th>
+<th class="head text-right"><p>5</p></th>
+<th class="head text-right"><p>10</p></th>
+<th class="head text-right"><p>15</p></th>
+<th class="head text-right"><p>20</p></th>
+<th class="head text-right"><p>25</p></th>
+<th class="head text-right"><p>30</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle T\)</span> (°C)</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>23</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>37</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Řešení.</strong> Kolem bodu <span class="math notranslate nohighlight">\(\displaystyle 15\,\mathrm{cm}\)</span> známe hodnoty na obou stranách, použijeme centrální diferenci s krokem <span class="math notranslate nohighlight">\(\displaystyle h=5\,\mathrm{cm}\)</span>,
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dT}{\mathrm dx}(15)\approx\frac{T(20)-T(10)}{2\cdot 5}=\frac{23-9}{10}=1{,}4\,{}^\circ\mathrm C/\mathrm{cm}.\]</div>
+
+V daném místě roste teplota s každým centimetrem přibližně o <span class="math notranslate nohighlight">\(\displaystyle 1{,}4\)</span> stupně. Dopředná diference by dala <span class="math notranslate nohighlight">\(\displaystyle 1{,}6\)</span> a zpětná <span class="math notranslate nohighlight">\(\displaystyle 1{,}2\)</span> stupně na centimetr.</p>
+<p>Odvození přesnosti a vzorec pro druhou derivaci jsou v kapitole o numerické matematice.</p>
+</section>
+<section id="druha-derivace-a-zakriveni">
+<h2><span class="section-number">2.6. </span>Druhá derivace a zakřivení<a class="headerlink" href="#druha-derivace-a-zakriveni" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/PyZcNSio8J0">Minivideo</a> </div>
+<p><em>Druhá derivace</em> je derivace derivace. Značíme ji <span class="math notranslate nohighlight">\(\displaystyle f''(x)\)</span> nebo <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm d^2f}{\mathrm dx^2}\)</span>. Podobně zavádíme třetí, čtvrtou a další derivace.</p>
+<p>Lineární aproximace vychází z předpokladu, že rychlost růstu (nebo poklesu) se příliš nemění. Někdy můžeme mít dodatečnou informaci o tom, jak se tato rychlost změní. Například pokud se bude rychlost zpomalovat, bude skutečná hodnota funkce menší než lineární aproximace. Právě tuto informaci druhá derivace nese a dá se s ní lineární aproximace vylepšit na kvadratickou,
+<div class="math notranslate nohighlight">
+\[f(x)\approx f(x_0)+f'(x_0)(x-x_0)+\frac 12 f''(x_0)(x-x_0)^2.\]</div>
+</p>
+<p><strong>Příklad.</strong> Pro <span class="math notranslate nohighlight">\(\displaystyle f(x)=x^4\)</span> je <span class="math notranslate nohighlight">\(\displaystyle f'(x)=4x^3\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f''(x)=12x^2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f'''(x)=24x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f^{(4)}(x)=24\)</span>.</p>
+<p>Je-li <span class="math notranslate nohighlight">\(\displaystyle f\)</span> poloha v závislosti na čase, je první derivace rychlost a druhá zrychlení. Pro nás bude důležitější geometrický význam. První derivace udává sklon křivky a druhá říká, jak rychle se sklon mění, tedy jak je křivka <em>zakřivená</em>. Přímka má druhou derivaci nulovou.</p>
+<p>Má-li křivka malý sklon, je její druhá derivace přibližně rovna převrácené hodnotě poloměru oblouku,
+<div class="math notranslate nohighlight">
+\[\frac 1R\approx\left|\frac{\mathrm d^2y}{\mathrm dx^2}\right|.\]</div>
+</p>
+<p id="pr-derivace-ii-ohybani-lamely"><strong>Příklad (ohýbání lamely).</strong> Lamelu tloušťky <span class="math notranslate nohighlight">\(\displaystyle t\)</span> ohýbáme přes formu do oblouku s poloměrem <span class="math notranslate nohighlight">\(\displaystyle R\)</span>. Vnitřní strana se zkracuje, vnější natahuje a vrstva uprostřed délku nemění. Jak velká je deformace na povrchu?</p>
+<p><strong>Řešení.</strong> Oblouk se středovým úhlem <span class="math notranslate nohighlight">\(\displaystyle \varphi\)</span> má uprostřed lamely délku <span class="math notranslate nohighlight">\(\displaystyle R\varphi\)</span> a na vnějším povrchu délku <span class="math notranslate nohighlight">\(\displaystyle \left(R+\frac t2\right)\varphi\)</span>. Relativní prodloužení povrchu je
+<div class="math notranslate nohighlight">
+\[\varepsilon=\frac{\left(R+\frac t2\right)\varphi-R\varphi}{R\varphi}=\frac{t}{2R}.\]</div>
+
+Pro lamelu <span class="math notranslate nohighlight">\(\displaystyle t=2\,\mathrm{mm}\)</span> a poloměr <span class="math notranslate nohighlight">\(\displaystyle R=500\,\mathrm{mm}\)</span> vychází <span class="math notranslate nohighlight">\(\displaystyle \varepsilon=0{,}002\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle 0{,}2\,\%\)</span>. Desetkrát silnější deska by měla deformaci <span class="math notranslate nohighlight">\(\displaystyle 2\,\%\)</span>, a tu běžné dřevo bez plastifikace nevydrží. Proto se ohýbané dílce lepí z tenkých lamel.</p>
+<p>Zakřivení tedy určuje, jak moc je ohýbaný materiál namáhán. V přednášce o integrálu tuto myšlenku obrátíme. Ze zatížení určíme zakřivení police a z něj její průhyb.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-12">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 2.5 </span> (Druhá derivace a deformace nosníků)</p>
+<section class="algorithm-content" id="proof-content">
+
+<div class='obtekat'>
+<figure class="align-default" id="id8">
+<img alt="../_images/nosniky.jpg" src="../_images/nosniky.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.8 </span><span class="caption-text">Druhé derivace nám umožňují popsat tak zásadní věc, jako je chování nosníků při zátěži. Zdroj: pixabay.com</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Derivace hrají ústřední roli v teorii studující tuhost, deformaci a
+odolnost proti selhání u nosníků. Máme-li nosník podepřený na koncích
+a zatížený silou kolmo na podélnou osu nosníku (například vodorovný
+nosník se svislým zatížením) a je-li <span class="math notranslate nohighlight">\(\displaystyle v(x)\)</span> výchylka od rovnovážného
+stavu v bodě <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, potom derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dv}{\mathrm dx}\)</span>
+vyjadřuje úhel pootočení svislého průřezu nosníku vlivem deformace a
+druhá derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm d^2v}{\mathrm dx^2}\)</span> při malých
+deformacích vyjadřuje křivost nosníku. Z fyzikálních úvah a ze vztahu
+mezi křivostí a momentem <span class="math notranslate nohighlight">\(\displaystyle M(x)\)</span> síly, která nosník deformuje, je možné
+odvodit rovnici <div class="math notranslate nohighlight">
+\[M(x)=EI\frac{\mathrm d^2v}{\mathrm dx^2},\]</div>
+ kde
+konstanta <span class="math notranslate nohighlight">\(\displaystyle E\)</span> souvisí s materiálem (Youngův modul pružnosti) a <span class="math notranslate nohighlight">\(\displaystyle I\)</span> s
+průřezem nosníku (kvadratický moment průřezu). Podobně, pro nosník
+namáhaný v ose (například svislá vzpěra) silou <span class="math notranslate nohighlight">\(\displaystyle F\)</span> platí vztah
+<div class="math notranslate nohighlight">
+\[EI\frac{\mathrm d^2v}{\mathrm dx^2}+Fv=0.\]</div>
+ Aplikace jsou, jak bylo uvedeno, při dimenzování nosníků (angl. beam buckling). Odvození výše uvedených rovnic není komplikované, ale vyžaduje dodatečné fyzikální znalosti a proto zde neuvádíme.</p>
+<p>Někdy je vhodné mít moment <span class="math notranslate nohighlight">\(\displaystyle M(x)\)</span> síly deformující nosník vyjádřený pomocí zatížení nosníku. To souvisí s druhou derivací momentu a proto je nutno rovnici ještě dvakrát derivovat. Proto se ohybová rovnice nosníku někdy uvádí jako vztah obsahující dokonce čtvrtou derivaci.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-13">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 2.6 </span> (Taylorův polynom)</p>
+<section class="algorithm-content" id="proof-content">
+<div class="Ylink">  <a href="https://youtu.be/PyZcNSio8J0">Minivideo</a> </div>
+<p><strong>Motivace: Je možné chtít více než je lineární aproximace?</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id9">
+<img alt="../_images/laser.jpg" src="../_images/laser.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.9 </span><span class="caption-text">Teorie založené na lineárních aproximacích vyřešily mnoho důležitých úloh, ale pokud by příroda fungovala lineárně jako celek, nemohli bychom sestrojit například laser. Ten je založený na nelineární optice a materiálech s nelineární materiálovou odezvou. Neměli bychom řezací stroje, ale ani laserová ukazovátka. Zdroj: pixabay.com</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Lineární aproximace vychází z předpokladu, že rychlost růstu (nebo
+poklesu) se příliš nemění. Někdy můžeme mít dodatečnou informaci o tom, jak se tato rychlost změní. Například pokud se bude rychlost
+zpomalovat, bude skutečná hodnota funkce menší než lineární
+aproximace.</p>
+<p>Je otázka, zda a jak je možné informaci o tom, jak rychle roste
+rychlost, případně jak rychle roste rychlost růstu rychlosti, využít.
+To znamená že budeme studovat derivaci derivace, derivaci derivace
+derivace atd.</p>
+<p>Aproximaci funkce <span class="math notranslate nohighlight">\(\displaystyle \cos x\approx 1\)</span> zmíněnou výše (odvodíme ve
+cvičení), kdy aproximujeme vlastně konstantní funkcí, je možné také
+chápat jako selhání lineární aproximace. Následující odstavce a pojem
+Taylorův polynom nám umožní najít prostředek pro aproximaci i v těchto
+případech.</p>
+<p><strong>Derivace vyšších řádů</strong></p>
+<div class="proof definition admonition" id="definition-14">
+<p class="admonition-title" id="definition-14"><span class="caption-number">Definice </span> (Druhá a další vyšší derivace)</p>
+<section class="definition-content" id="proof-content">
+<ul class="simple">
+<li><p><em>Druhou derivací</em> rozumíme derivaci derivace. Označujeme <span class="math notranslate nohighlight">\(\displaystyle f''(x)\)</span> nebo <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm d^2 f}{\mathrm dx^2}\)</span>.</p></li>
+<li><p>Podobně <em><span class="math notranslate nohighlight">\(\displaystyle k\)</span>-tou derivací</em> rozumíme derivaci <span class="math notranslate nohighlight">\(\displaystyle (k-1)\)</span>-ní derivace. Označujeme <span class="math notranslate nohighlight">\(\displaystyle f^{(k)}(x)\)</span> nebo <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm d^k f}{\mathrm dx^k}\)</span>.</p></li>
+</ul>
+<p>Platí tedy <div class="math notranslate nohighlight">
+\[\frac {\mathrm d^2 f}{\mathrm dx^2}:=\frac {\mathrm d}{\mathrm dx} \left(\frac {\mathrm d f}{\mathrm dx}\right),\quad  
+\frac {\mathrm d^kf}{\mathrm dx^k}:=\frac {\mathrm d}{\mathrm dx}
+\left(\frac {\mathrm d^{k-1}f}{\mathrm dx^{k-1}}\right)  \]</div>
+
+aneb
+<div class="math notranslate nohighlight">
+\[f'':=(f')', 
+\quad f'''=(f'')', \quad f^{(k)}={(f^{(k-1)})'}.\]</div>
+</p>
+</section>
+</div><p>Označení derivací pomocí čárek se nazývá Lagrangeova notace, označení
+pomocí podílu diferenciálů Leibnizova notace. Ještě se někdy používá i
+Eulerova notace, používající <span class="math notranslate nohighlight">\(\displaystyle \mathrm Df\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \mathrm D^2 f\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \mathrm
+D^k f\)</span> pro první, druhou a <span class="math notranslate nohighlight">\(\displaystyle k\)</span>-tou derivaci.</p>
+<p><strong>Příklad.</strong></p>
+<ul class="simple">
+<li><p>Exponenciální funkce <span class="math notranslate nohighlight">\(\displaystyle e^x\)</span> má všechny derivace stejné.</p></li>
+<li><p>U mocninné funkce se každým derivováním sníží exponent. Je-li
+exponentem přirozené číslo, po konečném počtu kroků se exponent sníží
+na nulu, funkce tedy bude konstantní a všechny další derivace budou
+nulové.</p></li>
+<li><p>Polynomy mají všechny derivace od jistého řádu rovny nule.</p></li>
+</ul>
+<p>Podobně je možné pracovat s parciálními derivacemi parciálních derivací. Například <div class="math notranslate nohighlight">
+\[\frac{\partial ^2 f}{\partial x^2}:=\frac{\partial }{\partial x}\left(\frac{\partial f}{\partial x}\right)\]</div>
+
+<div class="math notranslate nohighlight">
+\[\frac{\partial ^2 f}{\partial y^2}:=\frac{\partial }{\partial y}\left(\frac{\partial f}{\partial y}\right)\]</div>
+
+nebo
+<div class="math notranslate nohighlight">
+\[\frac{\partial ^2 f}{\partial x\partial y}:=\frac{\partial }{\partial y}\left(\frac{\partial f}{\partial x}\right).\]</div>
+</p>
+<p><strong>Taylorův polynom a polynomiální aproximace v 1D</strong></p>
+<div class="proof definition admonition" id="definition-15">
+<p class="admonition-title" id="definition-15"><span class="caption-number">Definice </span> (Taylorův polynom)</p>
+<section class="definition-content" id="proof-content">
+<p><em>Taylorův polynom</em> stupně <span class="math notranslate nohighlight">\(\displaystyle n\)</span> pro funkci <span class="math notranslate nohighlight">\(\displaystyle f\)</span> v bodě <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> je polynom
+<div class="math notranslate nohighlight">
+\[T(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{1}{2!}f''(x_0)(x-x_0)^2+\cdots +\frac{1}{n!}f^{(n)}(x_0)(x-x_0)^n,\]</div>
+
+tj.
+<div class="math notranslate nohighlight">
+\[T(x)=f(x_0)+\frac {\mathrm df(x_0)}{\mathrm dx}(x-x_0)+\frac{1}{2!} \frac {\mathrm d^2f(x_0)}{\mathrm dx^2} (x-x_0)^2+\cdots +\frac{1}{n!}\frac {\mathrm d^nf(x_0)}{\mathrm dx^n}(x-x_0)^n.\]</div>
+</p>
+</section>
+</div><p>Taylorův polynom je nejlepší aproximace funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> polynomem. Je možné
+ukázat, že rozdíl <div class="math notranslate nohighlight">
+\[f(x)-T(x)\]</div>
+ je blízký k nule, pokud je <span class="math notranslate nohighlight">\(\displaystyle n\)</span>
+dostatečně velké, <span class="math notranslate nohighlight">\(\displaystyle x\)</span> dostatečně blízko k <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (n+1)\)</span>-ní derivace
+funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> je relativně malá. V těchto případech je <div class="math notranslate nohighlight">
+\[f(x)\approx
+T(x).\]</div>
+  V tomto případě dostáváme
+následující větu. V ní <span class="math notranslate nohighlight">\(\displaystyle O((x-x_0)^{n+1})\)</span> je takzvané <a class="reference external" href="https://cs.wikipedia.org/wiki/Landauova_notace">Landauovo velké
+O</a>. Tímto zápisem je
+vyjádřen člen, který je pro <span class="math notranslate nohighlight">\(\displaystyle x\)</span> blízké k <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> v absolutní hodnotě
+menší než násobek funkce <span class="math notranslate nohighlight">\(\displaystyle (x-x_0)^{n+1}\)</span>, tj. v bodě <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span> konverguje k nule
+stejně rychle nebo rychleji jako mocninná funkce s exponentem <span class="math notranslate nohighlight">\(\displaystyle n+1\)</span>.</p>
+<div class="proof theorem admonition" id="theorem-16">
+<p class="admonition-title" id="theorem-16"><span class="caption-number">Věta </span> (Taylorova aproximace)</p>
+<section class="theorem-content" id="proof-content">
+<p>Platí
+<div class="math notranslate nohighlight">
+\[f(x)=T(x)+O((x-x_0)^{n+1}),\]</div>
+
+resp. pro <span class="math notranslate nohighlight">\(\displaystyle x=x_0+h\)</span>
+<div class="math notranslate nohighlight">
+\[f(x_0+h)=f(x_0)+f'(x_0)h+\frac{1}{2!}f''(x_0)h^2+\cdots +\frac{1}{n!}f^{(n)}(x_0)h^n+O(h^{n+1}),\]</div>
+
+pokud existují spojité derivace funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> do řádu <span class="math notranslate nohighlight">\(\displaystyle n+1\)</span>.</p>
+<p>Často používáme aproximaci v nule. Potom dostáváme pro aproximaci v okolí nuly
+<div class="math notranslate nohighlight">
+\[f(x)=f(0)+f'(0)x+\frac{1}{2!}f''(0)x^2+\cdots +\frac{1}{n!}f^{(n)}(0)x^n+O(x^{n+1}).\]</div>
+</p>
+</section>
+</div><p><strong>Příklad.</strong> <div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\ln \frac{1+x}{1-x}&amp;\approx 2x+\frac 23 x^3+\frac 25 x^5+\frac 27 x^7 +\frac 29 x^9\\
+\ln 2=\ln\frac {1+\frac 13}{1-\frac 13}&amp;\approx 0.69314604
+\end{aligned}\end{split}\]</div>
+
+Po tomto výpočtu je prvních pět cifer aproximace <span class="math notranslate nohighlight">\(\displaystyle \ln 2\)</span> správně. Tady vidíme i jeden zajímavý trik. Pokud bychom se snažili napsat Taylorův polynom funkce <span class="math notranslate nohighlight">\(\displaystyle \ln (x+1)\)</span>, která vypadá příjemněji, chyba aproximace by byla mnohem větší.</p>
+<p><a class="reference external" href="https://sagecell.sagemath.org/?z=eJx1jrsKwkAQRfuF_YcBmxmMidHKws4_0E4sloQ8IJkJMYm7fr2bNSAErGY4F869BVo6N4yYbi0lmO4skVblQmeolVYbuEwGbsY10svkoJPGsbROqyIeAkUb7aMTxc9KXjgb_vDZdfUONlxDJTnL4MA3HQgM5JOMYLpebN2arPY1rfjTj292WfXr9_-yYNQqmO9BETNStFqEaXL8BuU6CPhBH7pTT2k=&amp;lang=sage">Online výpočet.</a></p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-17">
+<span id="pr-derivace-ii-od-vazeb-mezi-atomy-k-materialovym-vlastnostem"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 2.7 </span> (Od vazeb mezi atomy k materiálovým vlastnostem)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Odbočka: od vazeb mezi atomy k materiálovým vlastnostem</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id10">
+<img alt="../_images/table-detail.jpg" src="../_images/table-detail.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 2.10 </span><span class="caption-text">Stůl z kompozitního materiálu. U řady materiálů je možné ze struktury vypočítat fyzikální vlastnosti ještě dříve, než tyto materiály vůbec vyrobíme. Zdroj: http://seiboncarbon.com.au</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Výraz <div class="math notranslate nohighlight">
+\[V(r)=\frac 1{r^{12}}-\frac 2{r^6}=r^{-12}-2r^{-6}\]</div>
+ je (až na konstanty, které pro pohodlí volíme pevně) Lennard-Jonesův potenciál často používaný pro interakci mezi atomy nebo molekulami. Napíšeme Taylorův polynom druhého stupně v bodě <span class="math notranslate nohighlight">\(\displaystyle r=1\)</span>. K tomu potřebujeme znát funkční hodnotu a hodnotu prvních dvou derivací v tomto bodě.
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+V(1)&amp;=1-2=-1\\
+\frac{\mathrm dV}{\mathrm dr}&amp;=-12r^{-13}-2(-6)r^{-7}\Bigr|_{r=1}=-12+12=0\\
+\frac{\mathrm d^2V}{\mathrm dr^2}&amp;=12\cdot 13 r^{-14}-2\cdot6\cdot 7r^{-8}\Bigr|_{r=1}=12\cdot 13-12\cdot 7=72\\
+V(r)&amp;\approx -1+\frac 12 72 (r-1)^2
+\end{aligned}
+\end{split}\]</div>
+
+Konstanta <span class="math notranslate nohighlight">\(\displaystyle -1\)</span> je nezajímavá, souvisí s nulovou hladinou potenciálu a nulovou hladinu potenciálu si můžeme volit libovolně.</p>
+<p>Lineární člen chybí a kvadratický člen je analogický potenciální
+energii pružiny o tuhosti <span class="math notranslate nohighlight">\(\displaystyle k\)</span> ve tvaru <div class="math notranslate nohighlight">
+\[U=\frac 12 kx^2.\]</div>
+ Molekuly či
+atomy popsané tímto potenciálem se chovají jako tělesa na pružině o tuhosti <span class="math notranslate nohighlight">\(\displaystyle k=72\)</span> kmitající okolo rovnovážné polohy odpovídající <span class="math notranslate nohighlight">\(\displaystyle r=1\)</span>. Pro atom o hmotnosti <span class="math notranslate nohighlight">\(\displaystyle m\)</span> tedy například platí vzorec pro
+úhlovou frekvenci oscilací <span class="math notranslate nohighlight">\(\displaystyle \omega = \sqrt{\frac km}\)</span>, odvozený
+původně pro těleso na pružině. Analogicky se chovají pružné konstrukce. V klidu jsou ve stavu s minimální potenciální energií a při vychýlení z tohoto stavu o malou hodnotu začínají kmitat.</p>
+<ul class="simple">
+<li><p>Pokud aproximujeme potenciál pomocí Taylorova polynomu, z koeficientu u kvadratického členu můžeme určit frekvenci oscilací.</p></li>
+<li><p>Dále můžeme tímto způsobem určit pevnost vazby a tím pro daný materiál určit Youngův modul pružnosti, tj. konstantu úměrnosti mezi deformací materiálu a tahovým nebo tlakovým napětím v materiálu.</p></li>
+<li><p>Poloha rovnovážné polohy, resp. její závislost na teplotě (pokud bychom do matematického modelu dodali skutečné parametry i s jejich teplotní závislostí) zase definuje koeficient teplotní roztažnosti materiálu.</p></li>
+</ul>
+<p>Takovým způsobem můžeme u materiálu se známou strukturou odhadnout fyzikální vlastnosti výpočtem. To je důležité, protože teoretické předpovídání vlastností materiálu otevírá cestu k navrhování nových materiálů s výhodnějšími vlastnostmi. Materiál můžeme prozkoumat ještě dříve, než jej vyrobíme a dostaneme na stůl.</p>
+
+<p><a class="reference external" href="https://gist.github.com/robert-marik/e53bfb4b0bf91809c489780ddcff447c">Online výpočet a obrázek.</a></p>
+
+</section>
+</div></section>
+<section id="reseni-rovnic-newtonova-metoda">
+<h2><span class="section-number">2.7. </span>Řešení rovnic: Newtonova metoda<a class="headerlink" href="#reseni-rovnic-newtonova-metoda" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/1DxpXD8YEYY">Minivideo</a> </div>
+<p>Často známe požadovaný výsledek a hledáme vstup, který k němu vede. To znamená řešit rovnici. Mnoho rovnic nejde vyřešit vzorcem, ale lineární aproximace dovolí řešení najít postupným zpřesňováním.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-18">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 2.8 </span> (Prostá a inverzní funkce)</p>
+<section class="algorithm-content" id="proof-content">
+<p>V praxi se setkáváme s případy, kdy je znám výsledek po aplikování funkce na vstupní data a je nutné rekonstruovat tato vstupní data. Řešíme tedy rovnici, kde neznámá je argumentem funkce a je známa funkční hodnota. Pojmy nutné pro korektní formulaci a jednu z velmi rychlých přibližných metod řešení rovnic si představíme v následujících pasážích.</p>
+<p>Nejprve se budeme zabývat tím, jestli se k funkční hodnotě dají vstupní data rekonstruovat jednoznačně (prostá funkce). Pokud ano, představíme si pravidlo, které toto přiřazení vstupních dat k výsledku po aplikaci funkce dokáže realizovat (inverzní funkce). A na závěr si ukážeme metodu, jak při řešení rovnic (resp. při výpočtu funkčních hodnot inverzních funkcí) využít derivaci. To vede k velmi rychlé a velmi obecné metodě numerického řešení (Newtonova metoda).</p>
+<p><strong>Prostá funkce</strong></p>
+<p>Někdy jsme v situaci, že známe výsledek po působení nějaké funkce a
+potřebujeme zrekonstruovat vstupní hodnotu. Řešíme tedy pro zadanou
+funkci <span class="math notranslate nohighlight">\(\displaystyle f\)</span> a hodnotu <span class="math notranslate nohighlight">\(\displaystyle y_0\)</span> rovnici <div class="math notranslate nohighlight">
+\[f(x)=y_0.\]</div>
+ Řešení této rovnice,
+pokud existuje, nemusí být určeno jednoznačně. Pro funkce, pro které
+je určeno jednoznačně, zavádíme následující pojem.</p>
+<div class="proof definition admonition" id="definition-19">
+<p class="admonition-title" id="definition-19"><span class="caption-number">Definice </span> (Prostá funkce)</p>
+<section class="definition-content" id="proof-content">
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle f\)</span> je funkce a <span class="math notranslate nohighlight">\(\displaystyle M\subseteq \mathrm{Dom}(f)\)</span> podmnožina definičního oboru funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span>.   Řekneme, že funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> je <em>prostá</em>,
+jestliže každý obraz má jen jediný vzor, tj. pro každé <span class="math notranslate nohighlight">\(\displaystyle y_0\in f(M)\)</span>
+existuje jediné <span class="math notranslate nohighlight">\(\displaystyle x\in M\)</span> s vlastností <span class="math notranslate nohighlight">\(\displaystyle f(x)=y_0\)</span>.
+Nespecifikujeme-li množinu <span class="math notranslate nohighlight">\(\displaystyle M\)</span>, máme na mysli, že uvedená vlastnost
+platí na celém definičním oboru funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span>.</p>
+</section>
+</div><div class="proof theorem admonition" id="theorem-20">
+<p class="admonition-title" id="theorem-20"><span class="caption-number">Věta </span> (Rovnice s prostou funkcí)</p>
+<section class="theorem-content" id="proof-content">
+<p>Pokud je <span class="math notranslate nohighlight">\(\displaystyle f\)</span> prostá funkce a platí <div class="math notranslate nohighlight">
+\[f(x)=f(a),\]</div>
+ potom platí <span class="math notranslate nohighlight">\(\displaystyle x=a.\)</span></p>
+</section>
+</div><p><strong>Příklad.</strong> Vlastnost být či nebýt prostá je zásadní pro vyslovení odpovědi na  otázku, zda rovnice má jediné řešení, či zda řešení může být více.</p>
+<ul class="simple">
+<li><p>Funkce <span class="math notranslate nohighlight">\(\displaystyle \frac 1x\)</span> je prostá a proto z rovnosti <span class="math notranslate nohighlight">\(\displaystyle \frac 1x = \frac 15\)</span>
+plyne <span class="math notranslate nohighlight">\(\displaystyle x=5\)</span>.</p></li>
+<li><p>Funkce <span class="math notranslate nohighlight">\(\displaystyle x^2\)</span> není prostá a proto z rovnosti <span class="math notranslate nohighlight">\(\displaystyle x^2 = 7^2\)</span> neplyne <span class="math notranslate nohighlight">\(\displaystyle x=7\)</span>. Ve skutečnosti pro každou rovnici ve které není prostá funkce, potřebujeme speciální metodu. Proto máme speciální vzorec pro řešení kvadratické rovnice, nebo například speciální postupy pro řešení goniometrických rovnic.</p></li>
+</ul>
+<p><strong>Inverzní funkce</strong></p>
+<p>Inverzní úloha je tak trošku jako reverzní inženýrství. Máme výsledek
+a potřebujeme znát vstupní data. U funkcí to je supersnadné, u
+konstrukcí supersložité. Užitečné je ale obojí.</p>
+<div class="proof definition admonition" id="definition-21">
+<p class="admonition-title" id="definition-21"><span class="caption-number">Definice </span> (Inverzní funkce)</p>
+<section class="definition-content" id="proof-content">
+<p>Nechť funkce <span class="math notranslate nohighlight">\(\displaystyle f: A\to B\)</span> je prostá. Pravidlo, které každému <span class="math notranslate nohighlight">\(\displaystyle x\)</span>   z množiny <span class="math notranslate nohighlight">\(\displaystyle f(A)\)</span> přiřadí to (jediné) <span class="math notranslate nohighlight">\(\displaystyle y\)</span>, pro které platí <span class="math notranslate nohighlight">\(\displaystyle f(y)=x\)</span> se nazývá <em>inverzní funkce</em> k funkci <span class="math notranslate nohighlight">\(\displaystyle f\)</span>, označujeme   <span class="math notranslate nohighlight">\(\displaystyle f^{-1}\)</span>.</p>
+</section>
+</div><div class="proof remark admonition" id="remark-22">
+<p class="admonition-title" id="remark-22"><span class="caption-number">Poznámka </span> (Inverzní funkce při řešení rovnic)</p>
+<section class="remark-content" id="proof-content">
+<p>Jinak zapsáno, je-li <div class="math notranslate nohighlight">
+\[f(y)=x\]</div>
+ a <span class="math notranslate nohighlight">\(\displaystyle f\)</span> má inverzní funkci, platí
+<div class="math notranslate nohighlight">
+\[y=f^{-1}(x).\]</div>
+ Jedná se o zobecnění pouček jak „převádět výrazy na druhou stranu rovnice“.</p>
+</section>
+</div><p>Symbol <span class="math notranslate nohighlight">\(\displaystyle f^{-1}(x)\)</span> lze tedy chápat buď jako hodnotu inverzní funkce
+k funkci <span class="math notranslate nohighlight">\(\displaystyle f\)</span> v bodě <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, nebo jako převrácenou hodnotu k číslu
+<span class="math notranslate nohighlight">\(\displaystyle f(x)\)</span>, tj. jako <span class="math notranslate nohighlight">\(\displaystyle [f(x)]^{-1}=\frac{1}{f(x)}\)</span>. Nebude-li z kontextu
+zřejmé, o kterou variantu se jedná, musíme toto upřesnit.</p>
+<p><strong>Příklad.</strong> Funkce <span class="math notranslate nohighlight">\(\displaystyle y=x^2\)</span> není prostá na <span class="math notranslate nohighlight">\(\displaystyle \mathbb R\)</span> a proto zde nemá inverzní funkci. Pokud definiční obor funkce <span class="math notranslate nohighlight">\(\displaystyle y=x^2\)</span> zúžíme na nezáporná čísla, tj. požadujeme <span class="math notranslate nohighlight">\(\displaystyle x\geq 0\)</span>, je taková funkce prostá a má inverzní funkci. Protože tato úloha má praktický význam, vyplatí se pro tuto inverzní funkci zavést speciální označení. Jak dobře víme, inverzní funkcí je druhá odmocnina, tj. funkce <span class="math notranslate nohighlight">\(\displaystyle y=\sqrt x\)</span>.</p>
+</section>
+</div><p>Newtonova metoda (též Newtonova-Raphsonova metoda) je metoda pro numerické řešení rovnic. Používáme ji v případě, že není možné (nebo není účelné) řešit rovnici přesně a snažíme se najít přibližné řešení.</p>
+<p>Budeme hledat řešení rovnice <div class="math notranslate nohighlight">
+\[f(x)=0.\]</div>
+ Budeme postupovat tak, že vyjdeme z nějaké aproximace řešení (získáme například graficky nebo zkusmo hrubou výpočetní silou) a tuto aproximaci budeme postupně zpřesňovat. Postup zpřesňování je takový, že v dosažené aproximaci funkci nahradíme lineární funkcí a další aproximace (zpřesnění předchozí aproximace) bude v nulovém bodě této lineární funkce. Vstupem je tedy funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span>, její derivace a počáteční odhad, výstupem přibližné řešení rovnice.</p>
+<p>Z lineární aproximace funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> v bodě <span class="math notranslate nohighlight">\(\displaystyle x_n\)</span> dostáváme pro <span class="math notranslate nohighlight">\(\displaystyle x=x_{n+1}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f(x_{n+1})=0\)</span>
+<div class="math notranslate nohighlight">
+\[0=f(x_n)+f'(x_n)(x_{n+1}-x_n).\]</div>
+
+Odsud plyne vzorec Newtonovy metody
+<div class="math notranslate nohighlight">
+\[x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.\]</div>
+
+Tento vzorec používáme opakovaně až do dosažení požadované přesnosti. Obvyklým testem pro ukončení výpočtu je porovnání dvou po sobě jdoucích iterací. Pokud se v rámci požadované přesnosti shodují, výpočet končí a známe přibližné řešení zadané rovnice.</p>
+<p id="pr-derivace-ii-jak-silna-ma-byt-police"><strong>Příklad (jak silná má být police).</strong> Chceme, aby se police prohnula nejvýše o <span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm{mm}\)</span>, což je <span class="math notranslate nohighlight">\(\displaystyle \frac{1}{200}\)</span> rozpětí. Započítáme i vlastní tíhu desky s hustotou <span class="math notranslate nohighlight">\(\displaystyle 650\,\mathrm{kg}/\mathrm m^3\)</span>.</p>
+<p><strong>Řešení.</strong> Silnější deska je tužší, ale také těžší. Vlastní tíha přidá k zatížení asi <span class="math notranslate nohighlight">\(\displaystyle 0{,}0016h\)</span> newtonů na milimetr. Po dosazení do vzorce <a class="reference internal" href="#equation-police-pruhyb">(2.1)</a> a úpravě vyjde podmínka
+<div class="math notranslate nohighlight">
+\[h^3-40{,}8\,h-7680=0.\]</div>
+
+Označíme <span class="math notranslate nohighlight">\(\displaystyle f(h)=h^3-40{,}8\,h-7680\)</span>, takže <span class="math notranslate nohighlight">\(\displaystyle f'(h)=3h^2-40{,}8\)</span>. Začneme odhadem <span class="math notranslate nohighlight">\(\displaystyle h_0=20\)</span>.
+<div class="math notranslate nohighlight">
+\[h_1=20-\frac{f(20)}{f'(20)}=20-\frac{-496}{1159{,}2}\approx 20{,}43\]</div>
+
+Další krok dá <span class="math notranslate nohighlight">\(\displaystyle h_2\approx 20{,}42\)</span> a dál už se druhé desetinné místo nemění. Potřebujeme tedy desku aspoň <span class="math notranslate nohighlight">\(\displaystyle 20{,}4\,\mathrm{mm}\)</span>, prakticky nejbližší vyráběnou tloušťku nad touto hodnotou, například <span class="math notranslate nohighlight">\(\displaystyle 22\,\mathrm{mm}\)</span>.</p>
+<p>Za poměrně snadno splnitelných předpokladů (začneme dostatečně blízko nulového bodu a funkce má v nulovém bodě nenulovou derivaci) postup konverguje ke kořeni studované rovnice, a to velmi rychle: každým krokem se přibližně zdvojnásobí počet míst, která máme správně. Rychlost konvergence je důležitá, pokud je výpočet funkční hodnoty „drahý“. Například při modelování namáhání dřevěné konstrukce s nelineární charakteristikou řešíme soustavu, která má desítky tisíc proměnných, a každé kolo iterační metody vyžaduje mnoho výpočtů.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-23">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 2.9 </span> (Newtonova metoda: jak rychle konverguje)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Zkusme najít číslo takové, jehož kosinus je stejný jako toto číslo. Rovnici <div class="math notranslate nohighlight">
+\[x=\cos x\]</div>
+ nejprve přepíšeme do tvaru <div class="math notranslate nohighlight">
+\[x-\cos x=0\]</div>
+ a hledáme vlastně nulový bod funkce <span class="math notranslate nohighlight">\(\displaystyle f(x)=x-\cos x\)</span>. Po dosazení <span class="math notranslate nohighlight">\(\displaystyle f'(x)=1+\sin x\)</span> získáváme iterační vzorec <div class="math notranslate nohighlight">
+\[x_{n+1}=x_n-\frac{x_n-\cos x_n}{1+\sin x_n}\]</div>
+ a jednotlivé iterace s počátečním odhadem <span class="math notranslate nohighlight">\(\displaystyle x_0=1\)</span> a s aproximací na 60 desetinných míst <a class="reference external" href="https://sagecell.sagemath.org/?z=eJyrsDXk5UrLL1LIVMjMUyhKzEtP1TDXtOLlUgCCCluNCl0gSs4v1qjQ1NTXMNQuzswDMTX18jRSMtMzS4ptLQw0IaoLijLzShSAsgDDoBas&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">dávají postupně</a> následující hodnoty.</p>
+<p> </p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">0.7503638678402438930349423066821768532469930658553590309665831</span>
+<span class="mf">0.7391128909113616703605852909048902340028928367356569073234079</span>
+<span class="mf">0.7390851333852839697601251208568043328895331231701889796312306</span>
+<span class="mf">0.7390851332151606416617026256850263723252232625296426915134025</span>
+<span class="mf">0.7390851332151606416553120876738734040134207763670352584051590</span>
+<span class="mf">0.7390851332151606416553120876738734040134117589007574649656806</span>
+<span class="mf">0.7390851332151606416553120876738734040134117589007574649656806</span>
+</pre></div>
+</div>
+<p></p>
+<p>Vidíme, že proces opravdu neuvěřitelně rychle konverguje k řešení rovnice.
+Rychlost konvergence je důležitá, pokud je výpočet funkční hodnoty „drahý“.
+Například při modelování namáhání dřevěné konstrukce s nelineární
+charakteristikou aproximujeme rovnici pomocí konečných diferencí soustavou
+rovnic, která má desítky tisíc proměnných. Každé kolo iterační metody vyžaduje
+mnoho výpočtů a rychlost konvergence je zásadní.</p>
+<p><a class="reference external" href="https://gist.github.com/robert-marik/7eb864d3bc5d995772164baf13299e79">Python skript</a></p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-24">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 2.10 </span> (Ad hoc iterace)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Ad hoc iterace</strong></p>
+<p>Newtonovu metodu je možné chápat také tak, že rovnici <div class="math notranslate nohighlight">
+\[f(x)=0\]</div>
+ přepíšeme do ekvivalentního tvaru</p>
+<div class="math notranslate nohighlight" id="equation-newton">
+<span class="eqno">(2.4)<a class="headerlink" href="#equation-newton" title="Link to this equation">#</a></span>\[x = x - \frac{f(x)}{f'(x)}\]</div>
+<p>a poté hledáme iteracemi
+<div class="math notranslate nohighlight">
+\[x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}\]</div>
+ takové <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, kdy se levá strana rovná pravé. Někdy je možné použít analogickou iterační techniku, kdy však zadanou rovnici převedeme do jiného tvaru, než <a class="reference internal" href="#equation-newton">(2.4)</a>. Zpravidla snížíme šance, že proces konverguje a snížíme rychlost konvergence, ale i tak to může být výhodné, protože nemusíme počítat derivaci funkce. Ad hoc iterace použijeme například při odvození Jacobiho metody pro iterační řešení soustavy lineárních rovnic.</p>
+<p><strong>Příklad (ad hoc iterace).</strong> Například rovnici <div class="math notranslate nohighlight">
+\[x^4+7x-7=0\]</div>
+ můžeme přepsat do tvaru <div class="math notranslate nohighlight">
+\[x=\frac 17 (7-x^4)\]</div>
+ a iterační vzorec
+<div class="math notranslate nohighlight">
+\[x_{n+1}=\frac 17 (7-x_n^4)\]</div>
+ s počátečním odhadem <span class="math notranslate nohighlight">\(\displaystyle x=1\)</span> dává po deseti iteracích <a class="reference external" href="https://sagecell.sagemath.org/?z=eJxTVqiIM9E2r9A1tzXg5VJWqLA11DdX0DDXBQpr8nLxcgEFeLnS8osUMhUy8xSKEvPSUzVMDTSteLkUgKDCNk8DqEELqkETIlpQlJlXoqCRqVOhCQAgthZa&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">tři desetinná místa shodná</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span> <span class="mf">0.857142857142857</span>
+<span class="mi">1</span> <span class="mf">0.922889272327007</span>
+<span class="mi">2</span> <span class="mf">0.896366455780602</span>
+<span class="mi">3</span> <span class="mf">0.907775917517455</span>
+<span class="mi">4</span> <span class="mf">0.902989981267125</span>
+<span class="mi">5</span> <span class="mf">0.905019667139163</span>
+<span class="mi">6</span> <span class="mf">0.904162819564782</span>
+<span class="mi">7</span> <span class="mf">0.904525248412642</span>
+<span class="mi">8</span> <span class="mf">0.904372074163256</span>
+<span class="mi">9</span> <span class="mf">0.904436833065177</span>
+</pre></div>
+</div>
+<p>Vidíme konvergenci a iterační vzorec jsme našli s minimálním úsilím. Rychlost konvergence však není nijak velká a riziko, že výpočet nebude konvergovat roste se složitostí rovnice a silně závisí na zkušenostech uživatele s touto technikou. Newtonova metoda <div class="math notranslate nohighlight">
+\[x_{n+1}=x_n-\frac{x_n^4+7x_n-7}{4x_n^3+7}\]</div>
+ je jistější a se stejným počátečním odhadem konverguje mnohem rychleji, což ukazuje následující <a class="reference external" href="https://sagecell.sagemath.org/?z=eJwljDEKgDAMAPdA_hBwSdTSikpA6FcEB5UuVYpDnm_RG4_jGrJ16tScxoDQkMXBK7G6qgUBoQqE4yqUKGUqWz53noMsCFSxmNkcf4-2TsTz1No6diryF3dJ-SFOvckLTdwZiw==&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">výpočet</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span> <span class="mf">0.909090909090909</span>
+<span class="mi">1</span> <span class="mf">0.904428379310109</span>
+<span class="mi">2</span> <span class="mf">0.904417592410086</span>
+<span class="mi">3</span> <span class="mf">0.904417592352745</span>
+<span class="mi">4</span> <span class="mf">0.904417592352745</span>
+</pre></div>
+</div>
+</section>
+</div></section>
+<section id="shrnuti-hlavni-myslenky">
+<h2><span class="section-number">2.8. </span>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Derivace měří citlivost. Malá změna <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span> změní výsledek přibližně o <span class="math notranslate nohighlight">\(\displaystyle f'(x_0)\Delta x\)</span>.</p></li>
+<li><p>Derivace udává trend ve změnách veličin a díky tomu umožňuje za určitých okolností nahrazovat komplikované funkční vztahy pomocí vztahů lineárních. Toto nazýváme lineární aproximace a je to jedna ze zásadních metod, jak si inženýři zjednodušují úlohy, které by byly jinak neřešitelné. Platí jen v okolí výchozího bodu.</p></li>
+<li><p>Je-li <span class="math notranslate nohighlight">\(\displaystyle x_0=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f(0)=0\)</span>, redukuje se lineární aproximace na přímou úměrnost. Odtud pocházejí lineární materiálové zákony.</p></li>
+<li><p>U součinu mocnin se procentní změny násobí exponenty. Průhyb police je úměrný <span class="math notranslate nohighlight">\(\displaystyle L^4\)</span> a nepřímo úměrný <span class="math notranslate nohighlight">\(\displaystyle h^3\)</span>.</p></li>
+<li><p>Parciální derivace ukazují vliv jednotlivých veličin zvlášť. Díky nim poznáme, na které toleranci záleží.</p></li>
+<li><p>Derivaci funkce zadané tabulkou odhadneme centrální diferencí.</p></li>
+<li><p>Newtonova metoda řeší rovnici <span class="math notranslate nohighlight">\(\displaystyle f(x)=0\)</span> opakovaným použitím lineární aproximace.</p></li>
+<li><p>Pokud trend (rychlost změny, derivace) nestačí k podchycení zásadních vlastností veličiny, máme k dispozici nástroje i v tomto případě: derivace vyšších řádů a Taylorův polynom.</p></li>
+<li><p>Druhá derivace popisuje zakřivení. Čím větší zakřivení a tloušťka, tím větší deformace při ohybu.</p></li>
+</ul>
+<p><strong>Ke zkoušce</strong> si odneste vzorec pro lineární aproximaci a jeho použití na zadanou funkci, podmínku, kdy se redukuje na přímou úměrnost, derivaci funkce zadané tabulkou a definici parciální derivace. U Newtonovy metody se ptáme, k čemu slouží, co je vstupem a výstupem a jak se vzorec odvodí z lineární aproximace.</p>
+<section id="otazky-z-pisemek">
+<span id="pisemky-derivace-ii"></span><h3><span class="section-number">2.8.1. </span>Otázky z písemek<a class="headerlink" href="#otazky-z-pisemek" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Napište vzorec pro lineární aproximaci funkce a ukažte jeho použití pro aproximaci funkce <span class="math notranslate nohighlight">\(\displaystyle y=x^3\)</span> v okolí bodu <span class="math notranslate nohighlight">\(\displaystyle x=1\)</span>.</p></li>
+<li><p>Napište lineární aproximaci funkce <span class="math notranslate nohighlight">\(\displaystyle y=\sqrt{x+1}\)</span> v bodě <span class="math notranslate nohighlight">\(\displaystyle x=0\)</span>.</p></li>
+<li><p>Hodně závislostí v praxi popisujeme pomocí přímé úměrnosti. Zpravidla se k tomuto popisu dojde lineární aproximací nějaké obecnější závislosti. Napište obecný vzorec pro lineární aproximaci a specifikujte, za jakých podmínek se tato aproximace redukuje na přímou úměrnost.</p></li>
+<li><p>Může se vzorec pro lineární aproximaci za nějakých okolností redukovat na nepřímou úměrnost? Pokud je odpověď negativní, vysvětlete proč.</p></li>
+<li><p>Napište, jak je možno derivovat funkce, u kterých nemáme analytický předpis, ale známe například hodnoty v některých bodech. Ukažte na příkladu funkce dané následující tabulkou. Vypočtěte derivaci v jednom libovolném bodě.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p><span class="math notranslate nohighlight">\(\displaystyle x\)</span></p></th>
+<th class="head text-right"><p>0</p></th>
+<th class="head text-right"><p>2</p></th>
+<th class="head text-right"><p>4</p></th>
+<th class="head text-right"><p>6</p></th>
+<th class="head text-right"><p>8</p></th>
+<th class="head text-right"><p>10</p></th>
+<th class="head text-right"><p>12</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle f(x)\)</span></p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>16</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><p>Lineární aproximace je v základu Newtonovy metody. Vysvětlete, k čemu metoda slouží (co je vstupem a co je výstupem) a jaká je hlavní myšlenka nebo vzorec pro tuto metodu.</p></li>
+<li><p>Napište definici derivace funkce jedné proměnné a definici parciální derivace funkce dvou proměnných. Kdy kterou z nich používáme?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f(x)\approx f(x_0)+f'(x_0)(x-x_0)\)</span>. Pro <span class="math notranslate nohighlight">\(\displaystyle f(x)=x^3\)</span> je <span class="math notranslate nohighlight">\(\displaystyle f(1)=1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f'(x)=3x^2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f'(1)=3\)</span>, takže <span class="math notranslate nohighlight">\(\displaystyle x^3\approx 1+3(x-1)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f(0)=1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f'(x)=\frac{1}{2\sqrt{x+1}}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f'(0)=\frac 12\)</span>, takže <span class="math notranslate nohighlight">\(\displaystyle \sqrt{x+1}\approx 1+\frac 12x\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f(x)\approx f(x_0)+f'(x_0)(x-x_0)\)</span>. Pro <span class="math notranslate nohighlight">\(\displaystyle x_0=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f(0)=0\)</span> zbude <span class="math notranslate nohighlight">\(\displaystyle f(x)\approx f'(0)x\)</span>, tedy přímá úměrnost. Obecněji stačí, aby platilo <span class="math notranslate nohighlight">\(\displaystyle f(x_0)=f'(x_0)x_0\)</span>, tedy aby tečna procházela počátkem. Přitom musí být <span class="math notranslate nohighlight">\(\displaystyle f'(x_0)\neq 0\)</span>, jinak by vyšla konstanta.</p></li>
+<li><p>Ne. Lineární aproximace je vždy lineární funkce a jejím grafem je přímka. Grafem nepřímé úměrnosti je hyperbola.</p></li>
+<li><p>Derivaci nahradíme poměrnou diferencí, nejlépe centrální. Například v bodě <span class="math notranslate nohighlight">\(\displaystyle x=4\)</span> je <span class="math notranslate nohighlight">\(\displaystyle f'(4)\approx\frac{f(6)-f(2)}{2\cdot 2}=\frac{10-5}{4}=1{,}25\)</span>.</p></li>
+<li><p>Slouží k přibližnému řešení rovnice <span class="math notranslate nohighlight">\(\displaystyle f(x)=0\)</span>. Vstupem je funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span>, její derivace a počáteční odhad řešení, výstupem zpřesněný odhad. Funkci nahradíme lineární aproximací a najdeme její nulový bod, <span class="math notranslate nohighlight">\(\displaystyle x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\)</span>. Postup opakujeme.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}h\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial f}{\partial x}=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}h\)</span>, podobně pro <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Obyčejnou derivaci používáme, závisí-li veličina na jediné proměnné. Parciální používáme, závisí-li na více proměnných a zajímá nás vliv jedné z nich při neměnných ostatních, například u teploty závislé na čase a poloze.</p></li>
+</ol>
+</div>
+</section>
+<section id="kontrolni-otazky">
+<h3><span class="section-number">2.8.2. </span>Kontrolní otázky<a class="headerlink" href="#kontrolni-otazky" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Rozpětí police se zvětší o <span class="math notranslate nohighlight">\(\displaystyle 5\,\%\)</span>. O kolik procent přibližně vzroste průhyb?</p></li>
+<li><p>Pro funkci <span class="math notranslate nohighlight">\(\displaystyle f\)</span> platí <span class="math notranslate nohighlight">\(\displaystyle f(10)=50\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f'(10)=-2\)</span>. Odhadněte <span class="math notranslate nohighlight">\(\displaystyle f(10{,}5)\)</span>. Proč není rozumné takto odhadovat <span class="math notranslate nohighlight">\(\displaystyle f(40)\)</span>?</p></li>
+<li><p>Který rozměr police je třeba dodržet přísněji, šířku, nebo tloušťku?</p></li>
+<li><p>Proč se zakřivené dílce lepí z tenkých lamel a neohýbají z jednoho kusu?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Přibližně o <span class="math notranslate nohighlight">\(\displaystyle 4\cdot 5\,\%=20\,\%\)</span>. Přesně je to <span class="math notranslate nohighlight">\(\displaystyle 1{,}05^4-1\approx 21{,}6\,\%\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle f(10{,}5)\approx 50+(-2)\cdot 0{,}5=49\)</span>. Bod <span class="math notranslate nohighlight">\(\displaystyle 40\)</span> je daleko a derivace se mezitím může výrazně změnit.</p></li>
+<li><p>Tloušťku. Tuhost závisí na její třetí mocnině, na šířce jen lineárně. Navíc stejná odchylka v milimetrech je u tloušťky mnohem větším procentem.</p></li>
+<li><p>Deformace povrchu je <span class="math notranslate nohighlight">\(\displaystyle \frac{t}{2R}\)</span>, je tedy úměrná tloušťce. Tenká lamela se při stejném poloměru deformuje méně a nepraskne.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../derivace_I/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">1. </span>Derivace jako rychlost změny</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../derivace_III/index.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">3. </span>Optimalizace a rozměrová analýza</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jak-citlive-reakce-na-zmenu-vstupu">2.1. Jak citlivě? Reakce na změnu vstupu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linearni-aproximace">2.2. Lineární aproximace</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#procentni-zmeny">2.2.1. Procentní změny</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vice-vstupu-najednou-parcialni-derivace">2.3. Více vstupů najednou: parciální derivace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-jsou-materialove-zakony-linearni">2.4. Proč jsou materiálové zákony lineární</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivace-z-namerenych-dat">2.5. Derivace z naměřených dat</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#druha-derivace-a-zakriveni">2.6. Druhá derivace a zakřivení</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reseni-rovnic-newtonova-metoda">2.7. Řešení rovnic: Newtonova metoda</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">2.8. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">2.8.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">2.8.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

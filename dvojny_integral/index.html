@@ -1,0 +1,1438 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>6. Integrál přes průřez &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dvojny_integral/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="7. Diferenciální rovnice" href="../ode/index.html" />
+    <link rel="prev" title="5. Střední hodnota a numerický integrál" href="../integraly2/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Integrál přes průřez</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soucet-pres-plochu">6.1. Součet přes plochu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearita-a-aditivita">6.1.1. Linearita a aditivita</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-pres-obdelnik">6.2. Výpočet přes obdélník</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#teziste">6.3. Těžiště</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kvadraticky-moment-prurezu">6.4. Kvadratický moment průřezu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-prave-druha-mocnina">6.4.1. Proč právě druhá mocnina</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obdelnik">6.4.2. Obdélník</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slozene-prurezy">6.5. Složené průřezy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-je-i-profil-tuhy">6.5.1. Proč je I-profil tuhý</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">6.6. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">6.6.1. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="integral-pres-prurez">
+<h1><span class="section-number">6. </span>Integrál přes průřez<a class="headerlink" href="#integral-pres-prurez" title="Link to this heading">#</a></h1>
+<div class="admonition-o-cem-je-tato-prednaska admonition">
+<p class="admonition-title">O čem je tato přednáška</p>
+<p><strong>Otázka z praxe.</strong> Proč se police, pod kterou přilepíme úzkou lištu, skoro přestane prohýbat? A proč mají nosníky tvar písmene I?</p>
+<p>O tuhosti nerozhoduje jen množství materiálu, ale hlavně jeho rozložení. Po této přednášce budete umět</p>
+<ul class="simple">
+<li><p>vysvětlit dvojný integrál jako součet přes plochu a vypočítat ho pro obdélník,</p></li>
+<li><p>najít těžiště průřezu složeného z obdélníků,</p></li>
+<li><p>vypočítat kvadratický moment obdélníka a složeného průřezu,</p></li>
+<li><p>rozhodnout, kam přidat materiál, aby byl výrobek tužší.</p></li>
+</ul>
+</div>
+<section id="soucet-pres-plochu">
+<h2><span class="section-number">6.1. </span>Součet přes plochu<a class="headerlink" href="#soucet-pres-plochu" title="Link to this heading">#</a></h2>
+<p>V přednášce o integrálu jsme sčítali příspěvky podél úsečky. V praxi ale pracujeme i s řadou veličin, které se počítají tak, že se parametr systému násobí obsahem.</p>
+<ul class="simple">
+<li><p>Z plošné hustoty a obsahu násobením obdržíme hmotnost.</p></li>
+<li><p>Z hloubky nádrže a obsahu obdržíme násobením objem.</p></li>
+<li><p>Z tlaku a obsahu obdržíme násobením tlakovou sílu.</p></li>
+</ul>
+<p>Je však otázka, jak tento přístup použít v případě, že daný parametr není po celé ploše, na které je rozložen, konstantní. Deska může být nehomogenní, nádrž nemusí mít vodorovné dno a ponořená deska nemusí mít všechny své části ve stejné hloubce. Řešení této nesnáze je použití dvojného integrálu, který si nyní představíme.</p>
+<div class='obtekat'>
+<figure class="align-default" id="id1">
+<img alt="../_images/dvojny_integral.png" src="../_images/dvojny_integral.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.1 </span><span class="caption-text">Oblast <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> dělíme na malé kousky a příspěvky z nich sčítáme.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<p>Uvažujme plošný materiál (desku) <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> s danou plošnou hustotou. Budeme se snažit vypočítat hmotnost.</p>
+<ul class="simple">
+<li><p>Pokud je deska homogenní, je její (plošná) hustota konstantní
+a její hmotnost je možno získat jednoduše jako součin této hustoty a
+obsahu.</p></li>
+<li><p>Pokud deska není homogenní, ale skládá se z konečného počtu homogenních kousků, určíme
+postupem z minulého bodu hmotnost každého kousku a tyto hmotnosti
+poté sečteme.</p></li>
+<li><p>Zbývá případ, kdy je hustota dána nějakou obecnou funkcí. Pokud se
+hustota desky mění a v obecném bodě <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> je dána funkcí
+<span class="math notranslate nohighlight">\(\displaystyle f(x,y)\)</span>, můžeme myšlenkově rozdělit desku na malé kousky o obsahu <span class="math notranslate nohighlight">\(\displaystyle \Delta S\)</span>, v rámci
+každého malého kousku hustotu aproximovat konstantou a postupovat
+jako u desky z konečného počtu (malých) homogenních částí. Každý kousek má hmotnost přibližně <span class="math notranslate nohighlight">\(\displaystyle f(x,y)\,\Delta S\)</span>.</p></li>
+<li><p>Získaná veličina je aproximací celkové hmotnosti. Pro jemnější
+dělení se přesnost aproximace zlepšuje.</p></li>
+</ul>
+<p>V limitním přechodu, kdy rozměry všech kousků, na něž je deska dělena, jdou k nule, dostáváme <em>dvojný integrál</em>
+<div class="math notranslate nohighlight">
+\[\iint_\Omega f(x,y)\,\mathrm dx\,\mathrm dy=\lim_{\Delta S\to 0}\sum f(x_i,y_i)\,\Delta S.\]</div>
+
+Používá se také kratší zápis <span class="math notranslate nohighlight">\(\displaystyle \iint_\Omega f\,\mathrm dS\)</span> nebo <span class="math notranslate nohighlight">\(\displaystyle \iint_\Omega f\,\mathrm dA\)</span>.</p>
+<p>Vidíte dvojný integrál a potřebujete promyslet, co vyjadřuje? Představte si, že integrovaná veličina je konstantní. Potom se integrál redukuje na součin a ten už zpravidla je snadné vyjádřit slovně. Například dvojný integrál hloubky jezera vypočítaný přes celé jezero. Pro konstantní hloubku se tato veličina redukuje na součin hloubky a obsahu hladiny. To je ale objem jezera. Proto dvojný integrál hloubky jezera vyjadřuje objem vody v jezeře.</p>
+<p>Pro <span class="math notranslate nohighlight">\(\displaystyle f=1\)</span> dostaneme přímo obsah,
+<div class="math notranslate nohighlight">
+\[S=\iint_\Omega\mathrm dx\,\mathrm dy.\]</div>
+</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-0">
+<span id="pr-dvojny-integral-objem-jezera-a-prutok-v-rece"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 6.1 </span> (Hmotnost desky, objem jezera a průtok v řece)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Hmotnost nehomogenní desky</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id2">
+<img alt="../_images/table.jpg" src="../_images/table.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.2 </span><span class="caption-text">Deska s nekonstantní plošnou hustotou,  https://www.flickr.com/photos/svacher, licence CC BY-NC-ND  2.0</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<ul class="simple">
+<li><p>Hmotnost desky <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> je možno vypočítat jako součin plošné
+hustoty (hmotnost na jednotku obsahu) a obsahu desky. <div class="math notranslate nohighlight">
+\[M=\sigma S\]</div>
+</p></li>
+<li><p>Toto funguje pro desky s konstantní plošnou hustotou, kdy má deska
+ve všech místech stejné fyzikální vlastnosti.</p></li>
+<li><p>Pokud je deska slepená z konečného počtu malých homogenních desek o
+různých plošných hustotách, určíme hmotnost každé jednotlivé desky
+samostatně a výsledky potom sečteme.
+<div class="math notranslate nohighlight">
+\[m=\sigma_1 S_1+\sigma_2 S_2+\cdots + \sigma_n S_n\]</div>
+</p></li>
+<li><p>Pokud není možné nebo vhodné použít předchozí bod, musíme
+předpokládat, že hustota je obecnou funkcí. Potom namísto součtu
+konečného počtu sčítanců následuje nekonečný počet sčítanců a
+vybudujeme aparát, který nám umožní psát
+<div class="math notranslate nohighlight">
+\[m=\iint_\Omega \sigma \,\mathrm dS.\]</div>
+</p></li>
+</ul>
+<p><strong>Objem vody v jezeře</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id3">
+<img alt="../_images/lake.jpg" src="../_images/lake.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.3 </span><span class="caption-text">Nádrž s proměnnou hloubkou, https://www.pixabay.com</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<ul class="simple">
+<li><p>Objem vody <span class="math notranslate nohighlight">\(\displaystyle V\)</span> v nádrži nebo bazénu (se svislými stěnami, ale jinak
+i nepravidelného půdorysu <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span>) vypočteme jako součin obsahu
+hladiny <span class="math notranslate nohighlight">\(\displaystyle S\)</span> a hloubky vody <span class="math notranslate nohighlight">\(\displaystyle h\)</span>, tj. <div class="math notranslate nohighlight">
+\[V=Sh\]</div>
+ To ovšem platí jenom,
+pokud je v každém místě stejná hloubka.</p></li>
+<li><p>Pokud má jedna část bazénu jinou hloubku než část druhá, vypočteme
+objem u každé hloubky samostatně a příspěvky sečteme,
+tj. <div class="math notranslate nohighlight">
+\[V=S_1h_1+S_2h_2.\]</div>
+</p></li>
+<li><p>Předchozí postup je možné aplikovat pro konečně mnoho hloubek, ale
+někdy to je nevhodné nebo, v případě spojitě se měnící hloubky,
+dokonce nemožné. Potom místo součtu konečně mnoha příspěvků
+použijeme dvojný integrál a dostáváme <div class="math notranslate nohighlight">
+\[V=\iint_\Omega h\mathrm dS.\]</div>
+</p></li>
+</ul>
+<p><strong>Průtok v řece nebo v potrubí</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id4">
+<img alt="../_images/pipe.jpg" src="../_images/pipe.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.4 </span><span class="caption-text">Průtok potrubím je ovlivněn tím, že u stěny teče tekutina pomaleji než ve středu, potrubí na Aljašce, https://www.pixabay.com</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<ul class="simple">
+<li><p>Teče-li průřezem <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> tekutina kolmo na průřez rychlostí <span class="math notranslate nohighlight">\(\displaystyle v\)</span>, je
+celkový průtok <span class="math notranslate nohighlight">\(\displaystyle Q\)</span> (objem, který proteče průřezem za jednotku času)
+dán součinem <div class="math notranslate nohighlight">
+\[Q=vS,\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle S\)</span> je plošný obsah průřezu.</p></li>
+<li><p>Teče-li různými místy průřezu voda různou rychlostí, sečteme
+jednotlivé příspěvky.  <div class="math notranslate nohighlight">
+\[Q=v_1S_1+v_2S_2+\dots +v_nS_n\]</div>
+</p></li>
+<li><p>Myšlenku z předchozího bodu není snadné udělat, pokud se rychlost
+mění spojitě. Například v potrubí je rychlost rozdělena parabolicky
+a ubývá se vzdáleností od středu. Situaci zachraňuje dvojný integrál
+<div class="math notranslate nohighlight">
+\[Q=\iint_\Omega v\,\mathrm dS.\]</div>
+</p></li>
+</ul>
+</section>
+</div><section id="linearita-a-aditivita">
+<h3><span class="section-number">6.1.1. </span>Linearita a aditivita<a class="headerlink" href="#linearita-a-aditivita" title="Link to this heading">#</a></h3>
+<p>Dvojný integrál je odvozen (tak jako všechny integrály) pro aditivní
+veličiny a proto se „dobře snáší“ se sčítáním (ať už integrovaných
+funkcí, nebo integračních oborů) a s násobením integrované funkce
+konstantou. Přesněji, platí následující věty.</p>
+<div class="proof theorem admonition" id="theorem-1">
+<p class="admonition-title" id="theorem-1"><span class="caption-number">Věta </span> (Linearita dvojného integrálu)</p>
+<section class="theorem-content" id="proof-content">
+<p>Buď <span class="math notranslate nohighlight">\(\displaystyle f_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f_2\)</span> funkce integrovatelné v <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> a <span class="math notranslate nohighlight">\(\displaystyle c_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle c_2\)</span>   libovolná reálná čísla. Platí
+<div class="math notranslate nohighlight">
+\[     \iint_{\Omega} \bigl[c_1f_1(x,y)+c_2f_2(x,y)\bigr]\mathrm dx\mathrm dy     =     c_1\iint_{\Omega} f_1(x,y)\mathrm dx\mathrm dy+     c_2\iint_{\Omega} f_2(x,y)\mathrm dx\mathrm dy \]</div>
+</p>
+</section>
+</div><div class="proof theorem admonition" id="theorem-2">
+<p class="admonition-title" id="theorem-2"><span class="caption-number">Věta </span> (Aditivita vzhledem k oboru integrace)</p>
+<section class="theorem-content" id="proof-content">
+<p>Nechť je množina <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> rozdělena na dvě oblasti <span class="math notranslate nohighlight">\(\displaystyle \Omega_1\)</span>   a <span class="math notranslate nohighlight">\(\displaystyle \Omega_2\)</span>, které mají společné nejvýše hraniční body. Platí <div class="math notranslate nohighlight">
+\[     \iint_\Omega f(x,y)\mathrm dx\mathrm dy=     \iint_{\Omega_1} f(x,y)\mathrm dx\mathrm dy+     \iint_{\Omega_2} f(x,y)\mathrm dx\mathrm dy. \]</div>
+</p>
+</section>
+</div><p>Druhá věta bude dnes nejdůležitější. Průřez složený z několika obdélníků můžeme počítat po částech a výsledky sečíst.</p>
+</section>
+</section>
+<section id="vypocet-pres-obdelnik">
+<h2><span class="section-number">6.2. </span>Výpočet přes obdélník<a class="headerlink" href="#vypocet-pres-obdelnik" title="Link to this heading">#</a></h2>
+<div class='obtekat'>
+<figure class="align-default" id="id5">
+<img alt="../_images/fub_3.png" src="../_images/fub_3.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.5 </span><span class="caption-text">Integrál přes obdélník.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<p>Kousky, na které jsme obdélník rozdělili, můžeme sčítat po řádcích a po sloupcích. Nejprve sečteme každý sloupec, tedy integrujeme podle <span class="math notranslate nohighlight">\(\displaystyle y\)</span>, a potom sečteme sloupce, tedy integrujeme podle <span class="math notranslate nohighlight">\(\displaystyle x\)</span>. Dvojný integrál se tak změní na dva obyčejné.</p>
+<div class="proof theorem admonition" id="theorem-3">
+<p class="admonition-title" id="theorem-3"><span class="caption-number">Věta </span> (Fubiniova věta na obdélníku)</p>
+<section class="theorem-content" id="proof-content">
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle R=[a,b]\times[c,d]\)</span> je uzavřený obdélník v <span class="math notranslate nohighlight">\(\displaystyle \mathbb{R}^2\)</span> a
+<span class="math notranslate nohighlight">\(\displaystyle f\)</span> funkce definovaná a spojitá na <span class="math notranslate nohighlight">\(\displaystyle R\)</span>. Pak platí
+<div class="math notranslate nohighlight">
+\[\begin{split}    \begin{aligned}\iint_R f(x,y)\mathrm{d}x \mathrm{d}y 
+&amp;= \int_a^b\Bigl[\int_c^d f(x,y)\mathrm{d}y \Bigr]\mathrm{d}x 
+\\&amp;= \int_c^d\Bigl[\int_a^b f(x,y)\mathrm{d}x \Bigr]\mathrm{d}y .\end{aligned}
+\end{split}\]</div>
+</p>
+<p>Platí-li dokonce rovnost <span class="math notranslate nohighlight">\(\displaystyle f(x,y)=g(x)h(y)\)</span>, pak
+<div class="math notranslate nohighlight">
+\[
+\iint_R f(x,y)\mathrm{d}x \mathrm{d}y  =     \int_a^b g(x) \mathrm{d}x  \int_c^d h(y)\mathrm{d}y .
+\]</div>
+</p>
+</section>
+</div><p>Ve vnitřním integrálu považujeme druhou proměnnou za konstantu, stejně jako u parciální derivace. Na pořadí integrace u obdélníkové oblasti nezáleží a při jeho záměně se meze nemění.</p>
+<p id="pr-dvojny-integral-deska-s-promennou-hustotou"><strong>Příklad (deska s proměnnou hustotou).</strong> Deska má rozměry <span class="math notranslate nohighlight">\(\displaystyle 0{,}8\times 0{,}25\)</span> metru. Její plošná hustota v kilogramech na metr čtvereční roste po délce podle vzorce <span class="math notranslate nohighlight">\(\displaystyle \sigma(x,y)=11+2x\)</span>. Určete hmotnost.</p>
+<p><strong>Řešení.</strong>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+m&amp;=\int_0^{0{,}8}\left[\int_0^{0{,}25}(11+2x)\,\mathrm dy\right]\mathrm dx=\int_0^{0{,}8}0{,}25\,(11+2x)\,\mathrm dx\\
+&amp;=0{,}25\left[11x+x^2\right]_0^{0{,}8}=0{,}25\cdot 9{,}44=2{,}36\,\mathrm{kg}
+\end{aligned}\end{split}\]</div>
+</p>
+<p>Dvojný integrál můžeme počítat i přes oblast ohraničenou křivkami. Meze vnitřního integrálu potom závisejí na vnější proměnné a při záměně pořadí integrace je nutno je přepočítat, nestačí prosté prohození integrálů. Princip se nemění a výpočet obvykle přenecháme programu. Většina průřezů v nábytku a konstrukcích se naštěstí skládá z obdélníků.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-4">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 6.2 </span> (Dvojný integrál přes oblast mezi křivkami)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Výpočet pro oblast mezi funkcemi proměnné <span class="math notranslate nohighlight">\(\displaystyle x\)</span></strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id6">
+<img alt="../_images/fub_1.png" src="../_images/fub_1.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.6 </span><span class="caption-text">Oblast mezi funkcemi proměnné <span class="math notranslate nohighlight">\(\displaystyle x\)</span>.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>V závislosti na tom, jakými nerovnostmi množinu <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> definujeme,
+můžeme pro výpočet dvojného integrálu použít následující věty. Tyto
+věty udávají, jak je možno dvojný integrál přepsat jako dvojnásobný
+integrál. Mají název <strong>Fubiniovy věty</strong>.</p>
+<div class="proof theorem admonition" id="theorem-5">
+<p class="admonition-title" id="theorem-5"><span class="caption-number">Věta </span> (Fubiniova věta)</p>
+<section class="theorem-content" id="proof-content">
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle f\)</span> je funkce spojitá v uzavřené oblasti
+<div class="math notranslate nohighlight">
+\[  
+\Omega=\{(x,y)\in\mathbb{R}^2:{a\leq x\leq b}\text{ a }
+{\varphi (x)\leq y\leq \psi (x)}\}.\]</div>
+
+Potom
+<div class="math notranslate nohighlight">
+\[
+\iint_{\Omega}f(x,y)\mathrm{d}x \mathrm{d}y ={\int_{a}^{b}}
+\Bigl[ \int_{\varphi (x)}^{\psi(x)}   
+f(x,y){\mathrm{d}y }\Bigr]{\mathrm{d}x }.
+\]</div>
+</p>
+</section>
+</div><p><strong>Výpočet pro oblast mezi funkcemi proměnné <span class="math notranslate nohighlight">\(\displaystyle y\)</span></strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id7">
+<img alt="../_images/fub_2.png" src="../_images/fub_2.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.7 </span><span class="caption-text">Oblast mezi funkcemi proměnné <span class="math notranslate nohighlight">\(\displaystyle y\)</span>.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<div class="proof theorem admonition" id="theorem-6">
+<p class="admonition-title" id="theorem-6"><span class="caption-number">Věta </span> (Fubiniova věta pro jiné pořadí integrace)</p>
+<section class="theorem-content" id="proof-content">
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle f\)</span> je funkce spojitá v uzavřené oblasti
+<div class="math notranslate nohighlight">
+\[  \Omega=\{(x,y)\in\mathbb{R}^2:{a\leq y\leq b}\text{ a }
+{\varphi (y)\leq x\leq
+\psi (y)}\}.
+\]</div>
+
+Potom
+<div class="math notranslate nohighlight">
+\[
+\iint_{\Omega}f(x,y)\mathrm{d}x \mathrm{d}y ={\int_a^b}\Bigl[ 
+{\int_{\varphi (y)}^{\psi(y)}}
+f(x,y){\mathrm{d}x }\Bigr]{\mathrm{d}y }.
+\]</div>
+</p>
+</section>
+</div><div class='obtekat'>
+
+<figure class="align-default" id="id8">
+<img alt="../_images/fub_4.png" src="../_images/fub_4.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.8 </span><span class="caption-text">Oblast, pro kterou jsou možná obě pořadí integrace.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p><strong>Problematika záměny pořadí integrace</strong></p>
+<p>Často je možné oblast integrace zapsat pomocí obou možností uvedených
+výše. Například oblast na obrázku je možno zapsat
+buď jako
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{gathered}
+0\leq x \leq 2\\
+0\leq y\leq x^2
+\end{gathered}\end{split}\]</div>
+
+nebo
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{gathered}
+0\leq y \leq 4\\
+\sqrt{y}\leq x\leq  2.
+\end{gathered}\end{split}\]</div>
+</p>
+<p>Pro integrál funkce <span class="math notranslate nohighlight">\(\displaystyle f(x,y)\)</span> přes takovou množinu tedy máme dvě alternativy:
+<div class="math notranslate nohighlight">
+\[\int_0^2 \int _0^{x^2} f(x,y)\;\mathrm{d}y\;\mathrm{d}x\]</div>
+
+a
+<div class="math notranslate nohighlight">
+\[\int_0^4 \int _{\sqrt y}^{2} f(x,y)\;\mathrm{d}x\;\mathrm{d}y.\]</div>
+</p>
+<p>Všimněte si, že nestačí prosté prohození integrálů. Je nutno
+přepočítávat meze a hraniční křivky je nutno vyjádřit jednou jako
+funkce proměnné <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a jednou jako funkce proměnné <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. V důsledku
+tohoto dochází v průběhu výpočtu dvěma různými způsoby k tomu, že
+pracujeme se dvěma různými integrály. Výsledky jsou stejné, nemusí
+však být dosažitelné srovnatelnou námahou, jedna z cest může být
+snazší.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-7">
+<span id="pr-dvojny-integral-objem-kopce-nebo-jezera-z-vrstevnic"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 6.3 </span> (Objem kopce nebo jezera pomocí vrstevnic)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Objem kopce nebo jezera pomocí vrstevnic</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id9">
+<img alt="../_images/fuji.jpg" src="../_images/fuji.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.9 </span><span class="caption-text">Posvátná hora Japonska. Objem se dá určit pomocí obsahů vrstevnic.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<ul class="simple">
+<li><p>Obsah množiny ohraničené vrstevnicí na mapě vynásobený rozestupem
+mezi vrstevnicemi je přibližně roven objemu vrstvy mezi dvěma
+vrstevnicemi.</p></li>
+<li><p>Pokud sečteme obsahy všech vrstevnic a vynásobíme rozestupem mezi
+těmito vrstevnicemi, dostaneme odhad pro objem kopce. Vlastně je to
+jako bychom kopec rozřezali na stejně tlusté plátky, naskládali je
+vedle sebe, sečetli obsahy postav takto vzniklých těles a vynásobili
+výškou.</p></li>
+<li><p>Podobně je možné odhadnout objem jezera.</p></li>
+<li><p>V tomto případě je dvojný integrál pouze koncept. Samozřejmě nemáme
+ambice vyjadřovat vrstevnice v analytickém tvaru a integrovat pomocí
+Fubiniovy věty. Ke slovu přijde spíše numerický výpočet integrálu.</p></li>
+</ul>
+</section>
+</div></section>
+<section id="teziste">
+<h2><span class="section-number">6.3. </span>Těžiště<a class="headerlink" href="#teziste" title="Link to this heading">#</a></h2>
+<p><em>Těžiště</em> je bod, ve kterém bychom rovinný obrazec vyvážili na špičce prstu. Jeho souřadnice jsou střední hodnoty souřadnic všech bodů obrazce. Střední hodnotu počítáme jako v minulé přednášce, jen místo délky intervalu dělíme obsahem. <em>Integrální střední hodnota</em> funkce <span class="math notranslate nohighlight">\(\displaystyle f\)</span> na množině <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> je
+<div class="math notranslate nohighlight">
+\[\frac 1S\iint_\Omega f(x,y)\,\mathrm dx\,\mathrm dy.\]</div>
+
+Volbou <span class="math notranslate nohighlight">\(\displaystyle f(x,y)=x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f(x,y)=y\)</span> dostaneme souřadnice těžiště
+<div class="math notranslate nohighlight">
+\[x_0=\frac 1S\iint_\Omega x\,\mathrm dx\,\mathrm dy,\qquad y_0=\frac 1S\iint_\Omega y\,\mathrm dx\,\mathrm dy.\]</div>
+</p>
+<p>U obdélníka leží těžiště uprostřed. Poloha těžiště složeného obrazce není aditivní veličinou, těžiště částí tedy nemůžeme jen sečíst. Dvojný integrál však aditivní veličinou je. Integrál <span class="math notranslate nohighlight">\(\displaystyle \iint y\,\mathrm dx\,\mathrm dy\)</span> přes část s obsahem <span class="math notranslate nohighlight">\(\displaystyle S_1\)</span> a těžištěm ve výšce <span class="math notranslate nohighlight">\(\displaystyle y_1\)</span> je <span class="math notranslate nohighlight">\(\displaystyle S_1y_1\)</span> a příspěvky částí se sčítají.</p>
+<div class="proof theorem admonition" id="theorem-8">
+<p class="admonition-title" id="theorem-8"><span class="caption-number">Věta </span> (Těžiště složeného obrazce)</p>
+<section class="theorem-content" id="proof-content">
+<p>Skládá-li se obrazec z částí s obsahy <span class="math notranslate nohighlight">\(\displaystyle S_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle S_2\)</span> a těžišti ve výškách <span class="math notranslate nohighlight">\(\displaystyle y_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y_2\)</span>, leží jeho těžiště ve výšce
+<div class="math notranslate nohighlight">
+\[y_0=\frac{S_1y_1+S_2y_2}{S_1+S_2}.\]</div>
+
+Pro více částí přibudou v čitateli i ve jmenovateli další sčítance.</p>
+</section>
+</div><p>Poloha těžiště složeného obrazce je
+tedy <em>váženým průměrem</em> těžišť jednotlivých složek, kde váha každé
+složky je určena jejím obsahem (u desek z různých materiálů hmotností). Protože se jedná o vážený průměr,
+tj. vlastně o lineární kombinaci bodů, kdy součet koeficientů je roven
+jedné, okamžitě vidíme, že těžiště složeného obrazce ze dvou částí je na úsečce mezi
+těžišti jednotlivých částí.</p>
+<p id="pr-dvojny-integral-teziste-t-prurezu"><strong>Příklad (T-průřez).</strong> Průřez se skládá ze stojiny široké <span class="math notranslate nohighlight">\(\displaystyle 20\,\mathrm{mm}\)</span> a vysoké <span class="math notranslate nohighlight">\(\displaystyle 100\,\mathrm{mm}\)</span> a z pásnice široké <span class="math notranslate nohighlight">\(\displaystyle 100\,\mathrm{mm}\)</span> a vysoké <span class="math notranslate nohighlight">\(\displaystyle 20\,\mathrm{mm}\)</span>, která leží na stojině. V jaké výšce je těžiště?</p>
+<p><strong>Řešení.</strong> Výšku měříme od spodní hrany.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Část</p></th>
+<th class="head text-right"><p>Obsah (mm²)</p></th>
+<th class="head text-right"><p>Výška těžiště (mm)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>stojina</p></td>
+<td class="text-right"><p>2000</p></td>
+<td class="text-right"><p>50</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>pásnice</p></td>
+<td class="text-right"><p>2000</p></td>
+<td class="text-right"><p>110</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="math notranslate nohighlight">
+\[y_0=\frac{2000\cdot 50+2000\cdot 110}{4000}=80\,\mathrm{mm}\]</div>
+<figure class="align-default" id="id10">
+<img alt="../_images/prurezy.png" src="../_images/prurezy.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.10 </span><span class="caption-text">Tři průřezy z této přednášky ve stejném měřítku. Čárkovaně je vyznačena vodorovná osa procházející těžištěm.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="proof algorithm dropdown admonition" id="algorithm-9">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 6.4 </span> (Těžiště složeného obrazce: odvození)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Aplikace dvojného integrálu - těžiště složeného obrazce</strong></p>
+<p>Uvažujme množinu <span class="math notranslate nohighlight">\(\displaystyle M\)</span> s jednotkovou plošnou hustotou, rozdělenou na dvě
+disjunktní části <span class="math notranslate nohighlight">\(\displaystyle M_1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle M_2\)</span>. Tyto množiny mají <span class="math notranslate nohighlight">\(\displaystyle x\)</span>-ovou polohu
+těžiště v bodě
+<div class="math notranslate nohighlight">
+\[x_{0i}=\frac1{S_i}{\iint_{M_i}x\,\mathrm dx\mathrm dy}, \qquad S_i=\iint_{M_i}\,\mathrm dx\mathrm dy,\qquad i=1,2.\]</div>
+
+Poloha těžiště není aditivní veličinou. Dvojný integrál však aditivní veličinou je. Platí
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\iint _{M} x\,\mathrm dx\mathrm dy&amp;=\iint _{M_1} x\,\mathrm dx\mathrm dy + \iint _{M_2} x\,\mathrm dx\mathrm dy\\
+&amp;=S_1 x_{01} + S_2 x_{02}
+\end{aligned}
+\end{split}\]</div>
+
+a těžiště množiny <span class="math notranslate nohighlight">\(\displaystyle M\)</span> je
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+x_0&amp;=\frac 1{S_1+S_2}\iint _{M} x\,\mathrm dx\mathrm dy\\
+&amp;=\frac 1{S_1+S_2}(S_1 x_{01} + S_2 x_{02})\\
+&amp;=\frac {S_1 x_{01} + S_2 x_{02}}{S_1+S_2}.
+\end{aligned}
+\end{split}\]</div>
+
+Totéž je možné provést pro <span class="math notranslate nohighlight">\(\displaystyle y\)</span>-ovou souřadnici, nebo pro libovolný
+konečný počet částí. Podobně je možné odvodit vzorec s obecnou
+nekonstantní plošnou hustotou.</p>
+<p>Zobecnění výše uvedených myšlenek na množinu rozdělenou na více částí
+je již snadné.</p>
+</section>
+</div></section>
+<section id="kvadraticky-moment-prurezu">
+<h2><span class="section-number">6.4. </span>Kvadratický moment průřezu<a class="headerlink" href="#kvadraticky-moment-prurezu" title="Link to this heading">#</a></h2>
+<section id="proc-prave-druha-mocnina">
+<h3><span class="section-number">6.4.1. </span>Proč právě druhá mocnina<a class="headerlink" href="#proc-prave-druha-mocnina" title="Link to this heading">#</a></h3>
+<p>Při výpočtu průhybu jsme použili rovnici, ve které ohybová tuhost byla součinem <span class="math notranslate nohighlight">\(\displaystyle EI\)</span>, a číslo <span class="math notranslate nohighlight">\(\displaystyle I\)</span> jsme vzali jako hotové. Teď vysvětlíme, odkud pochází.</p>
+<p>Prohneme-li desku do oblouku s poloměrem <span class="math notranslate nohighlight">\(\displaystyle R\)</span>, horní vlákna se zkrátí, spodní natáhnou a vrstva procházející těžištěm průřezu délku nemění. Vlákno ve vzdálenosti <span class="math notranslate nohighlight">\(\displaystyle y\)</span> od této vrstvy se deformuje o
+<div class="math notranslate nohighlight">
+\[\varepsilon=\frac yR.\]</div>
+
+To jsme viděli u ohýbané lamely, kde povrch byl ve vzdálenosti <span class="math notranslate nohighlight">\(\displaystyle \frac t2\)</span> a deformace vyšla <span class="math notranslate nohighlight">\(\displaystyle \frac{t}{2R}\)</span>. Dále postupujeme takto.</p>
+<ol class="arabic simple">
+<li><p>Podle Hookova zákona je ve vlákně napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma=E\varepsilon=\frac{E}{R}y\)</span>.</p></li>
+<li><p>Na kousek průřezu o obsahu <span class="math notranslate nohighlight">\(\displaystyle \Delta S\)</span> působí síla <span class="math notranslate nohighlight">\(\displaystyle \sigma\,\Delta S=\frac ERy\,\Delta S\)</span>.</p></li>
+<li><p>Tato síla má vzhledem k ose rameno <span class="math notranslate nohighlight">\(\displaystyle y\)</span>, její moment je proto <span class="math notranslate nohighlight">\(\displaystyle \frac ERy^2\,\Delta S\)</span>.</p></li>
+<li><p>Celý průřez odolává součtu těchto momentů, tedy
+<div class="math notranslate nohighlight">
+\[M=\frac ER\iint_\Omega y^2\,\mathrm dx\,\mathrm dy.\]</div>
+</p></li>
+</ol>
+<p>Jedno <span class="math notranslate nohighlight">\(\displaystyle y\)</span> pochází z deformace a druhé z ramene. Proto druhá mocnina.</p>
+<div class="proof definition admonition" id="definition-10">
+<p class="admonition-title" id="definition-10"><span class="caption-number">Definice </span> (Kvadratický moment průřezu)</p>
+<section class="definition-content" id="proof-content">
+<p><em>Kvadratický moment</em> průřezu <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> vzhledem k ose <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je
+<div class="math notranslate nohighlight">
+\[I_x=\iint_\Omega y^2\,\mathrm dx\,\mathrm dy.\]</div>
+</p>
+</section>
+</div><p>Odvodili jsme vztah <span class="math notranslate nohighlight">\(\displaystyle M=\frac{EI}{R}\)</span>. Protože <span class="math notranslate nohighlight">\(\displaystyle \frac 1R\)</span> je přibližně velikost druhé derivace průhybu, je to rovnice, ze které jsme průhyb police počítali. Při ohybu bereme <span class="math notranslate nohighlight">\(\displaystyle I\)</span> vždy vzhledem k vodorovné ose procházející těžištěm průřezu. Jednotkou je <span class="math notranslate nohighlight">\(\displaystyle \mathrm{mm}^4\)</span>.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-11">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 6.5 </span> (Přehled vzorců: obsah, momenty, těžiště)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Matematické aplikace dvojného integrálu</strong></p>
+<ul class="simple">
+<li><p><strong>Obsah</strong> <span class="math notranslate nohighlight">\(\displaystyle \mu(\Omega)\)</span> množiny <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> vypočteme jako integrál
+<div class="math notranslate nohighlight">
+\[\mu(\Omega)=\iint_\Omega \mathrm{d}x \mathrm{d}y.\]</div>
+</p></li>
+<li><p><strong>Integrální střední hodnota</strong> funkce <span class="math notranslate nohighlight">\(\displaystyle f(x,y)\)</span> definované na množině
+<span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span> je
+<div class="math notranslate nohighlight">
+\[ \frac{\iint_\Omega f(x,y)\mathrm{d}x \mathrm{d}y }{\mu (\Omega)},\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle \mu (\Omega)=\iint_\Omega\mathrm{d}x\mathrm{d}y\)</span> je obsah
+množiny <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span>.</p></li>
+</ul>
+<p><strong>Fyzikální aplikace dvojného integrálu</strong></p>
+<ul class="simple">
+<li><p><strong>Hmotnost</strong> množiny <span class="math notranslate nohighlight">\(\displaystyle M\)</span> je <div class="math notranslate nohighlight">
+\[m=\iint_M \sigma(x,y)\mathrm{d}x
+\mathrm{d}y,\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle \sigma(x,y)\)</span> je <strong>plošná hustota</strong> (hmotnost
+vztažená na jednotku povrchu).</p></li>
+<li><p><strong>Lineární momenty</strong> hmotné množiny <span class="math notranslate nohighlight">\(\displaystyle M\)</span> vzhledem k osám <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x\)</span>
+jsou rovny <div class="math notranslate nohighlight">
+\[\iint_M x\sigma(x,y)\mathrm{d}x \mathrm{d}y\]</div>
+ a
+<div class="math notranslate nohighlight">
+\[\iint_M y\sigma(x,y)\mathrm{d}x \mathrm{d}y.\]</div>
+</p></li>
+<li><p><strong>Moment setrvačnosti</strong> hmotné množiny <span class="math notranslate nohighlight">\(\displaystyle M\)</span> vzhledem k ose je
+<div class="math notranslate nohighlight">
+\[J=\iint_M \rho^2(x,y)\sigma(x,y)\mathrm{d}x \mathrm{d}y ,\]</div>
+ kde
+<span class="math notranslate nohighlight">\(\displaystyle \rho(x,y)\)</span> je vzdálenost bodu <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> od osy otáčení. Například pro
+osu <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \rho(x,y)=y\)</span> a pro osu <span class="math notranslate nohighlight">\(\displaystyle y\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \rho (x,y)=x\)</span>. Pro osu
+procházející kolmo počátkem je <span class="math notranslate nohighlight">\(\displaystyle \rho(x,y)=\sqrt{x^2+y^2}\)</span>.</p></li>
+</ul>
+<p><strong>Technické aplikace dvojného integrálu</strong></p>
+<ul class="simple">
+<li><p><strong>Souřadnice těžiště</strong> množiny jsou podílem lineárních momentů a
+celkové hmotnosti množiny.</p></li>
+<li><p><strong>Kvadratický moment průřezu</strong> (což je moment setrvačnosti pro
+<span class="math notranslate nohighlight">\(\displaystyle \sigma(x,y)=1\)</span>, anglicky <em>second moment of area</em>) je veličina,
+která hraje podstatnou roli v mechanice (nábytek, stavby) při
+dimenzování (polic, nosných tyčí, nosníků).</p></li>
+<li><p>V technické praxi zpravidla neuvažujeme nekonstantní plošnou hustotu. Potom je možné ji bez újmy na obecnosti nahradit jedničkou.
+Vzorce pro obsah, <span class="math notranslate nohighlight">\(\displaystyle x\)</span>-ovou souřadnici těžiště (<span class="math notranslate nohighlight">\(\displaystyle x_0\)</span>), <span class="math notranslate nohighlight">\(\displaystyle y\)</span>-ovou
+souřadnici těžiště (<span class="math notranslate nohighlight">\(\displaystyle y_0\)</span>), kvadratický moment vzhledem k ose <span class="math notranslate nohighlight">\(\displaystyle x\)</span>
+(<span class="math notranslate nohighlight">\(\displaystyle I_x\)</span>) a kvadratický moment vzhledem k ose <span class="math notranslate nohighlight">\(\displaystyle y\)</span> (<span class="math notranslate nohighlight">\(\displaystyle I_y\)</span>) (pro množinu <span class="math notranslate nohighlight">\(\displaystyle M\)</span> s plošnou hustotou <span class="math notranslate nohighlight">\(\displaystyle 1\)</span>) jsou
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{alignedat}{2}
+    %  S&amp;=\iint_M\mathrm{d}x \mathrm{d}y \\
+    x_0&amp;=\frac 1S \iint_M x\mathrm{d}x \mathrm{d}y ,&amp;\qquad    I_x&amp;= \iint_M y^2\mathrm{d}x \mathrm{d}y, \\
+    y_0&amp;=\frac 1S \iint_M y\mathrm{d}x \mathrm{d}y , &amp;    I_y&amp;= \iint_M x^2\mathrm{d}x \mathrm{d}y, \\
+\end{alignedat}
+\end{split}\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle S=\mu (M)\)</span> je obsah množiny <span class="math notranslate nohighlight">\(\displaystyle M\)</span>.
+Poloha těžiště je tedy střední hodnotou funkcí <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y\)</span>.</p></li>
+</ul>
+</section>
+</div></section>
+<section id="obdelnik">
+<h3><span class="section-number">6.4.2. </span>Obdélník<a class="headerlink" href="#obdelnik" title="Link to this heading">#</a></h3>
+<p><strong>Příklad.</strong> Určete kvadratický moment obdélníka šířky <span class="math notranslate nohighlight">\(\displaystyle b\)</span> a výšky <span class="math notranslate nohighlight">\(\displaystyle h\)</span> vzhledem k vodorovné ose procházející těžištěm.</p>
+<p><strong>Řešení.</strong> Počátek zvolíme v těžišti, takže <span class="math notranslate nohighlight">\(\displaystyle x\)</span> probíhá od <span class="math notranslate nohighlight">\(\displaystyle -\frac b2\)</span> do <span class="math notranslate nohighlight">\(\displaystyle \frac b2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y\)</span> od <span class="math notranslate nohighlight">\(\displaystyle -\frac h2\)</span> do <span class="math notranslate nohighlight">\(\displaystyle \frac h2\)</span>. Integrál se rozpadne na součin.
+<div class="math notranslate nohighlight">
+\[I=\int_{-b/2}^{b/2}\mathrm dx\cdot\int_{-h/2}^{h/2}y^2\,\mathrm dy=b\left[\frac{y^3}3\right]_{-h/2}^{h/2}=b\left(\frac{h^3}{24}+\frac{h^3}{24}\right)=\frac{1}{12}bh^3\]</div>
+</p>
+<div class="proof theorem admonition" id="theorem-12">
+<p class="admonition-title" id="theorem-12"><span class="caption-number">Věta </span> (Kvadratický moment obdélníka)</p>
+<section class="theorem-content" id="proof-content">
+<p>Obdélník šířky <span class="math notranslate nohighlight">\(\displaystyle b\)</span> a výšky <span class="math notranslate nohighlight">\(\displaystyle h\)</span> má vzhledem k vodorovné ose procházející těžištěm kvadratický moment
+<div class="math notranslate nohighlight">
+\[I=\frac{1}{12}bh^3.\]</div>
+</p>
+</section>
+</div><p><strong>Dokončení police.</strong> Deska police má <span class="math notranslate nohighlight">\(\displaystyle b=250\,\mathrm{mm}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle h=18\,\mathrm{mm}\)</span>, a proto
+<div class="math notranslate nohighlight">
+\[I=\frac{250\cdot 18^3}{12}=121\,500\,\mathrm{mm}^4.\]</div>
+
+To je číslo, které jsme při výpočtu průhybu měli zadané. Dosadíme-li <span class="math notranslate nohighlight">\(\displaystyle I=\frac 1{12}bh^3\)</span> do vzorce <span class="math notranslate nohighlight">\(\displaystyle w=\frac{5qL^4}{384EI}\)</span>, vyjde
+<div class="math notranslate nohighlight">
+\[w=\frac{5qL^4}{32Ebh^3},\]</div>
+
+tedy vzorec z přednášky o lineární aproximaci. Kruh je uzavřen a víme, odkud se vzala třetí mocnina tloušťky.</p>
+<p><strong>Šířka a výška.</strong> Ze vzorce máme okamžitě několik pozorování. Pokud šířka vzroste dvakrát, tuhost vzroste také dvakrát. Pokud ale dvakrát vzroste výška, tuhost vzroste dokonce osmkrát. Pro nosník s poměrem stran 1:2 je poměr tuhostí při poloze naplacato a nastojato roven 1:4.</p>
+<p><strong>Naležato a nastojato.</strong> Postavíme-li tutéž desku na hranu, vymění se role <span class="math notranslate nohighlight">\(\displaystyle b\)</span> a <span class="math notranslate nohighlight">\(\displaystyle h\)</span>,
+<div class="math notranslate nohighlight">
+\[I=\frac{18\cdot 250^3}{12}\approx 23{,}4\cdot 10^6\,\mathrm{mm}^4.\]</div>
+
+To je asi <span class="math notranslate nohighlight">\(\displaystyle 193\)</span>krát více ze stejného materiálu. Proto jsou trámy postavené na užší straně.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Trám čtvercového průřezu nahradíme trámem s dvojnásobnou stranou. Kolikrát se zvětší spotřeba materiálu a kolikrát tuhost?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Obsah průřezu vzroste čtyřikrát, kvadratický moment <span class="math notranslate nohighlight">\(\displaystyle \frac 1{12}a^4\)</span> šestnáctkrát. Na jednotku materiálu je tedy silnější trám čtyřikrát tužší. Naopak vyvrtáme-li do kulatiny otvor o polovičním průměru, ztratíme čtvrtinu materiálu, ale jen šestnáctinu tuhosti, asi <span class="math notranslate nohighlight">\(\displaystyle 6\,\%\)</span>. Proto se používají trubky.</p>
+</div>
+<div class="proof algorithm dropdown admonition" id="algorithm-13">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 6.6 </span> (Tuhost nosníků a stabilita stromů s dutinou)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Praktické aplikace dvojného integrálu - tuhost nosníků, stabilita stromů</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id11">
+<img alt="../_images/beam1.jpg" src="../_images/beam1.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.11 </span><span class="caption-text">Tuhost a nosnost nosníků nebo podpěr souvisí s kvadratickým momentem průřezu. Zdroj: pixabay.com</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id12">
+<img alt="../_images/vanocni_strom.jpg" src="../_images/vanocni_strom.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.12 </span><span class="caption-text">Poloviční poloměr znamená u homogenního materiálu šestnáctkrát menší tuhost. Tedy jenom šest procent původní tuhosti! U stromu je tento poměr ještě horší díky různým druhům dřeva uprostřed a na kraji. Vánoční strom pro Prahu na Vánoce 2019. Zdroj: Taiko, Pražský deník</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Tuhost (odolnost vůči deformaci) pro nosník obdélníkového průřezu o výšce <span class="math notranslate nohighlight">\(\displaystyle b\)</span> a
+šířce <span class="math notranslate nohighlight">\(\displaystyle a\)</span> je dána kvadratickým momentem obdélníkového průřezu vzhledem
+k vodorovné ose procházející těžištěm.
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}I_x&amp;= \iint_{\left[-\frac a2,\frac a2\right]\times \left[-\frac b2,\frac b2\right]} y^2\,\mathrm dx\mathrm dy\\
+&amp;= \int_{-\frac a2}^{\frac a2} \,\mathrm dx\int_{-\frac b2}^{\frac b2}
+y^2 \,\mathrm dy= a\left[\frac 13 y^3\right]_{-\frac b2}^{\frac b2} =\frac 1{12}ab^3
+\end{aligned}
+\end{split}\]</div>
+
+Odsud máme další pozorování</p>
+<ul class="simple">
+<li><p>Pro čtvercový průřez roste tuhost se čtvrtou mocninou délky
+strany <div class="math notranslate nohighlight">
+\[I_x=\frac 1{12} a^4.\]</div>
+  Stejná závislost (přímá úměrnost mezi kvadratickým momentem a čtvrtou mocninou rozměru) musí být u každého průřezu
+jednoparametrického tvaru, například pro kruh. To plyne například z věty nazývané <a class="reference external" href="https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem">Buckinghamův <span class="math notranslate nohighlight">\(\displaystyle \Pi\)</span> teorém</a>. Jako aplikaci uvažujme strom modelovaný jako nosník s kruhovým průřezem. Například strom, ve
+kterém je dutina o velikosti poloviny průměru kmene většinou vyvolá
+obavy ze stability. I když taková dutina vypadá obrovská, tuhost se
+sníží o původní tuhost vynásobenou koeficientem
+<div class="math notranslate nohighlight">
+\[(0.5)^4=0.0625\approx 6\%.\]</div>
+
+Vidíme, že i s hrozivě vypadající dutinou má kmen pořád tuhost
+<span class="math notranslate nohighlight">\(\displaystyle 94\%\)</span> původní tuhosti (za předpokladu dutiny uprostřed
+kmene).</p></li>
+</ul>
+</section>
+</div></section>
+</section>
+<section id="slozene-prurezy">
+<h2><span class="section-number">6.5. </span>Složené průřezy<a class="headerlink" href="#slozene-prurezy" title="Link to this heading">#</a></h2>
+<p>Kvadratické momenty částí smíme sečíst jen tehdy, když jsou všechny vzhledem ke stejné ose. Vzorec <span class="math notranslate nohighlight">\(\displaystyle \frac 1{12}bh^3\)</span> ale platí pro osu procházející těžištěm daného obdélníka a části T-průřezu mají každá těžiště jinde. Potřebujeme přepočet na rovnoběžnou osu.</p>
+<div class="proof theorem admonition" id="theorem-14">
+<p class="admonition-title" id="theorem-14"><span class="caption-number">Věta </span> (Steinerova věta)</p>
+<section class="theorem-content" id="proof-content">
+<p>Má-li obrazec s obsahem <span class="math notranslate nohighlight">\(\displaystyle S\)</span> vzhledem k ose procházející svým těžištěm kvadratický moment <span class="math notranslate nohighlight">\(\displaystyle I_T\)</span>, je jeho kvadratický moment vzhledem k rovnoběžné ose ve vzdálenosti <span class="math notranslate nohighlight">\(\displaystyle d\)</span>
+<div class="math notranslate nohighlight">
+\[I=I_T+Sd^2.\]</div>
+</p>
+</section>
+</div><p><strong>Proč to platí.</strong> Měříme-li <span class="math notranslate nohighlight">\(\displaystyle y\)</span> od těžiště, je vzdálenost od nové osy <span class="math notranslate nohighlight">\(\displaystyle y+d\)</span> a
+<div class="math notranslate nohighlight">
+\[\iint(y+d)^2\,\mathrm dS=\iint y^2\,\mathrm dS+2d\iint y\,\mathrm dS+d^2\iint\mathrm dS=I_T+0+Sd^2.\]</div>
+
+Prostřední člen je nulový, protože v těžišti je střední hodnota <span class="math notranslate nohighlight">\(\displaystyle y\)</span> rovna nule.</p>
+<p>Člen <span class="math notranslate nohighlight">\(\displaystyle Sd^2\)</span> není nikdy záporný. Ze všech rovnoběžných os má proto obrazec nejmenší kvadratický moment vzhledem k ose procházející těžištěm. Tento člen roste s druhou mocninou vzdálenosti a u složených průřezů bývá rozhodující.</p>
+<div class="proof remark admonition" id="remark-15">
+<p class="admonition-title" id="remark-15"><span class="caption-number">Poznámka </span> (Postup pro složený průřez)</p>
+<section class="remark-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Průřez rozdělíme na obdélníky a určíme jejich obsahy a těžiště.</p></li>
+<li><p>Vypočítáme společné těžiště jako vážený průměr.</p></li>
+<li><p>Pro každý obdélník vypočítáme <span class="math notranslate nohighlight">\(\displaystyle \frac 1{12}bh^3+Sd^2\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle d\)</span> je vzdálenost jeho těžiště od společného těžiště.</p></li>
+<li><p>Výsledky sečteme.</p></li>
+</ol>
+</section>
+</div><p><strong>Příklad (T-průřez, pokračování).</strong> Těžiště je ve výšce <span class="math notranslate nohighlight">\(\displaystyle 80\,\mathrm{mm}\)</span> a obě části jsou od něj vzdálené <span class="math notranslate nohighlight">\(\displaystyle 30\,\mathrm{mm}\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Část</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\displaystyle \frac 1{12}bh^3\)</span> (mm⁴)</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\displaystyle Sd^2\)</span> (mm⁴)</p></th>
+<th class="head text-right"><p>Součet (mm⁴)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>stojina</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(\displaystyle 1{,}67\cdot 10^6\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(\displaystyle 1{,}80\cdot 10^6\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(\displaystyle 3{,}47\cdot 10^6\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>pásnice</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(\displaystyle 0{,}07\cdot 10^6\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(\displaystyle 1{,}80\cdot 10^6\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(\displaystyle 1{,}87\cdot 10^6\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Celkem <span class="math notranslate nohighlight">\(\displaystyle I\approx 5{,}33\cdot 10^6\,\mathrm{mm}^4\)</span>. Čtverec se stejným obsahem <span class="math notranslate nohighlight">\(\displaystyle 4000\,\mathrm{mm}^2\)</span> má kvadratický moment <span class="math notranslate nohighlight">\(\displaystyle \frac{4000^2}{12}\approx 1{,}33\cdot 10^6\,\mathrm{mm}^4\)</span>, tedy čtyřikrát menší.</p>
+<p><strong>Příklad (police s lištou).</strong> Pod polici přilepíme uprostřed šířky lištu ze stejného materiálu, širokou <span class="math notranslate nohighlight">\(\displaystyle 18\,\mathrm{mm}\)</span> a vysokou <span class="math notranslate nohighlight">\(\displaystyle 40\,\mathrm{mm}\)</span>, po celé délce. Jak se změní průhyb?</p>
+<p><strong>Řešení.</strong> Výšku měříme od spodní hrany lišty. Lišta má obsah <span class="math notranslate nohighlight">\(\displaystyle 720\,\mathrm{mm}^2\)</span> a těžiště ve výšce <span class="math notranslate nohighlight">\(\displaystyle 20\,\mathrm{mm}\)</span>, deska obsah <span class="math notranslate nohighlight">\(\displaystyle 4500\,\mathrm{mm}^2\)</span> a těžiště ve výšce <span class="math notranslate nohighlight">\(\displaystyle 49\,\mathrm{mm}\)</span>. Společné těžiště je
+<div class="math notranslate nohighlight">
+\[y_0=\frac{720\cdot 20+4500\cdot 49}{5220}=45\,\mathrm{mm}.\]</div>
+
+Lišta je od něj vzdálená <span class="math notranslate nohighlight">\(\displaystyle 25\,\mathrm{mm}\)</span> a deska <span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm{mm}\)</span>.
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+I&amp;=\underbrace{\frac{18\cdot 40^3}{12}+720\cdot 25^2}_{\text{lišta}}+\underbrace{\frac{250\cdot 18^3}{12}+4500\cdot 4^2}_{\text{deska}}\\
+&amp;=96\,000+450\,000+121\,500+72\,000=739\,500\,\mathrm{mm}^4
+\end{aligned}\end{split}\]</div>
+
+To je <span class="math notranslate nohighlight">\(\displaystyle 6{,}1\)</span>krát více než u samotné desky. Průhyb klesne ve stejném poměru z <span class="math notranslate nohighlight">\(\displaystyle 5{,}3\,\mathrm{mm}\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 0{,}87\,\mathrm{mm}\)</span>, přestože materiálu přibylo jen <span class="math notranslate nohighlight">\(\displaystyle 16\,\%\)</span>. Největším dílem přispěl člen <span class="math notranslate nohighlight">\(\displaystyle 450\,000\)</span>, tedy vzdálenost lišty od osy.</p>
+<p>Výpočet předpokládá dokonalé přilepení. Kdyby lišta pod deskou jen volně ležela, obě části by se ohýbaly každá kolem své osy a momenty by se sečetly bez Steinerových členů, <span class="math notranslate nohighlight">\(\displaystyle 121\,500+96\,000=217\,500\,\mathrm{mm}^4\)</span>. Lepený spoj tedy rozhoduje o více než dvou třetinách tuhosti.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-16">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 6.7 </span> (Steinerova věta pro moment setrvačnosti)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Aplikace dvojného integrálu - Steinerova věta</strong></p>
+<p>Nechť je dána množina <span class="math notranslate nohighlight">\(\displaystyle M\)</span> s plošnou hustotou <span class="math notranslate nohighlight">\(\displaystyle \sigma(x,y)\)</span>. <em>Ukážeme,
+že vzhledem k ose procházející těžištěm je nejmenší moment
+setrvačnosti.</em> Ukážeme si dále, že pomocí momentu setrvačnosti
+vzhledem k ose procházející těžištěm je možné vyjádřit momenty
+setrvačnosti i k libovolným rovnoběžným osám. Pro jednotkovou plošnou
+hustotu dostáváme jako speciální případ vzorce pro kvadratický moment,
+důležité ve statice.</p>
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle m=\iint \sigma(x,y)\,\mathrm dx\mathrm dy\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y_0=\frac
+1{m}\iint_M y\sigma(x,y)\,\mathrm dx\mathrm dy\)</span> a <span class="math notranslate nohighlight">\(\displaystyle I_{xT}=\iint_M
+(y-y_0)^2\sigma(x,y)\,\mathrm dx\mathrm dy\)</span> jsou hmotnost, <span class="math notranslate nohighlight">\(\displaystyle y\)</span>-ová poloha těžiště
+a moment setrvačnosti vzhledem k ose jdoucí těžištěm rovnoběžně s osou
+<span class="math notranslate nohighlight">\(\displaystyle x\)</span>. Moment setrvačnosti vzhledem k ose  <span class="math notranslate nohighlight">\(\displaystyle x\)</span> je
+<div class="math notranslate nohighlight">
+\[I_{x0}=\iint y^2\sigma(x,y)\,\mathrm dx\mathrm dy.\]</div>
+
+Platí (píšeme zkráceně <span class="math notranslate nohighlight">\(\displaystyle \sigma\)</span> místo <span class="math notranslate nohighlight">\(\displaystyle \sigma(x,y)\)</span>)
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+I_{xT}&amp;=\iint_M
+(y-y_0)^2\sigma\,\mathrm dx\mathrm dy\\
+&amp;=\iint_M
+(y^2-2yy_0+y_0^2)\sigma\,\mathrm dx\mathrm dy\\
+&amp;=\iint_M
+y^2\sigma\,\mathrm dx\mathrm dy
+-2y_0
+\iint_M
+y\sigma\,\mathrm dx\mathrm dy
++y_0^2
+\iint_M
+\sigma\,\mathrm dx\mathrm dy\\
+&amp;=I_{x0}
+-2y_0 m y_0
++
+y_0^2 m
+\\
+&amp;=I_{x0}
+-m y_0^2.
+\end{aligned}
+\end{split}\]</div>
+
+Odsud dostáváme
+<div class="math notranslate nohighlight">
+\[I_{x0}=I_{xT}+my_0^2,\]</div>
+
+což lze interpretovat tak, že <em>moment setrvačnosti vzhledem k ose <span class="math notranslate nohighlight">\(\displaystyle o\)</span>
+je součtem momentu setrvačnosti vzhledem k ose procházející těžištěm rovnoběžně s <span class="math notranslate nohighlight">\(\displaystyle o\)</span>
+a momentu setrvačnosti hmotného bodu ležícího
+v těžišti množiny a o stejné hmotnosti jako je hmotnost množiny vzhledem k ose <span class="math notranslate nohighlight">\(\displaystyle o\)</span>.</em></p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-17">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 6.8 </span> (Tlak vody na svislou plochu a působiště tlakové síly)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Aplikace dvojného integrálu - tlak na svislou plochu</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id13">
+<img alt="../_images/bobri.jpeg" src="../_images/bobri.jpeg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.13 </span><span class="caption-text">Bobři v ZOO v Brně jsou za skleněnou stěnou obdélníkového tvaru.</span><a class="headerlink" href="#id13" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Vzorec pro tlakovou sílu <span class="math notranslate nohighlight">\(\displaystyle F=pS\)</span> není možné použít například pro
+výpočet celkové síly působící na svislou stěnu nebo hráz, protože tlak <span class="math notranslate nohighlight">\(\displaystyle p\)</span> se
+mění s hloubkou a není tedy konstantní na celém průřezu o obsahu
+<span class="math notranslate nohighlight">\(\displaystyle S\)</span>. Pro obdélníkovou stěnu jsme úlohu vyřešili pomocí obyčejného integrálu v přednášce o integrálu, pro stěnu obecného tvaru použijeme integrál dvojný.</p>
+<p>Uvažujme svislou rovinnou hráz <span class="math notranslate nohighlight">\(\displaystyle M\)</span>. Hrází je přitom myšlena rovinná
+množina s jednotkovou plošnou hustotou, ne postavený trojrozměrný
+objekt. Počátek kartézské soustavy souřadnic volíme u hladiny, osa <span class="math notranslate nohighlight">\(\displaystyle y\)</span>
+směřuje dolů, osa <span class="math notranslate nohighlight">\(\displaystyle x\)</span> vodorovně. Tlak v hloubce <span class="math notranslate nohighlight">\(\displaystyle y\)</span> je roven <span class="math notranslate nohighlight">\(\displaystyle p=y\rho
+g\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle \rho\)</span> je hustota vody a <span class="math notranslate nohighlight">\(\displaystyle g\)</span> tíhové zrychlení. Na plochu o
+rozměrech <span class="math notranslate nohighlight">\(\displaystyle \Delta S\)</span> v hloubce <span class="math notranslate nohighlight">\(\displaystyle y\)</span> působí tlaková síla
+<div class="math notranslate nohighlight">
+\[\Delta F=y\rho g \Delta S.\]</div>
+
+Tato tlaková síla má ve všech bodech hráze stejný směr a celkovou sílu
+na hráz je možno zjistit sečtením sil v jednotlivých bodech. Podobná
+myšlenková úvaha jako v úvodu pro hmotnost desky, nebo přesný
+matematický popis, nás dovedou k tomu, že celková síla na hráz je dána
+integrálem
+<div class="math notranslate nohighlight">
+\[F=\iint _M y\rho g \,\mathrm d x\mathrm dy.\]</div>
+
+Protože <span class="math notranslate nohighlight">\(\displaystyle g\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \rho\)</span> jsou konstanty, je možno psát
+<div class="math notranslate nohighlight">
+\[F=\rho g\iint _M y \,\mathrm d x\mathrm dy.\]</div>
+
+Využijeme-li vzorec pro <span class="math notranslate nohighlight">\(\displaystyle y\)</span>-ovou souřadnici těžiště, má výsledný vztah tvar
+<div class="math notranslate nohighlight">
+\[F=\rho g y_0 S,\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle S\)</span> je obsah hráze. Formálně tento vztah odpovídá vzorci</p>
+<div class="math notranslate nohighlight" id="equation-h1">
+<span class="eqno">(6.1)<a class="headerlink" href="#equation-h1" title="Link to this equation">#</a></span>\[F=p_0 S,\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle p_0=\rho g y_0\)</span> je tlak v těžišti. <em>Proto v praxi stačí znát těžiště
+hráze a pro výpočet síly na hráz použít celkovou plochu hráze a tlak
+v těžišti.</em> Protože jsme pracovali s obecnou množinou <span class="math notranslate nohighlight">\(\displaystyle M\)</span>, není tento
+poznatek nijak vázán na konkrétní tvar hráze. Musí být však splněna
+podmínka, že všechny body hráze leží v jedné rovině.</p>
+<p>Ve výpočtu výše jsme uvažovali svislou rovinu, ale zobecnění na šikmou
+rovinu je snadné. Stačí opravit vztah pro hloubku, protože když svislou množinu
+i s kartézskými souřadnicemi pootočíme okolo osy procházející
+hladinou, hloubka všech bodů se sníží faktorem <span class="math notranslate nohighlight">\(\displaystyle \sin \alpha\)</span>, kde
+<span class="math notranslate nohighlight">\(\displaystyle \alpha\)</span> je úhel mezi vodorovnou hladinou a rovinou hráze. Formálně
+tato operace dopadne stejně, jako kdybychom tekutinu nahradili tekutinou
+s hustotou <span class="math notranslate nohighlight">\(\displaystyle \sin\alpha\)</span>-krát nižší. Protože však vztah <a class="reference internal" href="#equation-h1">(6.1)</a>
+nezávisí na hustotě, nic se na něm nezmění. Také zobecnění na několik rovin
+je snadné. Zobecnění na zakřivenou plochu je náročnější a vyžaduje
+jiný typ integrálu.</p>
+<p>V předchozím textu jsme proměnnou veličinu popisující tlak na hráz
+jako funkci hloubky nahradili konstantní veličinou, udávající tlak v
+těžišti. Výsledný účinek na hráz se nezměnil. To je přesně smysl
+střední hodnoty. V matematických pojmech je možno říci, že střední
+hodnota tlaku na svislou hráz je rovna tlaku v těžišti hráze. (Protože
+hrází myslíme spíše rovinnou plochu, tak by přesnější terminologie
+měla používat raději pojem geometrický střed. Budeme se však držet
+ustálené terminologie.)</p>
+<p>Nikde ve výpočtu jsme nepoužili konkrétní meze pro integraci. Výsledek
+tedy platí nejenom pro hráz dosahující k hladině, ale například i pro
+poklop výpusti, který je celý pod vodou.</p>
+<p><strong>Aplikace dvojného integrálu - působiště tlakové síly</strong></p>
+<p>Budeme pokračovat v předchozím příkladě a hledat působiště výsledné
+tlakové síly.</p>
+<p>Tlaková síla působící na svislou hráz má celkový nulový moment
+vzhledem k ose procházející působištěm. Je-li hráz definována množinou
+<span class="math notranslate nohighlight">\(\displaystyle M\)</span> a je-li <span class="math notranslate nohighlight">\(\displaystyle y_c\)</span> působiště výsledné tlakové síly, je v hloubce <span class="math notranslate nohighlight">\(\displaystyle y\)</span>
+tlaková síla na plošku o velikosti <span class="math notranslate nohighlight">\(\displaystyle \Delta S\)</span> rovna <span class="math notranslate nohighlight">\(\displaystyle y\rho g \Delta S\)</span> a
+součin <span class="math notranslate nohighlight">\(\displaystyle (y_c-y)y\rho g\Delta S\)</span> je příspěvek k otáčivému momentu
+vzhledem k ose, procházející vodorovně působištěm tlakové
+síly. Součet všech těchto příspěvků se nuluje, tedy musí platit
+<div class="math notranslate nohighlight">
+\[\iint_M (y_c-y)y\rho g\,\mathrm dx\mathrm dy=0.\]</div>
+
+Odsud po vydělení konstantami <span class="math notranslate nohighlight">\(\displaystyle \rho g\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[\iint_M (y_c-y)y\,\mathrm dx\mathrm dy=0\]</div>
+
+a po roznásobení závorky, rozdělení integrálu na dva a vytknutí konstanty
+<div class="math notranslate nohighlight">
+\[y_c\iint_M y\,\mathrm dx\mathrm dy = \iint_M y^2\,\mathrm dx\mathrm dy.\]</div>
+
+Nyní již snadno dostaneme výsledný vztah</p>
+<div class="math notranslate nohighlight" id="equation-h2">
+<span class="eqno">(6.2)<a class="headerlink" href="#equation-h2" title="Link to this equation">#</a></span>\[y_c=\frac{\iint_M y^2\,\mathrm dx\mathrm dy}{\iint_M y\,\mathrm dx\mathrm dy}.\]</div>
+<p>Pokud je množina <span class="math notranslate nohighlight">\(\displaystyle M\)</span> obdélník s horní stranou v hladině, je možné ji (po vhodné změně jednotek) brát jako jednotkový čtverec. Protože platí
+<div class="math notranslate nohighlight">
+\[\iint_{[0,1]\times [0,1]}y\,\mathrm dx\mathrm dy=\frac 12, \quad
+\iint_{[0,1]\times [0,1]}y^2\,\mathrm dx\mathrm dy=\frac 13,
+\]</div>
+
+dostáváme <span class="math notranslate nohighlight">\(\displaystyle y_c=\frac{\frac 13}{\frac 12}=\frac 23\)</span>
+a působiště na obdélníkovou hráz je v hloubce odpovídající dvěma třetinám celkové hloubky.</p>
+<p>Formálně vztah pro <span class="math notranslate nohighlight">\(\displaystyle y_c\)</span> odpovídá vztahu pro těžiště množiny s plošnou
+hustotou <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Na tomto pozorování a na skutečnosti, že u pravidelných
+množin umíme těžiště najít geometricky, je založena metoda nalezení
+působiště tlakové síly pomocí <a class="reference external" href="https://en.wikipedia.org/wiki/Pressure_prism">zatěžovacího obrazce</a>.</p>
+<p>Kvadratický moment v čitateli zlomku <a class="reference internal" href="#equation-h2">(6.2)</a> vyjadřujícího <span class="math notranslate nohighlight">\(\displaystyle y_c\)</span> je často
+výhodnější rozepsat pomocí Steinerovy věty. Ve jmenovateli je součin
+obsahu <span class="math notranslate nohighlight">\(\displaystyle S\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y\)</span>-ové souřadnice těžiště <span class="math notranslate nohighlight">\(\displaystyle y_0\)</span>. Tím dostaneme
+<div class="math notranslate nohighlight">
+\[y_c=\frac{I_{xT}+Sy_0^2}{Sy_0}=\frac{I_{xT}}{Sy_0}+y_0,\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle I_{xT}\)</span> je kvadratický moment vzhledem k ose procházející vodorovně těžištěm.
+Působiště tlakové síly <span class="math notranslate nohighlight">\(\displaystyle y_c\)</span> je tedy posunuto směrem dolů od těžiště
+<span class="math notranslate nohighlight">\(\displaystyle y_0\)</span> o hodnotu odpovídající kvadratickému momentu vzhledem k
+vodorovné ose těžištěm <span class="math notranslate nohighlight">\(\displaystyle I_{xT}\)</span> vydělenému součinem obsahu hráze <span class="math notranslate nohighlight">\(\displaystyle S\)</span> a
+<span class="math notranslate nohighlight">\(\displaystyle y\)</span>-ové polohy těžiště <span class="math notranslate nohighlight">\(\displaystyle y_0\)</span>.</p>
+</section>
+</div><section id="proc-je-i-profil-tuhy">
+<h3><span class="section-number">6.5.1. </span>Proč je I-profil tuhý<a class="headerlink" href="#proc-je-i-profil-tuhy" title="Link to this heading">#</a></h3>
+
+<div class='obtekat'>
+<figure class="align-default" id="id14">
+<img alt="../_images/I-nosniky.jpg" src="../_images/I-nosniky.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 6.14 </span><span class="caption-text">Dřevostavba realizovaná pomocí I-nosníků. I-nosníky mají vysoký kvadratický moment při nízké spotřebě materiálu. Proto jsou tuhé a silné i při nízké hmotnosti. Ve strojařině se používají odedávna, první dřevostavba z nosníků tohoto typu byla v ČR <a class="reference external" href="https://stavba.tzb-info.cz/7551-prvni-rodinny-dum-v-cr-s-konstrukcnim-systemem-i-nosniku-fermacell-steico">realizována 2011</a>. Zdroj: https://www.taus.eu</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Materiál blízko osy k tuhosti skoro nepřispívá, materiál daleko od osy hodně. Porovnejme dva průřezy stejné výšky <span class="math notranslate nohighlight">\(\displaystyle 100\,\mathrm{mm}\)</span> a stejného obsahu <span class="math notranslate nohighlight">\(\displaystyle 4000\,\mathrm{mm}^2\)</span>.</p>
+<ul class="simple">
+<li><p>Plný obdélník <span class="math notranslate nohighlight">\(\displaystyle 40\times 100\)</span> má <span class="math notranslate nohighlight">\(\displaystyle I=\frac{40\cdot 100^3}{12}\approx 3{,}33\cdot 10^6\,\mathrm{mm}^4\)</span>.</p></li>
+<li><p>I-průřez s pásnicemi <span class="math notranslate nohighlight">\(\displaystyle 85\times 20\)</span> a stojinou <span class="math notranslate nohighlight">\(\displaystyle 10\times 60\)</span> má
+<div class="math notranslate nohighlight">
+\[I=2\left(\frac{85\cdot 20^3}{12}+1700\cdot 40^2\right)+\frac{10\cdot 60^3}{12}\approx 5{,}73\cdot 10^6\,\mathrm{mm}^4.\]</div>
+</p></li>
+</ul>
+<p>Stejné množství materiálu dá o <span class="math notranslate nohighlight">\(\displaystyle 72\,\%\)</span> vyšší tuhost. Stojina přitom není zbytečná. Drží pásnice ve vzdálenosti a přenáší mezi nimi smyk, podobně jako lepidlo mezi deskou a lištou. Na stejné myšlence stojí voštinové desky, sendvičové panely nebo žebra na spodní straně plastových výrobků.</p>
+<p><strong>Trubka místo tyče.</strong> Pro nosník čtvercového průřezu roste tuhost se čtvrtou mocninou rozměrů. Obsah (a tedy i hmotnost) roste s druhou mocninou. Pokud tedy u nosníku se čtvercovým průřezem zdvojnásobíme množství materiálu, tuhost vzroste čtyřnásobně. Toto si můžeme představit tak, že jsme původní nosník obalili trubkou vyrobenou ze stejného množství materiálu. Protože společná tuhost je čtyřnásobná, znamená to, že přidaná trubka má trojnásobnou tuhost oproti původní tyči. Proto se v konstrukcích nepoužívají tyče, ale trubky nebo analogické struktury (I-čka apod). I příroda zná tyto zákonitosti a kosti tvořící opěrný aparát živočichů jsou trubkovitého tvaru.</p>
+</section>
+</section>
+<section id="shrnuti-hlavni-myslenky">
+<h2><span class="section-number">6.6. </span>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Mnoho veličin, které nás zajímají, počítáme jako součin obsahu plochy s nějakou jinou veličinou. Zpravidla veličina, kterou takto počítáme, souvisí s objektem jako s celkem a veličina, kterou násobíme s plochou, souvisí se situací v jednom konkrétním místě. Například hmotnost desky z plošného materiálu (vlastnost objektu) je součinem plošné hustoty (charakteristika materiálu) a obsahu. Celková tlaková síla na hráz (vlastnost objektu) je součinem tlaku (vlastnost v daném bodě) a obsahu. Problém však nastane, pokud vlastnosti nejsou všude stejné. Například plošný materiál může mít v různých místech různé vlastnosti, nebo tlak může být v každém místě hráze jiný, protože hráz je napříč více hloubkami. V takových případech je potřeba součin něčím nahradit. Příslušná náhrada je dvojný integrál.</p></li>
+<li><p>Dvojný integrál počítáme převodem na dvojnásobný integrál, tj. dva integrály, z nichž jeden je uvnitř druhého. V některých situacích (integrál funkce sestavené jako součin funkcí jedné proměnné a počítaný přes obdélník) se dokonce může situace redukovat na součin dvou integrálů funkce jedné proměnné.</p></li>
+<li><p>Dvojný integrál je také odpověď na problém, jak sesčítat veličinu rozloženou v ploše (kvadratický moment obrazce, veličina důležitá pro posuzování tuhosti a pevnosti nosníků) nebo jak ji zprůměrovat (integrální střední hodnota funkce dvou proměnných, těžiště).</p></li>
+<li><p>Těžiště složeného průřezu je vážený průměr těžišť částí, vahami jsou obsahy.</p></li>
+<li><p>Kvadratický moment <span class="math notranslate nohighlight">\(\displaystyle \iint y^2\,\mathrm dS\)</span> měří, jak tvar průřezu odolává ohybu. Pro obdélník je <span class="math notranslate nohighlight">\(\displaystyle I=\frac 1{12}bh^3\)</span>.</p></li>
+<li><p>Části složeného průřezu sčítáme až po přepočtu na společnou osu pomocí Steinerovy věty.</p></li>
+<li><p>Materiál se vyplatí umístit daleko od osy a pevně ho spojit se zbytkem průřezu.</p></li>
+</ul>
+<p><strong>Ke zkoušce.</strong> V písemkách z posledních let dvojný integrál ani kvadratický moment samostatnou otázku neměly. Látku ale budete potřebovat při výpočtech tuhosti. Odneste si význam dvojného integrálu, vzorec pro obdélník a postup pro průřez složený ze dvou obdélníků. Porozumění si ověříte na následujících otázkách.</p>
+<section id="kontrolni-otazky">
+<h3><span class="section-number">6.6.1. </span>Kontrolní otázky<a class="headerlink" href="#kontrolni-otazky" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Kam umístíte přidaný materiál, aby průhyb police klesl nejvíc, a proč?</p></li>
+<li><p>Proč nelze kvadratické momenty částí T-průřezu jen sečíst?</p></li>
+<li><p>Latka má průřez <span class="math notranslate nohighlight">\(\displaystyle 20\times 60\,\mathrm{mm}\)</span>. Kolikrát je tužší nastojato než naležato?</p></li>
+<li><p>Co vyjadřuje integrál <span class="math notranslate nohighlight">\(\displaystyle \iint_\Omega p(x,y)\,\mathrm dx\,\mathrm dy\)</span>, je-li <span class="math notranslate nohighlight">\(\displaystyle p\)</span> tlak lisu na desku <span class="math notranslate nohighlight">\(\displaystyle \Omega\)</span>?</p></li>
+<li><p>Vypočtěte <span class="math notranslate nohighlight">\(\displaystyle \displaystyle\iint_\Omega xy\,\mathrm dx\,\mathrm dy\)</span> přes obdélník <span class="math notranslate nohighlight">\(\displaystyle 0\leq x\leq 2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle 0\leq y\leq 3\)</span>.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Co nejdále od osy procházející těžištěm, tedy na spodní nebo horní okraj, a pevně ho přilepíme. Příspěvek k tuhosti roste s druhou mocninou vzdálenosti.</p></li>
+<li><p>Vzorec pro obdélník platí pro osu jeho vlastním těžištěm. Osa celého průřezu prochází jinudy, proto je třeba přičíst členy <span class="math notranslate nohighlight">\(\displaystyle Sd^2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{20\cdot 60^3}{60\cdot 20^3}=\left(\frac{60}{20}\right)^2=9\)</span>krát.</p></li>
+<li><p>Celkovou sílu, kterou lis na desku působí. Kdyby byl tlak konstantní, byl by to součin tlaku a obsahu.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int_0^2x\,\mathrm dx\cdot\int_0^3y\,\mathrm dy=2\cdot\frac 92=9\)</span>.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../integraly2/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">5. </span>Střední hodnota a numerický integrál</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ode/index.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Diferenciální rovnice</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soucet-pres-plochu">6.1. Součet přes plochu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearita-a-aditivita">6.1.1. Linearita a aditivita</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vypocet-pres-obdelnik">6.2. Výpočet přes obdélník</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#teziste">6.3. Těžiště</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kvadraticky-moment-prurezu">6.4. Kvadratický moment průřezu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-prave-druha-mocnina">6.4.1. Proč právě druhá mocnina</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obdelnik">6.4.2. Obdélník</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slozene-prurezy">6.5. Složené průřezy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-je-i-profil-tuhy">6.5.1. Proč je I-profil tuhý</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">6.6. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">6.6.1. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

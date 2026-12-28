@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>8. Matice a transformace tvaru &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cviceni/cviceni08';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="9. Determinanty, inverze, vlastní čísla a směry" href="cviceni09.html" />
+    <link rel="prev" title="7. Diferenciální rovnice" href="cviceni07.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body class="cviceni" data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Matice a transformace tvaru</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nasobeni-matic">8.1. Násobení matic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#co-dela-matice-s-dilcem">8.2. Co dělá matice s dílcem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timmyho-transformace">8.3. Timmyho transformace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-rotace">8.4. Matice rotace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-posunuti">8.5. Matice posunutí</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prava-a-leva-bocnice">8.6. Pravá a levá bočnice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obraz-skrinky-na-papire">8.7. Obraz skříňky na papíře</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zaoblena-hrana-jako-bezierova-krivka">8.8. Zaoblená hrana jako Bézierova křivka</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="matice-a-transformace-tvaru">
+<h1><span class="section-number">8. </span>Matice a transformace tvaru<a class="headerlink" href="#matice-a-transformace-tvaru" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><ul class="simple">
+<li><p>Procvičíme maticový součin.</p></li>
+<li><p>Naučíme se číst a psát matice transformací a skládat je ve správném pořadí.</p></li>
+<li><p>Vypočteme jednoduchou Bézierovu křivku.</p></li>
+</ul>
+</div></blockquote>
+<section id="nasobeni-matic">
+<span id="pr-cv08-nasobeni-matic"></span><h2><span class="section-number">8.1. </span>Násobení matic<a class="headerlink" href="#nasobeni-matic" title="Link to this heading">#</a></h2>
+<p>Vynásobte matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a <span class="math notranslate nohighlight">\(\displaystyle B\)</span> pro obě pořadí násobení.
+<div class="math notranslate nohighlight">
+\[\begin{split}A=  \begin{pmatrix}  1 &amp; -2 &amp; 3\\  0 &amp; 1 &amp; 0\\  1 &amp; 2 &amp; -2\end{pmatrix},\qquad B=  \begin{pmatrix}  2 &amp; -2 &amp; 2\\  -1 &amp; 2 &amp; -1\\  0 &amp; 1 &amp; 3\end{pmatrix}.\end{split}\]</div>
+
+Vynásobte matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span> a <span class="math notranslate nohighlight">\(\displaystyle C\)</span> pro obě pořadí násobení, je-li
+<div class="math notranslate nohighlight">
+\[\begin{split}
+C=  \begin{pmatrix}
+  1 &amp; 0 &amp; 0\\
+  0 &amp; 3 &amp; 0\\
+  0 &amp; 0 &amp; 4
+\end{pmatrix}.
+\end{split}\]</div>
+</p>
+<p><em>V tomto příkladě si vyzkoušíme násobení matic a kromě toho uvidíme, že násobení diagonální maticí je v jistém smyslu jednoduché. Podle toho, v jakém pořadí násobíme matice, diagonálními prvky se násobí řádky nebo sloupce druhé matice.</em></p>
+<div class="proof example dropdown admonition" id="example-0">
+<p class="admonition-title" id="example-0"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>S rozepsáním pomocí lineárních kombinací vektorů tvořených sloupci matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[\begin{split}2\cdot   \begin{pmatrix}  1 \\  0 \\  1 \end{pmatrix} -1\cdot\begin{pmatrix}   -2 \\   1 \\   2 \end{pmatrix} +0\cdot\begin{pmatrix}3\\ 0\\ -2\end{pmatrix} = \begin{pmatrix} 4\\ -1\\ 0\end{pmatrix}\end{split}\]</div>
+
+<div class="math notranslate nohighlight">
+\[\begin{split}-2\cdot  \begin{pmatrix}  1 \\  0 \\  1 \end{pmatrix}+2\cdot\begin{pmatrix}   -2 \\   1 \\   2 \end{pmatrix}+1\cdot\begin{pmatrix}3\\ 0\\ -2\end{pmatrix} = \begin{pmatrix}-3\\ 2\\ 0\end{pmatrix}\end{split}\]</div>
+
+<div class="math notranslate nohighlight">
+\[\begin{split}2\cdot  \begin{pmatrix}  1 \\  0 \\  1 \end{pmatrix}-1\cdot\begin{pmatrix}   -2 \\   1 \\   2 \end{pmatrix}+3\cdot\begin{pmatrix}3\\ 0\\ -2\end{pmatrix}=\begin{pmatrix}13\\ -1\\ -6\end{pmatrix}
+\end{split}\]</div>
+
+Odsud dostáváme
+<div class="math notranslate nohighlight">
+\[\begin{split}
+AB=  \begin{pmatrix}
+  4 &amp; -3 &amp; 13 \\
+  -1 &amp; 2 &amp; -1\\
+  0 &amp; 0 &amp; -6
+\end{pmatrix}
+\end{split}\]</div>
+
+Jinou metodou, s podrobným rozepsáním pomocí skalárního součinu řádků první matice a sloupců druhé matice, dostáváme
+<div class="math notranslate nohighlight">
+\[\begin{split} 
+  \begin{aligned}   AB&amp;=    \begin{pmatrix}
+  1 &amp; -2 &amp; 3\\
+  0 &amp; 1 &amp; 0\\
+  1 &amp; 2 &amp; -2
+\end{pmatrix} \begin{pmatrix}
+  2 &amp; -2 &amp; 2\\
+  -1 &amp; 2 &amp; -1\\
+  0 &amp; 1 &amp; 3
+\end{pmatrix}
+\\&amp;= \begin{pmatrix}
+  1\times 2-2\times (-1)+3\times 0 &amp; 1\times (-2)-2\times 2+3\times 1 &amp; 1\times 2-2\times (-1)+3\times 3\\
+  0\times 2 +1\times (-1) +0\times 0  &amp;   0\times (-2) +1\times 2 +0\times 1  &amp;   0\times 2 +1\times (-1) +0\times 3  \\
+  1\times 2 +2\times (-1) -2\times 0 &amp;  1\times (-2) +2\times 2 -2\times 1 &amp;  1\times 2 +2\times (-1) -2\times 3
+\end{pmatrix}
+\\&amp;= \begin{pmatrix}
+  4 &amp; -3 &amp; 13 \\
+  -1 &amp; 2 &amp; -1\\
+  0 &amp; 0 &amp; -6
+\end{pmatrix}.
+\end{aligned}
+\end{split}\]</div>
+
+Poté již stručněji (rozepište si sami)
+<div class="math notranslate nohighlight">
+\[\begin{split}
+   BA=    \begin{pmatrix}
+     4 &amp; -2 &amp; 2 \\
+-2 &amp; 2 &amp; -1 \\
+3 &amp; 7 &amp; -6
+\end{pmatrix}\quad
+BC= \begin{pmatrix}
+  2 &amp; -6 &amp; 8 \\
+-1 &amp; 6 &amp; -4 \\
+0 &amp; 3 &amp; 12
+\end{pmatrix}
+\quad
+CB= \begin{pmatrix}
+  2 &amp; -2 &amp; 2 \\
+-3 &amp; 6 &amp; -3 \\
+0 &amp; 4 &amp; 12
+\end{pmatrix}.
+\end{split}\]</div>
+
+V případě součinů s diagonální maticí se diagonálními prvky násobí odpovídající řádky nebo sloupce matice, podle toho, v jakém pořadí součin uvažujeme.</p>
+</section>
+</div></section>
+<section id="co-dela-matice-s-dilcem">
+<span id="pr-cv08-co-dela-matice-s-dilcem"></span><h2><span class="section-number">8.2. </span>Co dělá matice s dílcem<a class="headerlink" href="#co-dela-matice-s-dilcem" title="Link to this heading">#</a></h2>
+<p>Obdélníkový dílec má vrcholy <span class="math notranslate nohighlight">\(\displaystyle (0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (4,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (4,2)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (0,2)\)</span>. Určete, na jaký útvar ho zobrazí následující matice, a obrazy načrtněte.
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{pmatrix}\frac12&amp;0\\0&amp;2\end{pmatrix},\quad B=\begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix},\quad C=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\quad D=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}.\end{split}\]</div>
+</p>
+<div class="proof example dropdown admonition" id="example-1">
+<p class="admonition-title" id="example-1"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Počátek zůstává na místě. Zbývající vrcholy vynásobíme maticí.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Matice</p></th>
+<th class="head text-left"><p>Obraz <span class="math notranslate nohighlight">\(\displaystyle (4,0)\)</span></p></th>
+<th class="head text-left"><p>Obraz <span class="math notranslate nohighlight">\(\displaystyle (4,2)\)</span></p></th>
+<th class="head text-left"><p>Obraz <span class="math notranslate nohighlight">\(\displaystyle (0,2)\)</span></p></th>
+<th class="head text-left"><p>Význam</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle A\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (2,0)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (2,4)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (0,4)\)</span></p></td>
+<td class="text-left"><p>vodorovně poloviční, svisle dvojnásobný</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle B\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (-4,0)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (-4,2)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (0,2)\)</span></p></td>
+<td class="text-left"><p>zrcadlení podle osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle C\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (4,0)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (6,2)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (2,2)\)</span></p></td>
+<td class="text-left"><p>zkosení na rovnoběžník</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle D\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (0,4)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (-2,4)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle (-2,0)\)</span></p></td>
+<td class="text-left"><p>otočení o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> proti směru hodin</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div></section>
+<section id="timmyho-transformace">
+<span id="pr-cv08-timmyho-transformace"></span><h2><span class="section-number">8.3. </span>Timmyho transformace<a class="headerlink" href="#timmyho-transformace" title="Link to this heading">#</a></h2>
+<figure class="align-default">
+<img alt="../_images/Timmy.png" src="../_images/Timmy.png" />
+</figure>
+<p>Figurka na obrázku je Timmy ve třech situacích. Jednou pozoruje svůj obraz ve vodě, jednou spadl na záda a jednou vrhá stín. Vyjádřete pomocí matice transformaci, která vzor (černá malůvka) převádí na obraz (barevná malůvka).</p>
+<p>Poznámka: Stačí si všímat, kam se zobrazují jednotkové vektory ve směru os, tj. kam se zobrazí Timmyho nakročená noha a Timmyho ruka, která je natažená dozadu. Případné neceločíselné složky matice jenom odhadněte. <em>Podle LAFF Linear Algebra - Foundations to Frontiers (www.ulaff.net)</em></p>
+<div class="proof example dropdown admonition" id="example-2">
+<p class="admonition-title" id="example-2"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Nakročená noha je v bodě <span class="math notranslate nohighlight">\(\displaystyle (1,0)\)</span> a tento bod se transformuje sám na sebe pro krajní obrázky a na bod <span class="math notranslate nohighlight">\(\displaystyle (0,1)\)</span> pro prostřední obrázek. Tím je dán první sloupec matice zobrazení. Ruka natažená dozadu je v bodě <span class="math notranslate nohighlight">\(\displaystyle (0,1)\)</span> a u modrého Timmyho se transformuje (odhadem) na <span class="math notranslate nohighlight">\(\displaystyle (0,-0.8)\)</span>, u červeného Timmyho na <span class="math notranslate nohighlight">\(\displaystyle (-1,0)\)</span> a u šedého Timmyho (odhadem) na <span class="math notranslate nohighlight">\(\displaystyle (1,0.8)\)</span>. Matice jsou postupně
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  M_{\text{modrá}}=   \begin{pmatrix}
+    1 &amp; 0
+    \\
+    0 &amp;-0.8
+  \end{pmatrix},
+ \quad
+  M_{\text{červená}}=   \begin{pmatrix}
+    0 &amp; -1
+    \\
+    1 &amp; 0
+  \end{pmatrix},\quad
+  M_{\text{šedá}}=   \begin{pmatrix}
+    1 &amp; 1
+    \\
+    0 &amp; 0.8
+  \end{pmatrix}.
+\end{split}\]</div>
+</p>
+</section>
+</div></section>
+<section id="matice-rotace">
+<span id="pr-cv08-matice-rotace"></span><h2><span class="section-number">8.4. </span>Matice rotace<a class="headerlink" href="#matice-rotace" title="Link to this heading">#</a></h2>
+<p>Matice rotace o úhel <span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> v kladném smyslu je
+<div class="math notranslate nohighlight">
+\[\begin{split}R_\theta=   \begin{pmatrix}
+    \cos\theta &amp; -\sin \theta\\
+    \sin\theta &amp; \cos\theta
+  \end{pmatrix}.
+\end{split}\]</div>
+
+Násobením ověřte, že otočení o úhel <span class="math notranslate nohighlight">\(\displaystyle -\theta\)</span> a potom o úhel <span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> vrátí vše na původní místo, tj. že součin obou matic je jednotková matice. (Matici s touto vlastností nazýváme inverzní, viz přednáška 9.)</p>
+<p><em>Návod:</em> Funkce kosinus je sudá funkce a funkce sinus je lichá funkce. Proto platí <div class="math notranslate nohighlight">
+\[\cos(-\theta)=\cos \theta \qquad\text{a}\qquad \sin(-\theta)=-\sin \theta.\]</div>
+</p>
+<p><em>Matice rotace je důležitá v aplikacích zabývajících se deformacemi, protože umožní odfiltrovat tu část změny polohy referenčních bodů, která je způsobena rotací a nepřispívá tedy ke změně tvaru tělesa.</em></p>
+<div class="proof example dropdown admonition" id="example-3">
+<p class="admonition-title" id="example-3"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Při zkratce <span class="math notranslate nohighlight">\(\displaystyle S=\sin \theta\)</span> a <span class="math notranslate nohighlight">\(\displaystyle C=\cos\theta\)</span> platí
+<div class="math notranslate nohighlight">
+\[\begin{split} 
+  R_{-\theta}=\begin{pmatrix} \cos(-\theta) &amp; -\sin(-\theta) \\ \sin(-\theta) &amp; \cos(-\theta)
+  \end{pmatrix}   =\begin{pmatrix} \cos \theta  &amp; \sin \theta \\ -\sin\theta &amp; \cos\theta
+  \end{pmatrix}   =   \begin{pmatrix}
+    C &amp; S\\ -S &amp; C
+  \end{pmatrix}
+\end{split}\]</div>
+
+a potom <div class="math notranslate nohighlight">
+\[\begin{split}R_\theta R_{-\theta}=   \begin{pmatrix}     C &amp; -S \\ S&amp; C  \end{pmatrix}   \begin{pmatrix}     C &amp; S\\ -S &amp; C   \end{pmatrix}   =   \begin{pmatrix}     C^2+S^2 &amp; CS-SC \\ SC-CS &amp; S^2+C^2\end{pmatrix} = \begin{pmatrix}  1 &amp; 0 \\0&amp; 1\end{pmatrix}, \end{split}\]</div>
+
+kde jsme využili identitu
+<div class="math notranslate nohighlight">
+\[\sin^2\theta + \cos^2\theta=1.\]</div>
+</p>
+</section>
+</div></section>
+<section id="matice-posunuti">
+<span id="pr-cv08-matice-posunuti"></span><h2><span class="section-number">8.5. </span>Matice posunutí<a class="headerlink" href="#matice-posunuti" title="Link to this heading">#</a></h2>
+<p>Transformace pomocí násobení matic zachovává počátek a nemůže proto charakterizovat například posunutí roviny. Pokud chceme mít
+pomocí maticového násobení realizováno i posunutí, musíme zavést
+homogenní souřadnice a ztotožnit bod <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> se sloupcovým vektorem
+se složkami <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle 1\)</span>. Ukažte, že matice
+<div class="math notranslate nohighlight">
+\[\begin{split}P_{a,b}= \begin{pmatrix}
+  1&amp; 0&amp; a\\
+  0 &amp; 1 &amp; b\\
+  0&amp; 0&amp; 1
+\end{pmatrix}
+\end{split}\]</div>
+
+je matice posunutí o <span class="math notranslate nohighlight">\(\displaystyle a\)</span> doprava a <span class="math notranslate nohighlight">\(\displaystyle b\)</span> nahoru. Odhadněte, jak bude
+vypadat matice popisující opačnou transformaci a pro jedno nějaké pořadí
+součinu ověřte, že součin těchto matic je jednotková matice.</p>
+<div class="proof example dropdown admonition" id="example-4">
+<p class="admonition-title" id="example-4"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Platí
+<div class="math notranslate nohighlight">
+\[\begin{split} \begin{pmatrix}  1&amp; 0&amp; a\\  0 &amp; 1 &amp; b\\  0&amp; 0&amp; 1\end{pmatrix}\begin{pmatrix}  x\\y\\1\end{pmatrix} = \begin{pmatrix}  x+a\\y+b\\1\end{pmatrix} \end{split}\]</div>
+
+a vidíme, že k souřadnici <span class="math notranslate nohighlight">\(\displaystyle x\)</span> se přičítá <span class="math notranslate nohighlight">\(\displaystyle a\)</span> a k souřadnici <span class="math notranslate nohighlight">\(\displaystyle y\)</span> se přičítá <span class="math notranslate nohighlight">\(\displaystyle b\)</span>.
+Opačná transformace bude posunutí o <span class="math notranslate nohighlight">\(\displaystyle a\)</span> doleva a o <span class="math notranslate nohighlight">\(\displaystyle b\)</span> dolů, tj.
+<div class="math notranslate nohighlight">
+\[\begin{split}   \begin{pmatrix}  1&amp; 0&amp; -a\\  0 &amp; 1 &amp; -b\\  0&amp; 0&amp; 1\end{pmatrix}.\end{split}\]</div>
+
+Přímým výpočtem vidíme, že platí
+<div class="math notranslate nohighlight">
+\[\begin{split} \begin{pmatrix}  1&amp; 0&amp; a\\  0 &amp; 1 &amp; b\\  0&amp; 0&amp; 1\end{pmatrix}  \begin{pmatrix}  1&amp; 0&amp; -a\\  0 &amp; 1 &amp; -b\\  0&amp; 0&amp; 1\end{pmatrix}=   \begin{pmatrix}  1&amp; 0&amp; 0\\  0 &amp; 1 &amp; 0\\  0&amp; 0&amp; 1\end{pmatrix}.\end{split}\]</div>
+</p>
+</section>
+</div></section>
+<section id="prava-a-leva-bocnice">
+<span id="pr-cv08-prava-a-leva-bocnice"></span><h2><span class="section-number">8.6. </span>Pravá a levá bočnice<a class="headerlink" href="#prava-a-leva-bocnice" title="Link to this heading">#</a></h2>
+<p>Levá bočnice skříňky má na výkresu vrcholy <span class="math notranslate nohighlight">\(\displaystyle (0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (300,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (300,720)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (0,720)\)</span> v milimetrech a otvor pro závěs se středem <span class="math notranslate nohighlight">\(\displaystyle (37,100)\)</span>. Pravou bočnici chceme získat zrcadlením podle svislé hrany <span class="math notranslate nohighlight">\(\displaystyle x=300\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Napište matici tohoto zrcadlení v homogenních souřadnicích. Návod: posuňte hranu do osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span>, zrcadlete a posuňte zpět.</p></li>
+<li><p>Kde bude otvor na pravé bočnici?</p></li>
+<li><p>Vyšla by stejná matice, kdybychom rovinu zrcadlili podle osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a potom ji posunuli o <span class="math notranslate nohighlight">\(\displaystyle 300\,\mathrm{mm}\)</span> doprava?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-5">
+<p class="admonition-title" id="example-5"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Operace zapisujeme odprava v pořadí, v jakém je provádíme,
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}1&amp;0&amp;300\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}-1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;0&amp;-300\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}=\begin{pmatrix}-1&amp;0&amp;600\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}.\end{split}\]</div>
+
+Bod <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> přejde do bodu <span class="math notranslate nohighlight">\(\displaystyle (600-x,\ y)\)</span>. Kontrola: body na hraně <span class="math notranslate nohighlight">\(\displaystyle x=300\)</span> zůstávají na místě.</p></li>
+<li><p>Střed otvoru bude v bodě <span class="math notranslate nohighlight">\(\displaystyle (600-37,\ 100)=(563,\ 100)\)</span>.</p></li>
+<li><p>Ne. Vyšlo by <span class="math notranslate nohighlight">\(\displaystyle (300-x,\ y)\)</span>, tedy zrcadlení podle přímky <span class="math notranslate nohighlight">\(\displaystyle x=150\)</span>. Pravá bočnice by se překrývala s levou.</p></li>
+</ol>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-6">
+<span id="pr-cv08-matice-derivovani"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 8.10 </span> (Matice derivování)</p>
+<section class="algorithm-content" id="proof-content">
+<p>V této úloze znamená zápis <span class="math notranslate nohighlight">\(\displaystyle (a,b,c)^T\)</span> sloupcový vektor se složkami <span class="math notranslate nohighlight">\(\displaystyle a\)</span>, <span class="math notranslate nohighlight">\(\displaystyle b\)</span>, <span class="math notranslate nohighlight">\(\displaystyle c\)</span>.</p>
+<p>Ukažte, že matice
+<span class="math notranslate nohighlight">\(\displaystyle A=\begin{pmatrix}  0 &amp; 0 &amp; 0 \\  2 &amp; 0 &amp; 0 \\  0 &amp; 1 &amp; 0\end{pmatrix}\)</span> je matice derivování polynomů stupně nejvýše <span class="math notranslate nohighlight">\(\displaystyle 2\)</span>, pokud polynom <span class="math notranslate nohighlight">\(\displaystyle ax^2+bx+c\)</span> ztotožníme s vektorem <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}  a \\ b\\c\end{pmatrix}\)</span>.  Vysvětlete, jak bychom
+interpretovali matici <span class="math notranslate nohighlight">\(\displaystyle A^2\)</span> a <span class="math notranslate nohighlight">\(\displaystyle A^3\)</span> a tyto matice vypočtěte.</p>
+<p><em>Návod: je možné ukázat buď pro obecný polynom <span class="math notranslate nohighlight">\(\displaystyle ax^2+bx+c\)</span>, nebo samostatně pro polynomy  <span class="math notranslate nohighlight">\(\displaystyle x^2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 1\)</span> a poté si všimnout, že ostatní polynomy můžeme dostat lineárními kombinacemi a maticové násobení tyto lineární kombinace nepokazí díky tomu, že je distributivní a komutuje při násobení s konstantou.
+V tomto příkladě mimo jiné vidíme, že mocnina nenulové matice může být nula. To je efekt, který nemá obdobu u násobení reálných čísel.</em></p>
+<div class="proof example dropdown admonition" id="example-7">
+<p class="admonition-title" id="example-7"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Polynom <span class="math notranslate nohighlight">\(\displaystyle x^2\)</span> má derivaci <span class="math notranslate nohighlight">\(\displaystyle 2x\)</span>, tj. v označení pomocí vektorů
+se musí vektor <span class="math notranslate nohighlight">\(\displaystyle (1,0,0)^T\)</span> zobrazit na <span class="math notranslate nohighlight">\(\displaystyle (0,2,0)^T\)</span>. Toto snadno
+ukážeme, že platí, protože se vlastně jedná o první sloupec matice
+<span class="math notranslate nohighlight">\(\displaystyle A\)</span>. Podobně, polynom <span class="math notranslate nohighlight">\(\displaystyle x\)</span> má derivaci <span class="math notranslate nohighlight">\(\displaystyle 1\)</span> a polynom <span class="math notranslate nohighlight">\(\displaystyle 1\)</span> má derivaci
+<span class="math notranslate nohighlight">\(\displaystyle 0\)</span>, tj. v označení pomocí vektorů se musí vektory <span class="math notranslate nohighlight">\(\displaystyle (0,1,0)^T\)</span> a
+<span class="math notranslate nohighlight">\(\displaystyle (0,0,1)^T\)</span> zobrazit na <span class="math notranslate nohighlight">\(\displaystyle (0,0,1)^T\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (0,0,0)^T\)</span>. Opět vidíme snadno,
+že pro naši matici <span class="math notranslate nohighlight">\(\displaystyle A\)</span> platí (dostáváme vlastně druhý a třetí sloupec
+matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span>).</p>
+<p>Protože libovolný polynom druhého stupně dostaneme pomocí lineárních
+kombinací výše uvedených vektorů a protože tyto lineární kombinace
+zůstanou při maticovém násobení zachovány, je při výše definovaném
+zobrazení obrazem libovolného polynomu druhého stupně jeho derivace.</p>
+<p>Pro obecný polynom <span class="math notranslate nohighlight">\(\displaystyle ax^2+bx+c\)</span> s derivací <span class="math notranslate nohighlight">\(\displaystyle 2ax+b\)</span> vidíme, že obrazem
+vektoru <span class="math notranslate nohighlight">\(\displaystyle (a,b,c)^T\)</span> musí být <span class="math notranslate nohighlight">\(\displaystyle (0,2a, b)^T\)</span>, což matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> opět (po
+krátkém výpočtu) splňuje.</p>
+<p>Matice <span class="math notranslate nohighlight">\(\displaystyle A^2\)</span> je druhá derivace a <span class="math notranslate nohighlight">\(\displaystyle A^3\)</span> třetí derivace a mají tvar
+<div class="math notranslate nohighlight">
+\[\begin{split}  A^2=   \begin{pmatrix}  0 &amp; 0 &amp; 0 \\  0 &amp; 0 &amp; 0 \\  2 &amp; 0 &amp; 0\end{pmatrix}, \qquad   A^3=   \begin{pmatrix}  0 &amp; 0 &amp; 0 \\  0 &amp; 0 &amp; 0 \\  0 &amp; 0 &amp; 0\end{pmatrix}.\end{split}\]</div>
+</p>
+</section>
+</div></section>
+</div></section>
+<section id="obraz-skrinky-na-papire">
+<span id="pr-cv08-obraz-skrinky-na-papire"></span><h2><span class="section-number">8.7. </span>Obraz skříňky na papíře<a class="headerlink" href="#obraz-skrinky-na-papire" title="Link to this heading">#</a></h2>
+<p>Kabinetní promítání znázorní prostorové těleso v rovině tak, že šířku a výšku kreslí ve skutečné velikosti a hloubku šikmo pod úhlem <span class="math notranslate nohighlight">\(\displaystyle 45^\circ\)</span> a v poloviční délce. Šířku označíme <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, hloubku <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a výšku <span class="math notranslate nohighlight">\(\displaystyle z\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Kam se v obrázku zobrazí jednotkové vektory ve směru os? Sestavte matici promítání řádu <span class="math notranslate nohighlight">\(\displaystyle 2\times3\)</span>.</p></li>
+<li><p>Skříňka je široká <span class="math notranslate nohighlight">\(\displaystyle 800\)</span>, hluboká <span class="math notranslate nohighlight">\(\displaystyle 400\)</span> a vysoká <span class="math notranslate nohighlight">\(\displaystyle 720\)</span> milimetrů. Kam se zobrazí její horní zadní pravý roh <span class="math notranslate nohighlight">\(\displaystyle (800,400,720)\)</span>?</p></li>
+<li><p>Dá se z obrázku bodu zjistit, kde bod v prostoru leží?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-8">
+<p class="admonition-title" id="example-8"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic">
+<li><p>Šířka <span class="math notranslate nohighlight">\(\displaystyle (1,0,0)\)</span> se zobrazí na <span class="math notranslate nohighlight">\(\displaystyle (1,0)\)</span> a výška <span class="math notranslate nohighlight">\(\displaystyle (0,0,1)\)</span> na <span class="math notranslate nohighlight">\(\displaystyle (0,1)\)</span>. Hloubka <span class="math notranslate nohighlight">\(\displaystyle (0,1,0)\)</span> se zobrazí na vektor délky <span class="math notranslate nohighlight">\(\displaystyle \frac12\)</span> pod úhlem <span class="math notranslate nohighlight">\(\displaystyle 45^\circ\)</span>, tedy na <span class="math notranslate nohighlight">\(\displaystyle \left(\frac12\cos45^\circ,\ \frac12\sin45^\circ\right)\approx(0{,}354;\ 0{,}354)\)</span>. Obrazy jsou sloupci matice
+<div class="math notranslate nohighlight">
+\[\begin{split}M=\begin{pmatrix}1&amp;0{,}354&amp;0\\0&amp;0{,}354&amp;1\end{pmatrix}.\end{split}\]</div>
+</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}M\begin{pmatrix}800\\400\\720\end{pmatrix}\approx\begin{pmatrix}800+141\\141+720\end{pmatrix}=\begin{pmatrix}941\\861\end{pmatrix}\end{split}\]</div>
+</li>
+<li><p>Ne. Na stejné místo papíru se promítne mnoho různých bodů. Například body <span class="math notranslate nohighlight">\(\displaystyle (0{,}354;\,0;\,0{,}354)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (0,1,0)\)</span> mají stejný obraz. Při promítání se jeden rozměr ztrácí.</p></li>
+</ol>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-9">
+<span id="pr-cv08-matice-projekce"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 8.11 </span> (Matice projekce)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Matice <span class="math notranslate nohighlight">\(\displaystyle P=\begin{pmatrix}  \cos^2 \alpha &amp; \cos \alpha \sin \alpha \\  \cos\alpha\sin\alpha &amp; \sin^2 \alpha\end{pmatrix}\)</span> reprezentuje kolmou projekci na přímku, která jde počátkem soustavy souřadnic a svírá s kladnou částí osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> úhel <span class="math notranslate nohighlight">\(\displaystyle \alpha\)</span>. Druhá část úlohy využívá inverzní matici a determinant z přednášky 9.</p>
+<ol class="arabic simple">
+<li><p>Ukažte, že platí <span class="math notranslate nohighlight">\(\displaystyle P^2=P\)</span>.</p></li>
+<li><p>Ukažte, (nemusíte výpočtem, například graficky, nebo využitím
+toho, že každý bod přímky se zobrazí sám na sebe) že dva různé body
+se projekcí mohou zobrazit na stejný bod a proto není naděje na to
+mít inverzní zobrazení. Proto neexistuje inverzní matice.</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-10">
+<p class="admonition-title" id="example-10"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Pro <span class="math notranslate nohighlight">\(\displaystyle C=\cos \alpha\)</span> a <span class="math notranslate nohighlight">\(\displaystyle S=\sin\alpha\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}P^2&amp;=  \begin{pmatrix}    C^2 &amp; CS \\CS &amp; S^2  \end{pmatrix}  \begin{pmatrix}    C^2 &amp; CS \\CS &amp; S^2  \end{pmatrix} = \begin{pmatrix}  C^4+C^2S^2 &amp; C^3S+CS^3 \\C^3S+CS^3 &amp; C^2S^2+S^4\end{pmatrix} \\&amp;= \begin{pmatrix}  C^2(C^2+S^2) &amp; CS(C^2+S^2) \\CS(C^2+S^2) &amp; S^2(C^2+S^2) \end{pmatrix} = \begin{pmatrix}  C^2 &amp; CS \\CS &amp; S^2\end{pmatrix} =P\end{aligned}\end{split}\]</div>
+</p>
+<p>Evidentně jakýkoliv bod mimo přímku projekce a jeho obraz jsou dva různé body, které mají stejný obraz. Proto nemůže existovat inverzní zobrazení.</p>
+<p>Pro determinant platí
+<div class="math notranslate nohighlight">
+\[\begin{split}  |P|=   \begin{vmatrix}      C^2 &amp; CS \\CS &amp; S^2  \end{vmatrix} =C^2S^2-(CS)(CS)=C^2S^2-C^2S^2=0\end{split}\]</div>
+
+a tento výpočet potvrzuje, že neexistuje inverzní matice.</p>
+</section>
+</div></section>
+</div></section>
+<section id="zaoblena-hrana-jako-bezierova-krivka">
+<span id="pr-cv08-zaoblena-hrana-jako-bezierova-krivka"></span><h2><span class="section-number">8.8. </span>Zaoblená hrana jako Bézierova křivka<a class="headerlink" href="#zaoblena-hrana-jako-bezierova-krivka" title="Link to this heading">#</a></h2>
+<p>Profil hrany stolové desky tvoří Bézierova křivka s řídicími body <span class="math notranslate nohighlight">\(\displaystyle P_0=(0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle P_1=(0,40)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle P_2=(40,40)\)</span> v milimetrech.</p>
+<ol class="arabic simple">
+<li><p>Najděte předpis křivky a její bod pro <span class="math notranslate nohighlight">\(\displaystyle t=\frac12\)</span>.</p></li>
+<li><p>Určete směry tečen na koncích. Naváže na křivku bez zlomu vodorovná horní plocha desky a svislá boční plocha?</p></li>
+<li><p>Je křivka čtvrtkružnicí se středem <span class="math notranslate nohighlight">\(\displaystyle (40,0)\)</span> a poloměrem <span class="math notranslate nohighlight">\(\displaystyle 40\,\mathrm{mm}\)</span>?</p></li>
+<li><p>Deska je široká <span class="math notranslate nohighlight">\(\displaystyle 600\,\mathrm{mm}\)</span> a protější hrana má stejný profil. Jaké má řídicí body?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-11">
+<p class="admonition-title" id="example-11"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Z definice <span class="math notranslate nohighlight">\(\displaystyle P(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[x(t)=40t^2,\qquad y(t)=80t(1-t)+40t^2=80t-40t^2.\]</div>
+
+Pro <span class="math notranslate nohighlight">\(\displaystyle t=\frac12\)</span> je to bod <span class="math notranslate nohighlight">\(\displaystyle (10,30)\)</span>.</p></li>
+<li><p>Derivace je <span class="math notranslate nohighlight">\(\displaystyle P'(t)=(80t,\ 80-80t)\)</span>. Na začátku má směr <span class="math notranslate nohighlight">\(\displaystyle (0,80)\)</span>, tedy svislý, na konci <span class="math notranslate nohighlight">\(\displaystyle (80,0)\)</span>, tedy vodorovný. Obě plochy navazují bez zlomu.</p></li>
+<li><p>Není. Bod <span class="math notranslate nohighlight">\(\displaystyle (10,30)\)</span> má od středu <span class="math notranslate nohighlight">\(\displaystyle (40,0)\)</span> vzdálenost <span class="math notranslate nohighlight">\(\displaystyle \sqrt{30^2+30^2}\approx 42{,}4\,\mathrm{mm}\)</span>, ne <span class="math notranslate nohighlight">\(\displaystyle 40\,\mathrm{mm}\)</span>. Rozdíl je malý, ale kružnici touto křivkou přesně zapsat nejde.</p></li>
+<li><p>Zrcadlíme podle přímky <span class="math notranslate nohighlight">\(\displaystyle x=300\)</span>, bod <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> přejde do <span class="math notranslate nohighlight">\(\displaystyle (600-x,\ y)\)</span>. Stačí zobrazit řídicí body, vyjde <span class="math notranslate nohighlight">\(\displaystyle (600,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (600,40)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (560,40)\)</span>.</p></li>
+</ol>
+</section>
+</div></section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cviceni07.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Diferenciální rovnice</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cviceni09.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">9. </span>Determinanty, inverze, vlastní čísla a směry</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nasobeni-matic">8.1. Násobení matic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#co-dela-matice-s-dilcem">8.2. Co dělá matice s dílcem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timmyho-transformace">8.3. Timmyho transformace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-rotace">8.4. Matice rotace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-posunuti">8.5. Matice posunutí</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prava-a-leva-bocnice">8.6. Pravá a levá bočnice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obraz-skrinky-na-papire">8.7. Obraz skříňky na papíře</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zaoblena-hrana-jako-bezierova-krivka">8.8. Zaoblená hrana jako Bézierova křivka</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

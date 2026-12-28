@@ -1,0 +1,1380 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>8. Vektory a matice: tvar v CAD &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'matice/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="9. Determinant, inverze a vlastní směry" href="../inverzni_matice/index.html" />
+    <link rel="prev" title="7. Diferenciální rovnice" href="../ode/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Vektory a matice: tvar v CAD</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vektory">8.1. Vektory</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vektory-v-rovine-a-v-prostoru">8.1.1. Vektory v rovině a v prostoru</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearni-kombinace">8.1.2. Lineární kombinace</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-a-jejich-soucin">8.2. Matice a jejich součin</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#neutralni-prvek-maticoveho-soucinu">8.2.1. Neutrální prvek maticového součinu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-rovnic-jako-maticovy-soucin">8.2.2. Soustava rovnic jako maticový součin</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maticovy-soucin-a-fyzikalni-zakony">8.2.3. Maticový součin a fyzikální zákony</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-jako-transformace-tvaru">8.3. Matice jako transformace tvaru</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otoceni-o-libovolny-uhel">8.3.1. Otočení o libovolný úhel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skladani-transformaci">8.3.2. Skládání transformací</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posunuti-a-homogenni-souradnice">8.4. Posunutí a homogenní souřadnice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bezierova-krivka">8.5. Bézierova křivka</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tecna-a-hladke-napojeni">8.5.1. Tečna a hladké napojení</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-se-krivky-a-matice-tak-dobre-snaseji">8.5.2. Proč se křivky a matice tak dobře snášejí</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">8.6. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">8.6.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">8.6.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="vektory-a-matice-tvar-v-cad">
+<h1><span class="section-number">8. </span>Vektory a matice: tvar v CAD<a class="headerlink" href="#vektory-a-matice-tvar-v-cad" title="Link to this heading">#</a></h1>
+<div class="admonition-o-cem-je-tato-prednaska admonition">
+<p class="admonition-title">O čem je tato přednáška</p>
+<p><strong>Otázka z praxe.</strong> V programu otočíte dílec o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> a posunete ho na místo v sestavě. Kolega provede tytéž dva kroky v opačném pořadí a dílec skončí jinde. Jak program tyto operace počítá a proč na pořadí záleží?</p>
+<p>Po této přednášce budete umět</p>
+<ul class="simple">
+<li><p>počítat s vektory a násobit matice,</p></li>
+<li><p>zapsat soustavu rovnic i fyzikální zákon pomocí maticového součinu,</p></li>
+<li><p>přečíst z matice, co udělá s tvarem, a napsat matici pro změnu měřítka, zrcadlení a otočení,</p></li>
+<li><p>složit několik transformací do jediné matice, včetně posunutí,</p></li>
+<li><p>sestavit jednoduchou Bézierovu křivku a navázat dvě křivky bez zlomu.</p></li>
+</ul>
+</div>
+<div class="Ylink">  <a href="https://youtu.be/cPrmTKdk3yk">Minivideo</a> </div>
+<p>Vektory a matice neslouží jen ke kreslení. V této přednášce a v přednáškách, které na ni navazují, je využijeme ještě ke dvěma věcem.</p>
+<ul class="simple">
+<li><p>Naučíme se efektivně pracovat s libovolně velkými soustavami rovnic.</p></li>
+<li><p>Naučíme se zobrazovat vektory na vektory, které nemusí mířit stejným směrem. To vede k novému typu fyzikálních veličin, k tenzorům.</p></li>
+</ul>
+<div class="proof algorithm dropdown admonition" id="algorithm-0">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 8.1 </span> (K čemu ještě slouží lineární algebra)</p>
+<section class="algorithm-content" id="proof-content">
+<blockquote>
+<div><p><strong>Motivace (podrobněji).</strong></p>
+<ul class="simple">
+<li><p>V předchozích přednáškách jsme se seznámili s derivacemi, s nástroji umožňujícími převést fyzikální představu o procesech v materiálu do kvantitativní podoby, kdy dokážeme studované jevy kvantifikovat. V praxi však je analytické řešení těchto fyzikálních modelů realizovatelné pouze v nejjednodušších případech. Pro netriviální příklady používáme numerický přístup, který je v mnoha případech nakonec redukován na řešení soustavy rovnic. Tyto soustavy mají typicky obrovské množství rovnic a neznámých (i v jednoduchých aplikacích řádově desetitisíce nebo statisíce rovnic) a proto je nutné mít k dispozici nástroje, umožňující práci s takto obrovskými soustavami rovnic. V této přednášce si představíme nové objekty, matice, se kterými je libovolně velkou soustavu rovnic možno zapsat jako jeden součin tvaru <div class="math notranslate nohighlight">
+\[AX=B.\]</div>
+</p></li>
+<li><p>V přednášce o vektorových polích naformulujeme rovnici vedení tepla jako rovnici, popisující fyzikální podstatu přenosu tepla v materiálu. Tento popis je ve vícerozměrných úlohách nutno zobecnit na dvourozměrný nebo trojrozměrný případ. Potom však u materiálu, který má v různých směrech různé vlastnosti, dochází k tomu, že odezva nemá stejný směr jako podnět. Například u vedení tepla je tok tepla dán směrem poklesu teploty jenom částečně. Vlivem vysoké vodivosti v podélném směru ve srovnání s příčným směrem však je tok tepla odkloněný částečně do podélného směru. Pro popis takového procesu tedy potřebujeme zobrazení, které dokáže změnit nejenom délku, ale i směr vektoru. Toto zobrazení je možné realizovat pomocí matic.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</div><section id="vektory">
+<h2><span class="section-number">8.1. </span>Vektory<a class="headerlink" href="#vektory" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/iK6KMeYeTcM">Minivideo</a> </div>
+<p>Výkres v počítači je seznam bodů a pravidel, jak je spojit. Bod v rovině zapisujeme dvojicí čísel, bod v prostoru trojicí.</p>
+<p>Vektorem rozumíme uspořádanou <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tici objektů, pro které má smysl
+operace sčítání a násobení číslem. Počet komponent v této <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tici se
+nazývá dimenze vektoru. Tyto komponenty jsou zpravidla čísla nebo
+skalární funkce. Aby se s vektory dalo rozumně pracovat, musí tvořit
+vhodnou strukturu. Například operace musí mít neutrální prvek a
+každý vektor musí mít opačný prvek.</p>
+<div class="proof definition admonition" id="definition-1">
+<p class="admonition-title" id="definition-1"><span class="caption-number">Definice </span> (Vektory, vektorový prostor)</p>
+<section class="definition-content" id="proof-content">
+<p>Množinu <span class="math notranslate nohighlight">\(\displaystyle V\)</span> uspořádaných <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tic  <span class="math notranslate nohighlight">\(\displaystyle (a_1, a_2,\dots, a_n)\)</span> s operacemi sčítání a násobení reálným číslem
+definovanými
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{gathered}  (a_1, a_2,\dots, a_n)+(b_1, b_2,\dots, b_n)=(a_1+b_1, a_2+b_2,\dots, a_n+b_n)\\    c\cdot (a_1, a_2,\dots, a_n)=(c\cdot a_1, c\cdot a_2,\dots,c\cdot a_n)  \end{gathered}\end{split}\]</div>
+
+pro všechna <span class="math notranslate nohighlight">\(\displaystyle c\in\mathbb R\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (a_1, a_2,\dots, a_n),(b_1, b_2,\dots, b_n)\in V\)</span> nazýváme <em>vektorovým
+prostorem</em>. Prvky tohoto prostoru nazýváme <em>vektory</em>. Prvky <span class="math notranslate nohighlight">\(\displaystyle a_1, \dots, a_n\)</span> nazýváme <em>složky vektoru</em> <span class="math notranslate nohighlight">\(\displaystyle (a_1,a_2,\dots, a_n)\)</span>. Číslo
+<span class="math notranslate nohighlight">\(\displaystyle n\)</span> nazýváme <em>dimenze prostoru <span class="math notranslate nohighlight">\(\displaystyle V\)</span></em>.</p>
+</section>
+</div><p>Vektorový prostor, jehož prvky jsou uspořádané <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tice reálných čísel označujeme <span class="math notranslate nohighlight">\(\displaystyle \mathbb R^n\)</span>.</p>
+<p>Často pracujeme se sloupcovými vektory. Zápis je potom přehlednější. <div class="math notranslate nohighlight">
+\[\begin{pmatrix}   1\cr-2\cr1 \end{pmatrix} + 3 \begin{pmatrix}   -1\cr5\cr2 \end{pmatrix} = \begin{pmatrix}   1-3\cr-2+15\cr1+6 \end{pmatrix} = \begin{pmatrix}   -2\cr13\cr7 \end{pmatrix}\]</div>
+</p>
+<p>Neutrálním prvkem vzhledem ke sčítání vektorů je <em>nulový vektor</em> <span class="math notranslate nohighlight">\(\displaystyle \vec o\)</span>, jehož
+všechny komponenty jsou nulové. Vektor, ke kterému přičteme nulový
+vektor, se nezmění.
+<div class="math notranslate nohighlight">
+\[\vec u +\vec o=\vec u\]</div>
+</p>
+<section id="vektory-v-rovine-a-v-prostoru">
+<h3><span class="section-number">8.1.1. </span>Vektory v rovině a v prostoru<a class="headerlink" href="#vektory-v-rovine-a-v-prostoru" title="Link to this heading">#</a></h3>
+<div class='obtekat'>
+<figure class="align-default" id="id1">
+<img alt="../_images/vektor.png" src="../_images/vektor.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.1 </span><span class="caption-text">Modrý vektor je součtem ostatních tří vektorů. U černého vektoru je pravoúhlý trojúhelník pro výpočet délky pomocí Pythagorovy věty. Zdroj: Wikipedie.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<p>Dvourozměrné vektory s komponentami danými reálnými čísly můžeme
+reprezentovat graficky pomocí orientovaných úseček. Ve zvolené
+soustavě souřadnic a při zvoleném výchozím bodu vektor znázorníme
+takovou orientovanou úsečkou, že komponenty vektoru označují změnu
+polohy v jednotlivých směrech. Sčítání vektorů
+odpovídá posunutí počátečního bodu druhého vektoru do koncového bodu
+prvního vektoru a nahrazení dvou částečných posunutí jedním
+celkovým. Je přirozené zavést délku vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec u= \begin{pmatrix}   u_1\\u_2 \end{pmatrix}\)</span> pomocí Pythagorovy věty vzorcem <span class="math notranslate nohighlight">\(\displaystyle |\vec u|=\sqrt{u_1^2+u_2^2}\)</span>. Násobení vektoru kladným číslem odpovídá
+změně délky vektoru. Násobení záporným číslem odpovídá změně délky a
+otočení směru.</p>
+</section>
+<section id="linearni-kombinace">
+<h3><span class="section-number">8.1.2. </span>Lineární kombinace<a class="headerlink" href="#linearni-kombinace" title="Link to this heading">#</a></h3>
+<p>Ze zadaných vektorů vytváříme další tak, že je vynásobíme čísly a výsledky sečteme.</p>
+<div class="proof definition admonition" id="definition-2">
+<p class="admonition-title" id="definition-2"><span class="caption-number">Definice </span> (Lineární kombinace)</p>
+<section class="definition-content" id="proof-content">
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle \vec u_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec u_2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \dots\)</span> <span class="math notranslate nohighlight">\(\displaystyle \vec u_k\)</span> je
+konečná posloupnost vektorů z vektorového prostoru <span class="math notranslate nohighlight">\(\displaystyle V\)</span>. Vektor
+<span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span>, pro který platí
+<div class="math notranslate nohighlight">
+\[
+  \vec u=t_1\vec u_1+t_2\vec u_2+\cdots +t_k \vec u_k,
+\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle t_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle t_2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \dots\)</span>, <span class="math notranslate nohighlight">\(\displaystyle t_k\)</span> jsou nějaká reálná čísla, se nazývá
+<em>lineární kombinace</em> vektorů <span class="math notranslate nohighlight">\(\displaystyle \vec u_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec u_2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \dots\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec u_k\)</span>.
+Čísla <span class="math notranslate nohighlight">\(\displaystyle t_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle t_2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \dots\)</span>, <span class="math notranslate nohighlight">\(\displaystyle t_k\)</span> nazýváme <em>koeficienty lineární kombinace</em>.</p>
+</section>
+</div><p><strong>Příklad (souřadnice).</strong> Každý vektor v rovině je lineární kombinací jednotkových vektorů <span class="math notranslate nohighlight">\(\displaystyle \vec e_1=(1,0)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \vec e_2=(0,1)\)</span> ve směru os. Například
+<div class="math notranslate nohighlight">
+\[(4,3)=4\,(1,0)+3\,(0,1)=4\vec e_1+3\vec e_2.\]</div>
+
+Souřadnice jsou tedy koeficienty lineární kombinace.</p>
+<p><strong>Příklad (bod na úsečce).</strong> Pro body <span class="math notranslate nohighlight">\(\displaystyle P_0\)</span>, <span class="math notranslate nohighlight">\(\displaystyle P_1\)</span> a číslo <span class="math notranslate nohighlight">\(\displaystyle t\)</span> od <span class="math notranslate nohighlight">\(\displaystyle 0\)</span> do <span class="math notranslate nohighlight">\(\displaystyle 1\)</span> leží bod <span class="math notranslate nohighlight">\(\displaystyle (1-t)P_0+tP_1\)</span> na úsečce mezi nimi. Pro <span class="math notranslate nohighlight">\(\displaystyle t=0\)</span> je to <span class="math notranslate nohighlight">\(\displaystyle P_0\)</span>, pro <span class="math notranslate nohighlight">\(\displaystyle t=1\)</span> je to <span class="math notranslate nohighlight">\(\displaystyle P_1\)</span> a pro <span class="math notranslate nohighlight">\(\displaystyle t=\frac12\)</span> střed. Ve třetí části přednášky takto z několika bodů vytvoříme křivku.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-3">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 8.2 </span> (Lineární závislost a nezávislost, báze)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Lineární závislost a nezávislost vektorů</strong></p>
+<p>V <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-rozměrném prostoru existuje <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tice vektorů, pomocí
+nichž můžeme dostat libovolný vektor jako lineární kombinaci. Taková
+<span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tice se nazývá <em>báze</em>. Dá se ukázat, že bází je nekonečně mnoho a
+pro zadanou bázi a vektor je vyjádření vektoru pomocí bázových
+vektorů jednoznačné až na pořadí. Nejjednodušší báze je tvořena
+jednotkovými vektory, které mají všechny komponenty kromě jedné
+nulové. Například pro bázové vektory <span class="math notranslate nohighlight">\(\displaystyle \vec e_1=(1,0)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \vec e_2=(0,1)\)</span>
+dvourozměrného vektorového prostoru a pro vektor <span class="math notranslate nohighlight">\(\displaystyle \vec v=(4,3)\)</span> platí
+<div class="math notranslate nohighlight">
+\[\vec v=(4,3)=(4,0)+(0,3) = 4 (1,0) +3 (0,1) = 4\vec e_1+3 \vec e_2.\]</div>
+
+Koeficienty lineární kombinace se nazývají souřadnice. Například
+souřadnice vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec v=(4,3)\)</span> v uvažované bázi jsou
+<span class="math notranslate nohighlight">\(\displaystyle \begin{bmatrix} 4\\3 \end{bmatrix}_{e_1,e_2}\)</span>. Pro bázové vektory <span class="math notranslate nohighlight">\(\displaystyle \vec \varepsilon_1=(2,1)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \vec
+\varepsilon_2=(0,1)\)</span> platí
+<div class="math notranslate nohighlight">
+\[\vec v=(4,3)=2(2,1)+1(0,1)=2\vec \varepsilon_1+\vec \varepsilon_2\]</div>
+
+a souřadnice vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec v=(4,3)\)</span> v nové bázi jsou <span class="math notranslate nohighlight">\(\displaystyle \begin{bmatrix} 2\\1 \end{bmatrix} _{\varepsilon_1,\varepsilon_2}\)</span>. Tady vidíme
+výhodu „pěkné volby“ bázových vektorů v prvním případě. Tam jsou souřadnicemi přímo komponenty vektoru.</p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id2">
+<img alt="../_images/baze.png" src="../_images/baze.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.2 </span><span class="caption-text">Stejný modrý vektor vyjádřený ve dvou různých bázích ve 3D, v červené a fialové bázi. Bázové vektory volíme zpravidla jednotkové délky, na obrázku už jsou vynásobeny vhodnými konstantami tak, abychom jako lineární kombinaci obdrželi požadovaný vektor. Zdroj: Wikipedia.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>Aby použití souřadnic mělo smysl, musí existovat jediná možnost jak daný vektor vyjádřit pomocí lineární kombinace zadaných bázových vektorů. Tato úloha se dá redukovat na úlohu, zda taková jednoznačnost existuje u nulového vektoru. Tím je motivována následující úvaha a z ní vyplývající definice.</p>
+<p>Výsledkem triviální lineární kombinace, tj. lineární kombinace s
+nulovými koeficienty, je nulový vektor.  Pro některé vektory můžeme
+nulový vektor dostat i jako jinou lineární kombinaci, než je ta
+triviální. Ukazuje se, že je důležité identifikovat tyto případy a pro
+rozlišení toho, zda se nulový vektor dá nebo nedá vyjádřit jako
+netriviální lineární kombinace zavedeme nové pojmy, lineární závislost
+a nezávislost.</p>
+<div class="proof definition admonition" id="definition-4">
+<p class="admonition-title" id="definition-4"><span class="caption-number">Definice </span> (Lineární závislost a nezávislost)</p>
+<section class="definition-content" id="proof-content">
+<p>Řekneme, že vektory <span class="math notranslate nohighlight">\(\displaystyle \vec u_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec u_2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \dots\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec u_k\)</span> jsou
+<em>lineárně závislé</em>, jestliže existuje alespoň jedna
+netriviální lineární kombinace těchto vektorů, jejímž
+výsledkem je nulový vektor <span class="math notranslate nohighlight">\(\displaystyle \vec o\)</span>, tj. existují-li reálná čísla <span class="math notranslate nohighlight">\(\displaystyle t_1\)</span>,
+<span class="math notranslate nohighlight">\(\displaystyle t_2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \dots\)</span>, <span class="math notranslate nohighlight">\(\displaystyle t_k\)</span>, z nichž alespoň jedno je různé od nuly, taková,
+že platí
+<div class="math notranslate nohighlight">
+\[
+    \vec o=t_1\vec u_1+t_2\vec u_2+\cdots +t_k \vec u_k.
+\]</div>
+
+V opačném případě říkáme, že vektory jsou <em>lineárně nezávislé</em>.</p>
+</section>
+</div><p>Platí následující.</p>
+<ul class="simple">
+<li><p>Vektory, které tvoří bázi, jsou lineárně nezávislé.</p></li>
+<li><p>Je-li vektorů větší počet, než je dimenze prostoru, jsou tyto vektory lineárně závislé.</p></li>
+<li><p>Je-li v posloupnosti vektorů některý vektor násobkem jiného vektoru nebo lineární kombinací ostatních vektorů, jedná se o lineárně závislou posloupnost vektorů.</p></li>
+</ul>
+<p>Ve výše uvedených případech poznáme lineární závislost snadno. Mimo
+tyto případy je to snadné pouze pro dvojici vektorů, které jsou
+lineárně závislé právě tehdy když je jeden vektor násobkem druhého. V
+tom případě říkáme, že vektory mají stejný směr. V ostatních případech
+se lineární závislost a nezávislost naučíme posuzovat později při
+výpočtu hodnosti.</p>
+</section>
+</div></section>
+</section>
+<section id="matice-a-jejich-soucin">
+<h2><span class="section-number">8.2. </span>Matice a jejich součin<a class="headerlink" href="#matice-a-jejich-soucin" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/DY044M_RbVs">Minivideo</a> </div>
+<div class="proof definition admonition" id="definition-5">
+<p class="admonition-title" id="definition-5"><span class="caption-number">Definice </span> (Matice)</p>
+<section class="definition-content" id="proof-content">
+<p><em>Maticí řádu <span class="math notranslate nohighlight">\(\displaystyle m\times n\)</span></em>  rozumíme schéma <div class="math notranslate nohighlight">
+\[\begin{split} A= \begin{pmatrix} a_{11}&amp; a_{12}&amp; a_{13}&amp; \cdots{}&amp; a_{1n}\\a_{21}&amp; a_{22}&amp; a_{23}&amp; \cdots{}&amp; a_{2n}\\\vdots{}&amp; \vdots{}&amp; {}&amp; \ddots{}&amp; \vdots{}\\a_{m1}&amp; a_{m2}&amp; \cdots{}&amp; \cdots{}&amp; a_{mn} \end{pmatrix}\end{split}\]</div>
+kde <span class="math notranslate nohighlight">\(\displaystyle a_{ij}\)</span> pro <span class="math notranslate nohighlight">\(\displaystyle i=1..m\)</span> a <span class="math notranslate nohighlight">\(\displaystyle j=1..n\)</span> jsou reálná čísla nebo funkce. Množinu všech matic řádu <span class="math notranslate nohighlight">\(\displaystyle m\times n\)</span>, jejichž prvky jsou reálná čísla, označujeme symbolem <span class="math notranslate nohighlight">\(\displaystyle \mathbb R^{m\times n}\)</span>. Zkráceně zapisujeme též <span class="math notranslate nohighlight">\(\displaystyle {A=(a_{ij})}\)</span>.</p>
+<p>Je-li <span class="math notranslate nohighlight">\(\displaystyle m=n\)</span> nazývá se matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> <em>čtvercová  matice</em>, jinak <em>obdélníková matice</em>. Je-li <span class="math notranslate nohighlight">\(\displaystyle A\)</span> čtvercová matice, nazýváme prvky tvaru <span class="math notranslate nohighlight">\(\displaystyle a_{ii}\)</span>, tj. prvky, jejichž řádkový a sloupcový index jsou stejné, <em>prvky hlavní diagonály</em>.</p>
+</section>
+</div><p>Pro matice definujeme <em>sčítání</em> a <em>násobení číslem</em> stejně jako u vektorů,
+tj. po složkách. Má potom smysl mluvit o lineární kombinaci matic. Tyto operace přirozeně
+přebírají všechny důležité vlastnosti operace sčítání, jako jsou
+asociativita, komutativita, existence neutrálního prvku nebo existence
+opačného prvku.</p>
+<p>V této fázi je vlastně jedno, jestli prvky jsou uspořádány jako
+řádkový nebo sloupcový vektor nebo jako matice. Odlišení matic a
+vektorů provedeme zavedením maticového součinu.</p>
+<div class="proof definition admonition" id="definition-6">
+<p class="admonition-title" id="definition-6"><span class="caption-number">Definice </span> (Součin matic)</p>
+<section class="definition-content" id="proof-content">
+<p>Buďte <span class="math notranslate nohighlight">\(\displaystyle A=(a_{ij})\)</span> matice řádu <span class="math notranslate nohighlight">\(\displaystyle m\times n\)</span> a <span class="math notranslate nohighlight">\(\displaystyle B=(b_{ij})\)</span> matice
+řádu <span class="math notranslate nohighlight">\(\displaystyle n\times p\)</span>. <em>Součinem matic</em> <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a <span class="math notranslate nohighlight">\(\displaystyle B\)</span>
+(v tomto pořadí) rozumíme matici <span class="math notranslate nohighlight">\(\displaystyle G=(g_{ij})\)</span> řádu <span class="math notranslate nohighlight">\(\displaystyle m\times p\)</span>,
+kde
+<div class="math notranslate nohighlight">
+\[
+    g_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots +a_{in}b_{nj}
+\]</div>
+
+pro všechna
+<span class="math notranslate nohighlight">\(\displaystyle i=1..m\)</span>, <span class="math notranslate nohighlight">\(\displaystyle j=1..p\)</span>. Zapisujeme <div class="math notranslate nohighlight">
+\[{G=AB}\]</div>
+ (v tomto pořadí).</p>
+<p>Slovy: v <span class="math notranslate nohighlight">\(\displaystyle j\)</span>-tém sloupci matice <span class="math notranslate nohighlight">\(\displaystyle AB\)</span> je lineární kombinace sloupců matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span>, přičemž koeficienty této lineární kombinace jsou prvky z <span class="math notranslate nohighlight">\(\displaystyle j\)</span>-tého sloupce matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span>.</p>
+</section>
+</div><p>Na maticový součin můžeme pohlížet i pomocí pojmů  známých z analytické geometrie. Prvky v součinu matic jsou skalárními součiny řádků první matice se sloupci druhé matice.</p>
+<p>Maticový součin</p>
+<ul class="simple">
+<li><p>je asociativní <div class="math notranslate nohighlight">
+\[(AB)C=A(BC)=ABC,\]</div>
+</p></li>
+<li><p>je distributivní vzhledem ke sčítání <div class="math notranslate nohighlight">
+\[A(B+C)=AB+AC\qquad \text {a}\qquad (B+C)A=BA+CA,\]</div>
+</p></li>
+<li><p>není však komutativní (<span class="math notranslate nohighlight">\(\displaystyle AB\)</span> je obecně různé od <span class="math notranslate nohighlight">\(\displaystyle BA\)</span>, proto v předchozím máme roznásobování závorky zleva i zprava),</p></li>
+<li><p>ale při násobení skalárem komutativní je:
+<div class="math notranslate nohighlight">
+\[A(\lambda B)=\lambda (AB),\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span> je reálné číslo a <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a <span class="math notranslate nohighlight">\(\displaystyle B\)</span> jsou matice.</p></li>
+</ul>
+<p>Můžeme tedy měnit uzávorkování, můžeme
+roznásobovat závorky, nesmíme však měnit pořadí matic při násobení.</p>
+<p><strong>Příklad (matice krát vektor).</strong> Prvek výsledku je součet součinů řádku matice s vektorem,
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}\begin{pmatrix}4\\5\end{pmatrix}=\begin{pmatrix}2\cdot4+1\cdot5\\0\cdot4+3\cdot5\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.\end{split}\]</div>
+
+Stejný výsledek dostaneme jako lineární kombinaci sloupců,
+<div class="math notranslate nohighlight">
+\[\begin{split}4\begin{pmatrix}2\\0\end{pmatrix}+5\begin{pmatrix}1\\3\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.\end{split}\]</div>
+</p>
+<p><strong>Příklad (na pořadí záleží).</strong>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}=\begin{pmatrix}1&amp;2\\3&amp;0\end{pmatrix},\qquad\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}=\begin{pmatrix}0&amp;3\\2&amp;1\end{pmatrix}.\end{split}\]</div>
+</p>
+<section id="neutralni-prvek-maticoveho-soucinu">
+<h3><span class="section-number">8.2.1. </span>Neutrální prvek maticového součinu<a class="headerlink" href="#neutralni-prvek-maticoveho-soucinu" title="Link to this heading">#</a></h3>
+<p>U každé operace nás zajímá neutrální prvek, což je prvek, který se v dané operaci nijak neprojeví. Třeba u sčítání čísel je neutrálním prvkem nula, při násobení čísel je neutrálním prvkem jednička. Pokud nějaký prvek potřebujeme zapsat ve tvaru součinu, zapíšeme ho jako součin sebe sama s jedničkou. To využijeme například při vytýkání ve kterém u vytýkaného prvku nefiguruje v některém členu druhý součinitel, jako třeba ve výpočtu <div class="math notranslate nohighlight">
+\[3x^2+x=3x \cdot x + 1\cdot x = (3x+1)\cdot x.\]</div>
+ Podobný neutrální prvek existuje i u násobení matic a trik podobný výše uvedenému využijeme později, až budeme mluvit o vlastních vektorech matice.</p>
+<p>Neutrálním prvkem při násobení matic čtvercových  je čtvercová
+matice, která má jedničky v hlavní diagonále a nuly mimo tuto
+diagonálu. Tato matice se nazývá <em>jednotková matice</em> a označuje
+<span class="math notranslate nohighlight">\(\displaystyle I\)</span>. Mají-li čtvercové matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a <span class="math notranslate nohighlight">\(\displaystyle I\)</span> stejný počet řádků a sloupců,
+platí <div class="math notranslate nohighlight">
+\[AI=IA=A.\]</div>
+ Například
+<div class="math notranslate nohighlight">
+\[\begin{split}I=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\qquad I=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}.\end{split}\]</div>
+</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-7">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 8.3 </span> (Matice <span class="math notranslate nohighlight">\(\displaystyle 3\times3\)</span> a neutrální prvek podrobněji)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Například pro matice <span class="math notranslate nohighlight">\(\displaystyle 3\times 3\)</span> je jednotková matice <div class="math notranslate nohighlight">
+\[\begin{split} I= \begin{pmatrix} 1&amp;0&amp;0\\ 0&amp;1&amp;0\\ 0&amp;0&amp;1 \end{pmatrix} .\end{split}\]</div>
+ Je-li <span class="math notranslate nohighlight">\(\displaystyle A\)</span>
+matice <span class="math notranslate nohighlight">\(\displaystyle 3\times 3\)</span>, kterou násobíme zprava maticí <span class="math notranslate nohighlight">\(\displaystyle I\)</span>, výsledná matice
+<span class="math notranslate nohighlight">\(\displaystyle AI\)</span> bude mít tři sloupce (matice <span class="math notranslate nohighlight">\(\displaystyle I\)</span> má tři sloupce), v prvním
+sloupci bude první sloupec matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> (lineární kombinace sloupců
+matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> s koeficientem 1 pro první sloupec a koeficienty 0 pro
+všechny další sloupce) atd. Jako výsledek součinu dostaneme přirozeně
+matici <span class="math notranslate nohighlight">\(\displaystyle A\)</span>. Že stejný výsledek dostaneme i pro opačné pořadí v součinu
+je možné pro nějaký konkrétní případ ověřit přímo a že toto funguje
+obecně se nejsnáze ukáže, až si představíme operaci transponování
+matice a její vztah k maticovému součinu.</p>
+</section>
+</div></section>
+<section id="soustava-rovnic-jako-maticovy-soucin">
+<h3><span class="section-number">8.2.2. </span>Soustava rovnic jako maticový součin<a class="headerlink" href="#soustava-rovnic-jako-maticovy-soucin" title="Link to this heading">#</a></h3>
+<p>Pomocí matic je libovolně velkou soustavu rovnic možno zapsat jako jeden součin tvaru <div class="math notranslate nohighlight">
+\[AX=B,\]</div>
+ kde v matici <span class="math notranslate nohighlight">\(\displaystyle A\)</span> jsou koeficienty u neznámých, ve sloupci <span class="math notranslate nohighlight">\(\displaystyle X\)</span> neznámé a ve sloupci <span class="math notranslate nohighlight">\(\displaystyle B\)</span> pravé strany. Například
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}2x_1+x_2&amp;=13\\3x_2&amp;=15\end{aligned}\qquad\text{zapíšeme jako}\qquad\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}13\\15\end{pmatrix}.\end{split}\]</div>
+
+Pokud neznámá v některé rovnici chybí, je na jejím místě v matici nula. Řešit soustavu znamená najít vektor, který matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> zobrazí na zadanou pravou stranu. Z příkladu výše víme, že zde je to vektor se složkami <span class="math notranslate nohighlight">\(\displaystyle 4\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 5\)</span>.</p>
+</section>
+<section id="maticovy-soucin-a-fyzikalni-zakony">
+<h3><span class="section-number">8.2.3. </span>Maticový součin a fyzikální zákony<a class="headerlink" href="#maticovy-soucin-a-fyzikalni-zakony" title="Link to this heading">#</a></h3>
+<p>Nejdůležitější aplikací maticového součinu je to, že pomocí maticového součinu je  možné vyjádřit zobrazení, kde na vstupu i na výstupu jsou vektorové veličiny. To umožní rozšířit fyzikální zákony na anizotropní látky (různé vlastnosti v různých směrech, například dřevo nebo obecně látky vykazující uspořádanou strukturu). Kromě fyzikálních veličin, které mají číselnou hodnotu (skaláry) nebo číselnou hodnotu a směr (vektory) tak získáváme další fyzikální veličiny, tenzory. Více v přednášce o anizotropii.</p>
+<p>Je-li druhá matice v součinu sloupcový vektor <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span>, je výsledkem maticového součinu matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a tohoto vektoru opět sloupcový vektor <span class="math notranslate nohighlight">\(\displaystyle A\vec u\)</span>. Matici je tedy možné chápat jako zobrazení, kdy vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span> je přiřazen vektor <span class="math notranslate nohighlight">\(\displaystyle \vec v\)</span> vztahem <div class="math notranslate nohighlight">
+\[\vec v = A\vec u.\]</div>
+ Tento vztah je možné chápat jako přímé rozšíření vztahu pro přímou úměrnost mezi veličinami. Zobecnění je v tom, že obě veličiny mezi nimiž je vztah úměrnosti jsou vektorovými veličinami a konstanta úměrnosti je matice. Ve fyzice tato matice mívá ještě některé speciální vlastnosti související například s tím, že fyzikální zákony nezávisí na volbě souřadné soustavy a proto se takové matice nazývají <strong>tenzory</strong> (přesněji tenzory druhého řádu). Používáme je pro popis zobrazení mezi vektory, které nezachovává směr vektoru. Například studium transportních dějů v anizotropních materiálech (tj. například vedení tepla ve dřevě nebo difuze ve dřevě).</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-8">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 8.4 </span> (Lineární kombinace v numerických výpočtech)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Příklad.</strong> Lichoběžníkové pravidlo   <div class="math notranslate nohighlight">
+\[
+    \int_a^bf(x)\,\mathrm dx\approx \frac h2\Bigl(
+    {y_0}+2y_1+2y_2+\cdots+2y_{n-1}+{y_n}\Bigr).
+  \]</div>
+<br />
+ukazuje, že určitý integrál je možno aproximovat lineární kombinací
+funkčních hodnot na pravidelné mřížce rozdělující obor integrace. Koeficienty lineární kombinace jsou dvojky s výjimkou prvního  a posledního koeficientu, které jsou jednotkové. Existují i další aproximační vzorce, které používají jiné koeficienty a jsou založeny například na aproximaci funkce parabolami namísto přímek.</p>
+<p><strong>Příklad.</strong> V metodě konečných diferencí (viz kapitola o numerických postupech)  se derivace aproximují výrazy, které jsou lineární kombinací po sobě jdoucích funkčních hodnot hledané funkce na pravidelné mřížce délky <span class="math notranslate nohighlight">\(\displaystyle h\)</span>. Pro konkrétnost, pro první derivaci máme
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm df}{\mathrm dx}\approx\frac{f(x+h)-f(x-h)}{2h} =\frac 1{2h}f(x+h)-\frac 1{2h}f(x-h), \]</div>
+
+a pro druhou derivaci
+<div class="math notranslate nohighlight">
+\[ \frac{\mathrm d^2f}{\mathrm dx^2}\approx\frac{f(x-h)-2f(x)+f(x+h)}{h^2}=\frac{1}{h^2} f(x-h) - \frac{2}{h^2} f(x) + \frac{1}{h^2} f(x+h).\]</div>
+</p>
+<div class="Ylink">  <a href="https://youtu.be/4jqBoskZ9Ak">Minivideo</a> </div>
+<p><strong>Derivace diskrétní funkce</strong></p>
+<p>Z numerické aproximace derivace víme, že derivace umíme aproximovat výrazy, které jsou lineární kombinací po sobě jdoucích funkčních hodnot hledané funkce na pravidelné mřížce délky <span class="math notranslate nohighlight">\(\displaystyle h\)</span>. Toto je možné vyjádřit pomocí maticového součinu. Pro konkrétnost, pro druhou derivaci aproximujeme pomocí tří po sobě jdoucích hodnot v ekvidistantních krocích vzorcem
+<div class="math notranslate nohighlight">
+\[ f''(x)\approx\frac{1}{h^2} f(x-h) - \frac{2}{h^2} f(x) + \frac{1}{h^2} f(x+h).\]</div>
+
+Tento vztah  můžeme chápat jako lineární kombinaci hodnot
+<div class="math notranslate nohighlight">
+\[\frac 1{h^2}, \quad -\frac{2}{h^2}, \quad \frac 1{h^2}\]</div>
+ s koeficienty
+<div class="math notranslate nohighlight">
+\[f(x-h), \quad f(x), \quad  f(x+h).\]</div>
+ Pokud je například funkce <span class="math notranslate nohighlight">\(\displaystyle f(x)\)</span> na intervalu <span class="math notranslate nohighlight">\(\displaystyle I\)</span> dána funkčními hodnotami <span class="math notranslate nohighlight">\(\displaystyle f(x_1)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f(x_2)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f(x_3)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f(x_4)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f(x_5)\)</span> v bodech rovnoměrně rozmístěných ve vzdálenosti <span class="math notranslate nohighlight">\(\displaystyle h\)</span> od sebe, můžeme vypočítat druhé derivace <span class="math notranslate nohighlight">\(\displaystyle f''(x_2)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle f''(x_3)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle f''(x_4)\)</span> pomocí vztahů
+<div class="math notranslate nohighlight">
+\[ f''(x_2)\approx\frac{1}{h^2} (f(x_1) - 2 f(x_2) +  f(x_3))\]</div>
+
+<div class="math notranslate nohighlight">
+\[ f''(x_3)\approx\frac{1}{h^2} (f(x_2) - 2 f(x_3) + f(x_4))\]</div>
+
+a
+<div class="math notranslate nohighlight">
+\[ f''(x_4)\approx\frac{1}{h^2} (f(x_3) - 2 f(x_4) +  f(x_5)).\]</div>
+
+Tyto tři rovnice je možno zapsat jediným vztahem pomocí
+maticového násobení
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}f''(x_2)\\f''(x_3)\\f''(x_4)\end{pmatrix} =\frac 1{h^2}\begin{pmatrix} 1 &amp; -2 &amp; 1&amp; 0&amp; 0\\0&amp; 1 &amp; -2 &amp; 1&amp; 0\\0&amp; 0 &amp; 1  &amp; -2 &amp; 1\\\end{pmatrix}\begin{pmatrix}f(x_1)\\f(x_2)\\f(x_3)\\f(x_4)\\f(x_5)\end{pmatrix}.\end{split}\]</div>
+
+Proto matice
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}-2 &amp; 1&amp; 0&amp; 0 &amp; 0\\1 &amp; -2 &amp; 1&amp; 0&amp; 0\\0&amp; 1 &amp; -2 &amp; 1&amp; 0\\0&amp; 0 &amp; 1  &amp; -2 &amp; 1\\0&amp; 0&amp; 0 &amp; 1  &amp; -2 \\\end{pmatrix}\end{split}\]</div>
+
+hraje důležitou roli v numerické matematice při numerickém modelování fyzikálních dějů. Až na první a poslední řádek se jedná o matici, která umí zprostředkovat numerické  derivování funkce. První a poslední řádek se přidávají, aby matice získala čtvercový tvar a jistou míru symetrie. (Symetrickým maticím se věnuje následující přednáška.) Tyto dva přidané řádky se uplatní při formulaci okrajových podmínek definujících chování funkce na koncích intervalu.
+Pomocí maticového součinu dokážeme reprezentovat libovolné zobrazení, které zachovává součet a násobení konstantou, mezi něž derivování patří. Jiný přístup k maticové formulaci derivace, k derivování na množině polynomů, si ukážeme ve cvičení.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-9">
+<span id="pr-matice-model-migrace-a-markovovy-retezce"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 8.5 </span> (Model migrace a Markovovy řetězce)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Model migrace jako přepínání stavů</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id3">
+<img alt="../_images/city.jpg" src="../_images/city.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.3 </span><span class="caption-text">Markovovy řetězce umožňují modelování situací, ve kterých dochází k přepínání stavů. Například migrace mezi městem a venkovem. Zdroj: pixabay.com</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Na příkladě si ukážeme, kdy je přirozené pracovat s lineárními
+kombinacemi vektorů. Pokusíme se na jednoduchém modelu migrace mezi
+městem a venkovem demonstrovat přístup, který se používá v případech,
+kdy je možné rozdělit jednotlivé části systému do konečného počtu
+navzájem disjunktních stavů a jednotlivé části mohou měnit svůj stav,
+přičemž pravděpodobnost změny je dána pouze současným stavem a ne
+například historií předchozích stavů. Aplikace zahrnují například
+modelování vegetace na stanovištích (zájmová oblast je rozdělena na
+stanoviště a ke každému stanovišti je přiřazen převažující typ
+vegetace), pro modelování změn druhového složení v lese nebo v
+krajině, ale i v hydrologických modelech, předpovědi počasí a
+jinde. Základní model má řadu rozšíření a ukážeme si jej jen v
+nejjednodušší formě a na případě dvou stavů.</p>
+<p><strong>Slovní formulace:</strong> Každý rok měříme velikosti populací ve městě a na
+venkově. Na počátku <span class="math notranslate nohighlight">\(\displaystyle 60\%\)</span> populace žije ve městě a <span class="math notranslate nohighlight">\(\displaystyle 40\%\)</span> na venkově. Každý
+rok zůstane <span class="math notranslate nohighlight">\(\displaystyle 95\%\)</span> městské populace ve městě a <span class="math notranslate nohighlight">\(\displaystyle 5\%\)</span> se stěhuje na
+venkov. Podobně <span class="math notranslate nohighlight">\(\displaystyle 97\%\)</span> obyvatelstva venkova zůstává a <span class="math notranslate nohighlight">\(\displaystyle 3\%\)</span> se stěhuje
+do města.</p>
+<p><strong>Matematický model:</strong>
+Procentuální složení zaznamenáváme ve formě
+vektoru. Na počátku bude <div class="math notranslate nohighlight">
+\[\begin{split} \vec q_0= \begin{pmatrix}
+  0.6 \\ 0.4
+\end{pmatrix}.
+\end{split}\]</div>
+
+Po jednom roce je rozložení populace dáno vektorem
+<div class="math notranslate nohighlight">
+\[\begin{split} \vec q_1= \begin{pmatrix}
+  0.95 \\ 0.05 
+\end{pmatrix}
+0.6 + \begin{pmatrix}
+  0.03 \\ 0.97
+\end{pmatrix}
+0.4 .
+\end{split}\]</div>
+
+Intenzita migrace jednotlivými směry je ve sloupcových vektorech na
+pravých stranách. Koeficienty v této lineární kombinaci jsou
+koeficienty vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec q_0\)</span>.</p>
+<p>Podobně, rozložení po dvou letech bude dáno lineární kombinací s
+koeficienty, danými vektorem <span class="math notranslate nohighlight">\(\displaystyle \vec q_1\)</span>.  Pokud bychom potřebovali
+znát rozložení populace po <span class="math notranslate nohighlight">\(\displaystyle k\)</span> letech, situace se komplikuje. Dostali
+bychom rekurentní vzorec, který je nutno stále opakovat. Pro
+odstranění tohoto nepohodlí se zavádí pojem matice, viz níže.</p>
+<p><strong>Markovovy řetězce</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id4">
+<img alt="../_images/city.jpg" src="../_images/city.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.4 </span><span class="caption-text">Markovovy řetězce umožňují modelování situací, ve kterých dochází k přepínání stavů. Například migrace mezi městem a venkovem. Zdroj: pixabay.com</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Budeme pokračovat v příkladě s migrací. Viděli jsme, že po jednom roce je tedy rozložení populace dáno vektorem
+<div class="math notranslate nohighlight">
+\[\begin{split} \vec q_1=0.6 \begin{pmatrix}  0.95 \\ 0.05 \end{pmatrix}+0.4\begin{pmatrix}  0.03 \\ 0.97\end{pmatrix}.\end{split}\]</div>
+
+Koeficienty vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec q_0=\begin{pmatrix}  0.6\\0.4\end{pmatrix}\)</span> jsou koeficienty v této lineární kombinaci.
+To lze zapsat jako maticový součin
+<div class="math notranslate nohighlight">
+\[\begin{split} \vec q_1= \begin{pmatrix}   0.95 &amp; 0.03 \\ 0.05 &amp; 0.97 \end{pmatrix} \begin{pmatrix}  0.6\\0.4\end{pmatrix}.\end{split}\]</div>
+
+Pro další rok tento postup opakujeme.
+Pro matici <span class="math notranslate nohighlight">\(\displaystyle A=\begin{pmatrix}   0.95 &amp; 0.03 \\ 0.05 &amp; 0.97 \end{pmatrix}\)</span>
+platí <div class="math notranslate nohighlight">
+\[\vec q_1=A\vec q_0.\]</div>
+
+Je-li <span class="math notranslate nohighlight">\(\displaystyle \vec q_k\)</span> vektor charakterizující rozložení po <span class="math notranslate nohighlight">\(\displaystyle k\)</span> letech, rozložení v následujícím roce získáme ze vztahu
+<div class="math notranslate nohighlight">
+\[\vec q_{k+1}=A\vec q_k.\]</div>
+
+Pro stav po dvou letech platí
+<div class="math notranslate nohighlight">
+\[\vec q_2=A\vec q_1=A(A \vec q_0)=(AA)\vec q_0=A^2 \vec q_0.\]</div>
+
+Po <span class="math notranslate nohighlight">\(\displaystyle k\)</span> letech je rozložení populace dáno vektorem <div class="math notranslate nohighlight">
+\[\vec q_k=A^k \vec q_0.\]</div>
+
+Pokud pro některý vektor <span class="math notranslate nohighlight">\(\displaystyle \vec q\)</span> platí <div class="math notranslate nohighlight">
+\[\vec q=A\vec q\]</div>
+ znamená to, že systém je
+ve stacionárním stavu a procentuální zastoupení stavů se
+nemění. Například v našem modelu to znamená, že počet lidí
+přestěhovaných z města do vesnice je stejný jako počet lidí
+přestěhovaných opačným směrem. Tento stacionární stav se dá najít opakovanými iteracemi z náhodného výchozího stavu. <a class="reference external" href="https://sagecell.sagemath.org/?z=eJxztM1NLCnKrNCIjjbQszTVMdAzMI7VAbINQGxL89hYTV6uCLgiAz0zoLBJrKZeSVFiXnFBfnGqBlBBcUZ-uYajXp5GSmZ6ZkmxrZEmTDACTTDC1lErggw5sGBGSW6OhpKenp5CYkmKAog2NDBQSEnMObrw8NrkDIXMktSixOTDa5VAOtLyixQyFTLzFIAOTU9V0AAq1bTi5VIAAqhFOOwzw-MWAnIAy25f0Q==&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">Online výpočet.</a></p>
+<p>Takový rekurentní vzorec je možno chápat jako jakýsi stavový automat,
+který řídí přepínání mezi dvěma stavy (obyvatel města, obyvatel
+vesnice). V matematice se nazývá <em>Markovův řetězec</em>. Protože uvnitř
+matice jsou pravděpodobnosti a v každém sloupci vždy nastane právě
+jeden z jevů, který tyto pravděpodobnosti reprezentují, je součet
+čísel v každém sloupci matice roven jedné. V obecných stavových
+modelech, kde se nepracuje s pravděpodobností, jako je například
+Leslieho model růstu populace níže, tato podmínka platit nemusí.</p>
+<p>(Podle D. Lay, Linear algebra. Markovovy řetězce viz též Wikipedie,
+ale pozor: někdy se místo zde představeného zápisu používá zápis s
+řádkovým vektorem nalevo od matice popisující změnu stavů.)</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-10">
+<span id="pr-matice-rust-populace-leslieho-matice"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 8.6 </span> (Růst populace pomocí Leslieho matice)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Růst populace pomocí Leslieho matice</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id5">
+<img alt="../_images/potkan.jpg" src="../_images/potkan.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.5 </span><span class="caption-text">Patrick Holt Leslie (1900-1972) roku 1945 publikoval v časopisu Biometrika On the use of matrices in certain population mathematics. V něm sestavil a analyzoval model růstu počtu samic v populaci potkanů (Rattus norvegicus); jeho model ovšem může být stejně dobře použit pro lidskou nebo jinou populaci. Zdroj: pixabay.com</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Leslieho model používá matice pro modelování vývoje populace, který
+zohledňuje věkovou strukturu populace. Model předpokládá, že populace
+je rozdělena do několika věkových kategorií a v každé kategorii je
+dána pravděpodobnost dožití se do další kategorie a průměrný počet
+potomků. Situace je podobná jako u Markovova řetězce s tím, že
+nenulový prvek matice bude jenom tam, kde dochází k přesunu do další
+věkové kategorie nebo tam, kde kumulujeme počet nově narozených
+jedinců v nejnižší věkové kategorii pro jednotlivé věkové skupiny
+rodičů.</p>
+<p>Příslušný model například pro populaci rozdělenou do tří věkových
+kategorií by byl dán rovnicí <div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} x_1(k+1) \\ x_2(k+1) \\ x_3 (k+1) \end{pmatrix}= \begin{pmatrix}   f_1 &amp; f_2 &amp; f_3 \\ p_1 &amp; 0 &amp; 0\\ 0 &amp; p_2 &amp; 0 \end{pmatrix} \begin{pmatrix} x_1(k) \\ x_2(k) \\ x_3 (k) \end{pmatrix} \end{split}\]</div>
+</p>
+<p>Opakovaným násobením získáme věkovou strukturu populace v další
+generaci a toto se opakuje podobně jako u Markovova řetězce.</p>
+<p>Původně byl Leslieho model odvozen pro modelování populace samic, dá se
+však adaptovat na populaci obecně.</p>
+<p>Další informace:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://portal.matematickabiologie.cz/index.php?pg=analyza-a-modelovani-dynamickych-biologickych-dat--maticove-populacni-modely--prolog--leslieho-model-rustu-populace#pro14">Z. Pospíšil, Maticové populační modely</a></p></li>
+</ul>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-11">
+<span id="pr-matice-analyza-siti-a-toku"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 8.7 </span> (Analýza sítí a toků v sítích)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Analýza sítí a toků v sítích</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id6">
+<img alt="../_images/food-web.png" src="../_images/food-web.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.6 </span><span class="caption-text">Jednoduchý potravní řetězec. Zdroj: https://linearalgebraapplications19.wordpress.com/2019/04/29/food-webs/</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>Matice je možné použít k analýze sítí a toků v sítích, kdy sítí rozumíme například potravní řetězec, kaskádu chemických a biochemických reakcí představujících metabolismus živého organismu a podobně. Matice umožňují hledat v sítích zákonitosti a vazby, umožňují modelovat toky mezi uzly v sítích, umožňují provádění experimentů v počítači namísto laboratoře. To zrychluje, zlevňuje a zefektivňuje práci a umožňuje automatizaci a hlubší studium.</p>
+<p>Jednoduchá ukázka potravní sítě je na obrázku a tato síť by se dala charakterizovat maticí
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{pmatrix}
+0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0\\
+0&amp;1&amp;1&amp;0&amp;1&amp;0&amp;0\\
+0&amp;1&amp;1&amp;0&amp;0&amp;0&amp;0\\
+1&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0\\
+1&amp;0&amp;0&amp;0&amp;1&amp;1&amp;0
+\end{pmatrix}\end{split}\]</div>
+
+Je-li například vektor <span class="math notranslate nohighlight">\(\displaystyle v\)</span> sloupcový vektor ze samých jedniček, potom vektor <span class="math notranslate nohighlight">\(\displaystyle Av\)</span> udává počet přímých potravních zdrojů pro každý druh v řetězci. Podobně, vektor <span class="math notranslate nohighlight">\(\displaystyle A^2v\)</span> udává počet nepřímých potravních zdrojů přes jednoho zprostředkovatele. Více viz <a class="reference external" href="https://linearalgebraapplications19.wordpress.com/2019/04/29/food-webs/">blogový zápisek Food Webs.</a></p>
+<p>Analogicky bývají studovány metabolické sítě, kde místo vztahů jsou chemické reakce a prvky matice označují, které produkty v jakém množství vstupují do těchto reakcí (stoichiometrické koeficienty). Je-li <span class="math notranslate nohighlight">\(\displaystyle X\)</span> sloupcový vektor označující množství jednotlivých metabolitů, <span class="math notranslate nohighlight">\(\displaystyle v\)</span> sloupcový vektor označující rychlosti jednotlivých reakcí a <span class="math notranslate nohighlight">\(\displaystyle A\)</span> matice stoichiometrických koeficientů, platí
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dX}{\mathrm dt}=Av,\]</div>
+
+kde derivaci  vektoru chápeme po složkách jako vektor sestavený z derivací jednotlivých komponent. Viz například <a class="reference external" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4671265/">Basic concepts and principles of stoichiometric modeling of metabolic networks</a></p>
+<p>Reálné sítě mají tisíce uzlů a tisíce vztahů mezi nimi a není možné je studovat jinak, než matematickými metodami. Například <a class="reference external" href="http://bigg.ucsd.edu/models/iJO1366">model <em>Escherichia Coli</em></a>, hojně studované bakterie, obsahuje 1805 metabolitů, 2583 reakcí a 1367 genů. Matice umožňují studovat nejenom vztahy ale i intenzitu toku mezi jednotlivými metabolity a umožní studovat vliv vnějších zásahů, například knokautování některých genů nebo umístění bakterie do anaerobního prostředí. V příkladě s potravním řetězcem například můžeme (po dodání dalších informací do modelu) určit, jakým procentem se jednotlivé složky potravy podílí na celkovém jídelníčku a jak se toto složení změní při odstranění nějaké složky potravy.</p>
+</section>
+</div></section>
+</section>
+<section id="matice-jako-transformace-tvaru">
+<h2><span class="section-number">8.3. </span>Matice jako transformace tvaru<a class="headerlink" href="#matice-jako-transformace-tvaru" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/7NH8p323zxo">Minivideo</a> </div>
+<p>Nyní se na zobrazení pomocí matice podíváme očima geometra, očima materiálového inženýra se na něj podíváme v přednášce o anizotropii. Matici budeme chápat jako objekt, který je možné vynásobit s vektorem a získat jiný vektor. V určitém smyslu jde tedy o zobrazení, kdy vzory i obrazy jsou vektory.</p>
+<div class="obtekat"><figure><a href="https://um.mendelu.cz/marik/manim/MatrixMultiplication" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/MatrixMultiplication.jpg"></a><figcaption>Nejdůležitější rolí matic v materiálovém inženýrství je jejich schopnost jistým způsobem transformovat vektory (body) prostoru. Přesněji, zobrazení zachovává rovnoběžnost a dělicí poměr. Rovnoměrně rozmístěná mřížka se zobrazí zase na rovnoměrně rozmístěnou mřížku. (První část prezentace). <a href="https://um.mendelu.cz/marik/manim/MatrixMultiplication" class=but-prez target=_blank>Otevřít prezentaci</a></figcaption></figure></div>
+<div class='obtekat'>
+<figure class="align-default" id="id7">
+<img alt="../_images/transformace.png" src="../_images/transformace.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.7 </span><span class="caption-text">Příklad transformace dané maticí. Zachovává se například rovnoběžnost a středy úseček. Přímky se zobrazují na přímky.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id8">
+<img alt="../_images/domecek.png" src="../_images/domecek.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.8 </span><span class="caption-text">Transformace 3D objektu do roviny pomocí matice. Koeficienty matice můžou realizovat libovolné natočení.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<p>Je-li <span class="math notranslate nohighlight">\(\displaystyle A\)</span> čtvercová matice, můžeme každému vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec q\)</span> přiřadit vektor
+<span class="math notranslate nohighlight">\(\displaystyle Y=A\vec q\)</span> a tím definovat zobrazení <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-rozměrného prostoru do sebe. Dá
+se ukázat, že takto dostaneme všechna zobrazení, která zobrazují úsečky na úsečky, počátek nechávají v počátku  a jsou pěkná v tom smyslu, že zachovávají středy úseček, rovnoběžnost a lineární kombinaci vektorů. <a class="reference external" href="https://sagecell.sagemath.org/?z=eJxtUU9LwzAUvxf6HQIe1nTPrd2mByGH7SIeCqV4K51kNXPR2FfSON0-vUk71ooN5JGX37_wcjyjPrEgjyAqII8vNbY1mt1BPLt3p663GPW9NfvkRsufIM8XLTuCReGATQ_EsJyvOmi-bEFzEIazWs6Xvpf2xBKboIXodgGNrC5N2N9bl9H7AXvr8skNqTW-i49S-F42lgC3veSPKwzSWiONhjsb39ujJgmRFcnXsIEUMsjCFNIwKx58j9iFO83PJ5Yn4VGUBnUgKXEi6URHN9uiIz4lj6xGWZmgkwApUaFmEy1eJ0AaeRZsFdFpjer0htU4i6v6wJn9GDpVshJjJNrH2T3tItuHXEOu_J36Ev8FXf5FspdKsWf9JQbho_rmgN8kSAZdYO2sqqntYF40NxJZTH8BrAC_iQ==&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">Ukázka zobrazení ve 2D</a>.</p>
+<div class="proof remark admonition" id="remark-12">
+<p class="admonition-title" id="remark-12"><span class="caption-number">Poznámka </span> (Jak číst matici)</p>
+<section class="remark-content" id="proof-content">
+<p>V prvním sloupci matice je obraz vektoru <span class="math notranslate nohighlight">\(\displaystyle (1,0)\)</span> a ve druhém sloupci obraz vektoru <span class="math notranslate nohighlight">\(\displaystyle (0,1)\)</span>. Obrazy ostatních bodů jsou lineární kombinace těchto sloupců.</p>
+</section>
+</div><p>Stačí tedy vědět, kam se zobrazí dva jednotkové vektory, a umíme matici napsat. Jednotkový čtverec se zobrazí na rovnoběžník, jehož strany jsou sloupce matice.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Transformace</p></th>
+<th class="head text-center"><p>Matice</p></th>
+<th class="head text-center"><p>Obraz bodu <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>změna měřítka, <span class="math notranslate nohighlight">\(\displaystyle a\)</span>krát vodorovně a <span class="math notranslate nohighlight">\(\displaystyle b\)</span>krát svisle</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}a&amp;0\\0&amp;b\end{pmatrix}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle (ax,by)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>zrcadlení podle osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle (x,-y)\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>zrcadlení podle osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle (-x,y)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>zkosení ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}1&amp;s\\0&amp;1\end{pmatrix}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle (x+sy,y)\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>otočení o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> proti směru hodin</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\displaystyle (-y,x)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Zrcadlení použijeme třeba pro levou a pravou bočnici skříňky. Druhou bočnici není třeba kreslit znovu, stačí jedna matice.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Co udělá s jednotkovým čtvercem matice <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}2&amp;1\\0&amp;1\end{pmatrix}\)</span>?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Vodorovná strana <span class="math notranslate nohighlight">\(\displaystyle (1,0)\)</span> přejde na <span class="math notranslate nohighlight">\(\displaystyle (2,0)\)</span>, svislá strana <span class="math notranslate nohighlight">\(\displaystyle (0,1)\)</span> na <span class="math notranslate nohighlight">\(\displaystyle (1,1)\)</span>. Čtverec se zobrazí na rovnoběžník s vrcholy <span class="math notranslate nohighlight">\(\displaystyle (0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (2,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (3,1)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (1,1)\)</span>. Je dvakrát delší a zkosený doprava.</p>
+</div>
+<div class="proof algorithm dropdown admonition" id="algorithm-13">
+<span id="pr-matice-perspektiva"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 8.8 </span> (Zobrazení mezi různými dimenzemi, perspektiva)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Podobně je možné definovat i zobrazení mezi prostory jiných dimenzí. Například <a class="reference external" href="https://sagecell.sagemath.org/?z=eJx9UbFugzAU3JH4B492MQFDSSUkDyytOmTtYlkVSklricapQTTp1_fZJqQhqEgY37u75-dj-NHmxLFIaSqpYOPKYE1XBWWrtd15DBwJgxdryN-4gIISIFeCSYl22iCF1B4NlpcoQkIUSf6PJAzCYFP3attw8Vn3Rh2xsAO4EeBI-EpC0UT5kpsD5rmiLq4FKva2mCWZ3c94Wxl56iQ3fpZ0X6bHGTkPNuGFo84cNPLqq5I1uHvbKCobhQ-gDAMEj4uWi-puaLa9NliRS2Zj7BJZuxU_b574Qbend73HjhQl_Cu0U23LH-u2a4jXTR1cgBnN6b0czxvbRLM-aaTKLFIy8vABYAFvzJbaL_jX5Vzopd2H_sYV-QPATFHdHeC6rwaS0JwBPjbd6PwFZwa9tw==&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">projekce 3D objektu do 2D</a>. Protože zobrazení zachovává rovnoběžnost, není možné takto jednoduše obdržet například perspektivu. Protože se zachovává počátek, není možné zahrnout ani posunutí. V obou případech si pomáháme trikem, že <a class="reference external" href="https://sagecell.sagemath.org/?z=eJxtkc9Og0AQh-8kvMMkHspagmD8c9qz8dCbtw1ptjC2I3SH7AIK7-RT-GJuu02r0QObAb6Z78cwzmwnmag8zctUFaez8Gee3adF9nCowr1_J-JoJfe6t_SRqAOd5tljIHx1HyhPlwKuwHNUIXTsBjPEURzxxup5Wu94L1Wyuh6x6tkmipSXkvKOohQCXtkCARkYD9HKOLqCzlKt9whvWBuqmgHedMPQW-wJGt53bND0A2iYyTXaIHgFb9EYAseD1YcuhHEy2vGG_CAXwn19ntOFbFId09yQug2RjlV5yXT5hFMwHLFGP7FmaLTtcXbNVO0u2iyOnldPsmMyfRK6U6i4ZSsXFutFCo5mlHe5WHbcTls2_1O67XZa-h2LZUsG_4NEUPlrGXTHBZ4FZ3bTDvgbDt4T_kptK1_sgD-kf3rdjt8hWWUmqWlLvZO34vQ08SN9p-v8311bv2WWhfgGgVHIOg==&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">přidáme další souřadnici</a>, více viz Wikipedie a heslo <a class="reference external" href="https://cs.wikipedia.org/wiki/Grafick%C3%A9_transformace">Grafické transformace</a> nebo <a class="reference external" href="https://en.wikipedia.org/wiki/Camera_matrix">Camera matrix</a>.</p>
+</section>
+</div><section id="otoceni-o-libovolny-uhel">
+<h3><span class="section-number">8.3.1. </span>Otočení o libovolný úhel<a class="headerlink" href="#otoceni-o-libovolny-uhel" title="Link to this heading">#</a></h3>
+<div class="Ylink">  <a href="https://youtu.be/7vyBwmZZ3Pg">Minivideo</a> </div>
+<div class='obtekat'>
+<figure class="align-default" id="id9">
+<img alt="../_images/otoceni.png" src="../_images/otoceni.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.9 </span><span class="caption-text">Jednotkové vektory ve směru os pootočíme o úhel <span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> a výsledek vyjádříme jako lineární kombinaci původních vektorů.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<p>Ve dvourozměrném vektorovém prostoru uvažujme jednotkové vektory ve směru souřadných os <span class="math notranslate nohighlight">\(\displaystyle \vec e_1=(1,0)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \vec e_2=(0,1)\)</span>.
+Pokud pootočíme vektory o úhel <span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> v kladném směru, mají pootočené vektory <span class="math notranslate nohighlight">\(\displaystyle \vec f_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \vec f_2\)</span> souřadnice
+<div class="math notranslate nohighlight">
+\[\vec f_1=(\cos \theta,\sin\theta)\]</div>
+ (plyne přímo z definice funkcí sinus a kosinus na jednotkové kružnici) a
+<div class="math notranslate nohighlight">
+\[\vec f_2=(-\sin\theta,\cos\theta)\]</div>
+ (plyne z předchozího přičtením úhlu <span class="math notranslate nohighlight">\(\displaystyle \frac\pi 2\)</span> a využitím identit <span class="math notranslate nohighlight">\(\displaystyle \cos\left(\theta+\frac\pi 2\right)=-\sin\theta\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \sin\left(\theta+\frac\pi 2\right)=\cos\theta\)</span>). Pomocí lineární kombinace můžeme psát
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\vec f_1&amp;=\cos(\theta) \vec e_1 +\sin(\theta)\vec e_2,\\
+\vec f_2&amp;=-\sin(\theta)\vec  e_1 +\cos(\theta)\vec e_2.
+\end{aligned}
+\end{split}\]</div>
+</p>
+<p>Pootočené vektory zapíšeme do sloupců a dostaneme matici otočení.</p>
+<p>Matice <div class="math notranslate nohighlight">
+\[\begin{split}R_\theta=\begin{pmatrix}  \cos\theta &amp; -\sin \theta\\  \sin\theta &amp; \cos\theta\end{pmatrix}\end{split}\]</div>
+
+zobrazí vektory <span class="math notranslate nohighlight">\(\displaystyle e_1=(1,0)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle e_2=(0,1)\)</span> na
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}  \cos\theta &amp; -\sin \theta\\  \sin\theta &amp; \cos\theta \end{pmatrix}\begin{pmatrix}  1\\0\end{pmatrix} = \begin{pmatrix}  \cos\theta \\  \sin\theta\end{pmatrix}\end{split}\]</div>
+
+a
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}  \cos\theta &amp; -\sin \theta\\  \sin\theta &amp; \cos\theta \end{pmatrix}\begin{pmatrix}  0\\1\end{pmatrix} = \begin{pmatrix}  -\sin\theta \\  \cos\theta\end{pmatrix}.\end{split}\]</div>
+
+Proto matice <span class="math notranslate nohighlight">\(\displaystyle R_\theta\)</span> definuje zobrazení, které pootočí rovinu o úhel
+<span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> a nazývá se matice rotace. Matice malých rotací je (použitím
+lineární aproximace <span class="math notranslate nohighlight">\(\displaystyle \sin\theta\approx \theta\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \cos \theta\approx 1\)</span>
+v okolí nuly)
+<div class="math notranslate nohighlight">
+\[\begin{split}R_{\theta,0}=\begin{pmatrix}  1 &amp; - \theta\\  \theta &amp; 1\end{pmatrix}.\end{split}\]</div>
+
+Tuto matici budeme potřebovat při studiu deformace při odvození matematického popisu malých deformací.</p>
+<p><strong>Příklad.</strong> Pro <span class="math notranslate nohighlight">\(\displaystyle \theta=30^\circ\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \cos\theta\approx 0{,}866\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \sin\theta=0{,}5\)</span>. Roh desky v bodě <span class="math notranslate nohighlight">\(\displaystyle (800,0)\)</span> se po otočení kolem počátku dostane do bodu <span class="math notranslate nohighlight">\(\displaystyle (800\cdot 0{,}866;\ 800\cdot 0{,}5)\approx(693;\ 400)\)</span>.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-14">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 8.9 </span> (Malé pootočení vektoru)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Je-li úhel <span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> malý, platí <span class="math notranslate nohighlight">\(\displaystyle \sin\theta\approx\theta\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \cos\theta\approx 1\)</span> a dostáváme
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\vec f_1&amp;= (1,\theta) = \vec e_1 +\theta\vec  e_2,\\
+\vec f_2&amp;= (-\theta,1) = -\theta\vec e_1 +\vec e_2.
+\end{aligned}
+\end{split}\]</div>
+</p>
+</section>
+</div></section>
+<section id="skladani-transformaci">
+<h3><span class="section-number">8.3.2. </span>Skládání transformací<a class="headerlink" href="#skladani-transformaci" title="Link to this heading">#</a></h3>
+<p>Provedeme-li na bod <span class="math notranslate nohighlight">\(\displaystyle \vec x\)</span> nejprve transformaci <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a na výsledek transformaci <span class="math notranslate nohighlight">\(\displaystyle B\)</span>, dostaneme
+<div class="math notranslate nohighlight">
+\[B(A\vec x)=(BA)\vec x.\]</div>
+
+Dvě transformace tedy nahradí jediná matice, a to součin <span class="math notranslate nohighlight">\(\displaystyle BA\)</span>. <strong>Transformace provedená jako první stojí vpravo</strong>, nejblíže vektoru.</p>
+<p>Program tak nemusí na každý bod modelu použít deset matic za sebou. Vynásobí je jednou předem a na statisíce bodů použije jen výsledek.</p>
+</section>
+</section>
+<section id="posunuti-a-homogenni-souradnice">
+<h2><span class="section-number">8.4. </span>Posunutí a homogenní souřadnice<a class="headerlink" href="#posunuti-a-homogenni-souradnice" title="Link to this heading">#</a></h2>
+<p>Matice nechává počátek na místě, protože násobení nulového vektoru dá nulový vektor. Posunutí počátek přemístí, a proto se maticí <span class="math notranslate nohighlight">\(\displaystyle 2\times2\)</span> zapsat nedá. Chceme ale mít všechny operace v jednom tvaru, abychom je mohli skládat násobením. Pomůže malý trik. K bodu <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> připíšeme třetí složku <span class="math notranslate nohighlight">\(\displaystyle 1\)</span>.</p>
+<div class="proof definition admonition" id="definition-15">
+<p class="admonition-title" id="definition-15"><span class="caption-number">Definice </span> (Homogenní souřadnice, matice posunutí)</p>
+<section class="definition-content" id="proof-content">
+<p>Bod <span class="math notranslate nohighlight">\(\displaystyle (x,y)\)</span> zapíšeme sloupcovým vektorem se složkami <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle 1\)</span>. Posunutí o <span class="math notranslate nohighlight">\(\displaystyle a\)</span> ve směru osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a o <span class="math notranslate nohighlight">\(\displaystyle b\)</span> ve směru osy <span class="math notranslate nohighlight">\(\displaystyle y\)</span> je potom násobení maticí
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}1&amp;0&amp;a\\0&amp;1&amp;b\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}=\begin{pmatrix}x+a\\y+b\\1\end{pmatrix}.\end{split}\]</div>
+</p>
+</section>
+</div><p>Ostatní transformace doplníme řádkem a sloupcem jednotkové matice. Otočení o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> a posunutí o <span class="math notranslate nohighlight">\(\displaystyle (2,0)\)</span> mají matice
+<div class="math notranslate nohighlight">
+\[\begin{split}R=\begin{pmatrix}0&amp;-1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix},\qquad P=\begin{pmatrix}1&amp;0&amp;2\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}.\end{split}\]</div>
+</p>
+<p id="pr-matice-otoceni-a-posunuti-na-poradi-zalezi"><strong>Příklad (pořadí operací).</strong> Kam se dostane bod <span class="math notranslate nohighlight">\(\displaystyle (1,0)\)</span>, když ho otočíme o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> a posuneme o <span class="math notranslate nohighlight">\(\displaystyle (2,0)\)</span>? A kam v opačném pořadí?</p>
+<p><strong>Řešení.</strong> Nejprve otočení, potom posunutí:
+<div class="math notranslate nohighlight">
+\[\begin{split}PR=\begin{pmatrix}0&amp;-1&amp;2\\1&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix},\qquad PR\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}2\\1\\1\end{pmatrix}.\end{split}\]</div>
+
+Nejprve posunutí, potom otočení:
+<div class="math notranslate nohighlight">
+\[\begin{split}RP=\begin{pmatrix}0&amp;-1&amp;0\\1&amp;0&amp;2\\0&amp;0&amp;1\end{pmatrix},\qquad RP\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}0\\3\\1\end{pmatrix}.\end{split}\]</div>
+
+V prvním případě skončí bod v <span class="math notranslate nohighlight">\(\displaystyle (2,1)\)</span>, ve druhém v <span class="math notranslate nohighlight">\(\displaystyle (0,3)\)</span>. Otáčíme totiž kolem počátku. Dílec, který jsme předtím odsunuli, opíše velký oblouk.</p>
+<figure class="align-default" id="id10">
+<img alt="../_images/poradi.png" src="../_images/poradi.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.10 </span><span class="caption-text">Stejný dílec po otočení o 90° a posunutí o dvě jednotky doprava. Vlevo nejprve otočení, vpravo nejprve posunutí. Bod <span class="math notranslate nohighlight">\(\displaystyle (1,0)\)</span> je vyznačen kolečkem.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p id="pr-matice-otoceni-kolem-zvoleneho-bodu"><strong>Příklad (otočení kolem zvoleného bodu).</strong> Jak otočit dílec o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span> kolem jeho rohu <span class="math notranslate nohighlight">\(\displaystyle S=(2,0)\)</span>, a ne kolem počátku?</p>
+<p><strong>Řešení.</strong> Posuneme roh do počátku, otočíme a posuneme zpět. Matice píšeme odprava v pořadí, v jakém operace provádíme,
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}1&amp;0&amp;2\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}0&amp;-1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;0&amp;-2\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}=\begin{pmatrix}0&amp;-1&amp;2\\1&amp;0&amp;-2\\0&amp;0&amp;1\end{pmatrix}.\end{split}\]</div>
+
+Kontrola: bod <span class="math notranslate nohighlight">\(\displaystyle (2,0)\)</span> se zobrazí na <span class="math notranslate nohighlight">\(\displaystyle (0+2,\ 2-2)=(2,0)\)</span>. Roh tedy zůstal na místě. Volba středu otáčení v programu znamená právě tento výpočet.</p>
+<p>V prostoru je postup stejný, jen body mají čtyři složky a matice jsou řádu <span class="math notranslate nohighlight">\(\displaystyle 4\times4\)</span>. Čtvrtá složka navíc umožní i perspektivu, tedy zmenšování vzdálených předmětů.</p>
+</section>
+<section id="bezierova-krivka">
+<span id="pr-matice-bezierova-krivka"></span><h2><span class="section-number">8.5. </span>Bézierova křivka<a class="headerlink" href="#bezierova-krivka" title="Link to this heading">#</a></h2>
+<p>Oblé hrany neukládá program jako tisíce bodů. Uloží jen několik <em>řídicích bodů</em> a křivku z nich dopočítá lineární kombinací. Křivky pojmenované po Pierru Bézierovi vznikly pro návrh automobilových karoserií. Dnes je najdete v CAD, v grafických programech i v písmech.</p>
+<div class="proof definition admonition" id="definition-16">
+<p class="admonition-title" id="definition-16"><span class="caption-number">Definice </span> (Kvadratická Bézierova křivka)</p>
+<section class="definition-content" id="proof-content">
+<p>Křivka s řídicími body <span class="math notranslate nohighlight">\(\displaystyle P_0\)</span>, <span class="math notranslate nohighlight">\(\displaystyle P_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle P_2\)</span> je množina bodů
+<div class="math notranslate nohighlight">
+\[P(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2,\qquad 0\leq t\leq 1.\]</div>
+</p>
+</section>
+</div><p>Koeficienty jsou nezáporné a jejich součet je <span class="math notranslate nohighlight">\(\displaystyle \bigl((1-t)+t\bigr)^2=1\)</span>. Bod křivky je tedy vážený průměr řídicích bodů. Pro <span class="math notranslate nohighlight">\(\displaystyle t=0\)</span> má všechnu váhu <span class="math notranslate nohighlight">\(\displaystyle P_0\)</span>, pro <span class="math notranslate nohighlight">\(\displaystyle t=1\)</span> bod <span class="math notranslate nohighlight">\(\displaystyle P_2\)</span>. Bod <span class="math notranslate nohighlight">\(\displaystyle P_1\)</span> křivku k sobě přitahuje, ale křivka jím obecně neprochází.</p>
+<p><strong>Příklad.</strong> Najděte křivku s řídicími body <span class="math notranslate nohighlight">\(\displaystyle P_0=(0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle P_1=(1,2)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle P_2=(3,0)\)</span> a její bod pro <span class="math notranslate nohighlight">\(\displaystyle t=\frac12\)</span>.</p>
+<p><strong>Řešení.</strong> Po složkách dostáváme
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}x(t)&amp;=2t(1-t)\cdot1+t^2\cdot3=2t+t^2,\\ y(t)&amp;=2t(1-t)\cdot2=4t-4t^2.\end{aligned}\end{split}\]</div>
+
+Pro <span class="math notranslate nohighlight">\(\displaystyle t=\frac12\)</span> mají body váhy <span class="math notranslate nohighlight">\(\displaystyle \frac14\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac12\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac14\)</span> a vychází <span class="math notranslate nohighlight">\(\displaystyle P\left(\frac12\right)=(1{,}25;\ 1)\)</span>.</p>
+<figure class="align-default" id="id11">
+<img alt="../_images/bezier.png" src="../_images/bezier.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 8.11 </span><span class="caption-text">Bézierova křivka se třemi řídicími body. Tečny na koncích míří ve směru úseček mezi řídicími body.</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="tecna-a-hladke-napojeni">
+<h3><span class="section-number">8.5.1. </span>Tečna a hladké napojení<a class="headerlink" href="#tecna-a-hladke-napojeni" title="Link to this heading">#</a></h3>
+<p>Bereme-li <span class="math notranslate nohighlight">\(\displaystyle t\)</span> jako čas, je <span class="math notranslate nohighlight">\(\displaystyle P(t)\)</span> poloha pohybujícího se bodu a její derivace po složkách je rychlost. Ta má směr tečny. Derivováním definice a úpravou dostaneme
+<div class="math notranslate nohighlight">
+\[P'(t)=2(1-t)(P_1-P_0)+2t(P_2-P_1).\]</div>
+
+Na koncích je
+<div class="math notranslate nohighlight">
+\[P'(0)=2(P_1-P_0),\qquad P'(1)=2(P_2-P_1).\]</div>
+</p>
+<p>Křivka tedy z prvního bodu vychází směrem k <span class="math notranslate nohighlight">\(\displaystyle P_1\)</span> a do posledního přichází směrem od <span class="math notranslate nohighlight">\(\displaystyle P_1\)</span>. Pro naši křivku je <span class="math notranslate nohighlight">\(\displaystyle P'(t)=(2+2t,\ 4-8t)\)</span>. Na začátku má tečna směr <span class="math notranslate nohighlight">\(\displaystyle (2,4)\)</span>, na konci <span class="math notranslate nohighlight">\(\displaystyle (4,-4)\)</span> a pro <span class="math notranslate nohighlight">\(\displaystyle t=\frac12\)</span> směr <span class="math notranslate nohighlight">\(\displaystyle (3,0)\)</span>. Tam je křivka vodorovná a má nejvyšší bod.</p>
+<div class="proof remark admonition" id="remark-17">
+<p class="admonition-title" id="remark-17"><span class="caption-number">Poznámka </span> (Napojení bez zlomu)</p>
+<section class="remark-content" id="proof-content">
+<p>Druhá křivka navazuje na první bez zlomu, pokud začíná v jejím koncovém bodě a poslední řídicí bod první křivky před napojením, společný bod a první řídicí bod druhé křivky za napojením leží v tomto pořadí na jedné přímce.</p>
+</section>
+</div><p><strong>Příklad.</strong> Naše křivka končí v bodě <span class="math notranslate nohighlight">\(\displaystyle (3,0)\)</span> směrem <span class="math notranslate nohighlight">\(\displaystyle P_2-P_1=(2,-2)\)</span>. Druhý řídicí bod navazující křivky proto zvolíme na polopřímce z bodu <span class="math notranslate nohighlight">\(\displaystyle (3,0)\)</span> v tomto směru, například <span class="math notranslate nohighlight">\(\displaystyle (4,-1)\)</span>. Její koncový bod můžeme zvolit libovolně.</p>
+</section>
+<section id="proc-se-krivky-a-matice-tak-dobre-snaseji">
+<h3><span class="section-number">8.5.2. </span>Proč se křivky a matice tak dobře snášejí<a class="headerlink" href="#proc-se-krivky-a-matice-tak-dobre-snaseji" title="Link to this heading">#</a></h3>
+<p>Křivka je lineární kombinací řídicích bodů a násobení maticí lineární kombinace zachovává,
+<div class="math notranslate nohighlight">
+\[A\bigl((1-t)^2P_0+2t(1-t)P_1+t^2P_2\bigr)=(1-t)^2AP_0+2t(1-t)AP_1+t^2AP_2.\]</div>
+
+Chceme-li křivku otočit, zvětšit nebo zrcadlit, stačí transformovat tři řídicí body. Díky homogenním souřadnicím to platí i pro posunutí. Složitý tvar se tak otočí několika násobeními a nic se při tom nedeformuje.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Jaké řídicí body má zrcadlový obraz naší křivky podle osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span>?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Zrcadlení mění znaménko druhé souřadnice. Řídicí body jsou <span class="math notranslate nohighlight">\(\displaystyle (0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (1,-2)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle (3,0)\)</span>.</p>
+</div>
+<p>Stejné násobení maticí použijeme i mimo geometrii. V dalších přednáškách tak zapíšeme odezvu dřeva, které má v každém směru jiné vlastnosti, i velké soustavy rovnic.</p>
+</section>
+</section>
+<section id="shrnuti-hlavni-myslenky">
+<h2><span class="section-number">8.6. </span>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Seznámili jsme se s vektory. S objekty, které umožňují pracovat s veličinami majícími kromě numerické hodnoty i směr. Lineární kombinace je součet násobků zadaných vektorů. Souřadnice bodu i body Bézierovy křivky jsou lineární kombinace.</p></li>
+<li><p>Seznámili jsme se s maticemi, s objekty, které umožní pracovat se zobrazením vektorů na vektory, kdy směr vzoru a obrazu nemusí být (na rozdíl od násobení reálným číslem) stejný. Díky tomu dokážeme popsat reakci materiálu na podněty v případě, kdy má materiál v různých směrech různé vlastnosti.</p></li>
+<li><p>Součin matice a vektoru je lineární kombinace sloupců matice. Součin matic obecně nelze zaměnit v pořadí.</p></li>
+<li><p>Matice umožňují kompaktní zápis soustavy libovolného počtu lineárních rovnic jedinou rovnicí <div class="math notranslate nohighlight">
+\[AX=B.\]</div>
+</p></li>
+<li><p>Ve sloupcích matice jsou obrazy jednotkových vektorů. Skládání transformací je násobení matic, první provedená operace stojí vpravo.</p></li>
+<li><p>Posunutí zapíšeme maticí, když k souřadnicím přidáme jedničku.</p></li>
+<li><p>Bézierova křivka je vážený průměr řídicích bodů. Krajní úsečky mezi nimi určují tečny na koncích.</p></li>
+</ul>
+<p><strong>Ke zkoušce</strong> si odneste součin matic a součin matice s vektorem, zápis soustavy rovnic maticovým součinem, souvislost maticového součinu s fyzikálními zákony a matici rotace. Skládání transformací, homogenní souřadnice a Bézierovy křivky se v písemkách z posledních let neobjevily.</p>
+<section id="otazky-z-pisemek">
+<span id="pisemky-matice"></span><h3><span class="section-number">8.6.1. </span>Otázky z písemek<a class="headerlink" href="#otazky-z-pisemek" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Vysvětlete, jak se počítá součin matice a vektoru a jak se počítá součin dvou matic. Stačí popsat slovně nebo ukázat na vhodných příkladech.</p></li>
+<li><p>Vypočtěte maticový součin <div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}1&amp;2\\1&amp;4\end{pmatrix}\begin{pmatrix}2&amp;0\\1&amp;3\end{pmatrix}.\end{split}\]</div>
+</p></li>
+<li><p>Určete součin matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span>. <div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{pmatrix}1&amp;2\\3&amp;-1\end{pmatrix}\qquad\vec u=\begin{pmatrix}2\\-1\end{pmatrix}\end{split}\]</div>
+</p></li>
+<li><p>Soustavu rovnic <div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}3x_1-x_2&amp;=4\\x_1+2x_2&amp;=-1\end{aligned}\end{split}\]</div>
+ zapište jedním maticovým součinem. Soustavu řešit nemusíte.</p></li>
+<li><p>Vysvětlete, jak je definován součin matice a sloupcového vektoru. Vysvětlete, jak tato vlastnost souvisí s konstitutivními zákony. (Stačí konkrétně pro jeden libovolný konstituční zákon.)</p></li>
+<li><p>Napište matici rotace o úhel <span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> proti směru hodinových ručiček a napište matici k ní inverzní. Využijte výsledku k nalezení obrazu vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec u=\begin{pmatrix}1\\2\end{pmatrix}\)</span> při otočení o úhel <span class="math notranslate nohighlight">\(\displaystyle \theta\)</span> proti směru hodinových ručiček. (Inverzní matice vrací transformaci zpět, podrobněji v další přednášce.)</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Součin matice a vektoru je lineární kombinace sloupců matice, koeficienty jsou složky vektoru. Vektor musí mít tolik složek, kolik má matice sloupců. Součin <span class="math notranslate nohighlight">\(\displaystyle AB\)</span> počítáme po sloupcích, v <span class="math notranslate nohighlight">\(\displaystyle j\)</span>-tém sloupci je součin matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> s <span class="math notranslate nohighlight">\(\displaystyle j\)</span>-tým sloupcem matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span>. Jinak řečeno, prvek v <span class="math notranslate nohighlight">\(\displaystyle i\)</span>-tém řádku a <span class="math notranslate nohighlight">\(\displaystyle j\)</span>-tém sloupci je skalární součin <span class="math notranslate nohighlight">\(\displaystyle i\)</span>-tého řádku matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> a <span class="math notranslate nohighlight">\(\displaystyle j\)</span>-tého sloupce matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}1\cdot2+2\cdot1&amp;1\cdot0+2\cdot3\\1\cdot2+4\cdot1&amp;1\cdot0+4\cdot3\end{pmatrix}=\begin{pmatrix}4&amp;6\\6&amp;12\end{pmatrix}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle A\vec u=\begin{pmatrix}1\cdot2+2\cdot(-1)\\3\cdot2+(-1)\cdot(-1)\end{pmatrix}=\begin{pmatrix}0\\7\end{pmatrix}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}3&amp;-1\\1&amp;2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}4\\-1\end{pmatrix}\)</span>.</p></li>
+<li><p>Součin je lineární kombinace sloupců matice s koeficienty ze složek vektoru a výsledkem je opět vektor, který může mít jiný směr. Konstitutivní zákon spojuje podnět a odezvu. Například u Fourierova zákona <span class="math notranslate nohighlight">\(\displaystyle \vec q=-\lambda\nabla T\)</span> je podnětem gradient teploty a odezvou tok tepla. Je-li <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span> matice, popíše zákon i materiál, ve kterém tok nemíří přesně ve směru poklesu teploty.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle R_\theta=\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix}\)</span>. Inverzní matice otočí o stejný úhel zpět, <span class="math notranslate nohighlight">\(\displaystyle R_{-\theta}=\begin{pmatrix}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{pmatrix}\)</span>. Obraz vektoru je <span class="math notranslate nohighlight">\(\displaystyle R_\theta\vec u=\begin{pmatrix}\cos\theta-2\sin\theta\\\sin\theta+2\cos\theta\end{pmatrix}\)</span>.</p></li>
+</ol>
+</div>
+</section>
+<section id="kontrolni-otazky">
+<h3><span class="section-number">8.6.2. </span>Kontrolní otázky<a class="headerlink" href="#kontrolni-otazky" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Co udělá s jednotkovým čtvercem matice <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}3&amp;0\\0&amp;-1\end{pmatrix}\)</span>?</p></li>
+<li><p>Proč nelze posunutí zapsat maticí <span class="math notranslate nohighlight">\(\displaystyle 2\times2\)</span>?</p></li>
+<li><p>Napište matici, která rovinu nejprve zrcadlí podle osy <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a potom otočí o <span class="math notranslate nohighlight">\(\displaystyle 90^\circ\)</span>. Vyjde v opačném pořadí totéž?</p></li>
+<li><p>Křivka má řídicí body <span class="math notranslate nohighlight">\(\displaystyle (0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (0,2)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (2,2)\)</span>. Najděte bod pro <span class="math notranslate nohighlight">\(\displaystyle t=\frac12\)</span> a směry tečen na koncích.</p></li>
+<li><p>Jak navázat dvě Bézierovy křivky bez zlomu?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Třikrát ho protáhne vodorovně a překlopí pod osu <span class="math notranslate nohighlight">\(\displaystyle x\)</span>. Vznikne obdélník s vrcholy <span class="math notranslate nohighlight">\(\displaystyle (0,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (3,0)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (3,-1)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle (0,-1)\)</span>.</p></li>
+<li><p>Násobení maticí nechává počátek na místě, posunutí ho přemístí.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\)</span>. V opačném pořadí vyjde <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}0&amp;-1\\-1&amp;0\end{pmatrix}\)</span>, tedy něco jiného.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle P\left(\frac12\right)=\frac14(0,0)+\frac12(0,2)+\frac14(2,2)=(0{,}5;\ 1{,}5)\)</span>. Na začátku má tečna směr <span class="math notranslate nohighlight">\(\displaystyle (0,2)\)</span>, tedy svislý, na konci směr <span class="math notranslate nohighlight">\(\displaystyle (2,0)\)</span>, tedy vodorovný. Křivka zaobluje roh.</p></li>
+<li><p>Druhá začíná v koncovém bodě první. Společný bod a sousední řídicí body obou křivek leží na jedné přímce, společný bod mezi nimi.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../ode/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Diferenciální rovnice</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../inverzni_matice/index.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">9. </span>Determinant, inverze a vlastní směry</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vektory">8.1. Vektory</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vektory-v-rovine-a-v-prostoru">8.1.1. Vektory v rovině a v prostoru</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearni-kombinace">8.1.2. Lineární kombinace</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-a-jejich-soucin">8.2. Matice a jejich součin</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#neutralni-prvek-maticoveho-soucinu">8.2.1. Neutrální prvek maticového součinu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-rovnic-jako-maticovy-soucin">8.2.2. Soustava rovnic jako maticový součin</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maticovy-soucin-a-fyzikalni-zakony">8.2.3. Maticový součin a fyzikální zákony</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matice-jako-transformace-tvaru">8.3. Matice jako transformace tvaru</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otoceni-o-libovolny-uhel">8.3.1. Otočení o libovolný úhel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skladani-transformaci">8.3.2. Skládání transformací</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posunuti-a-homogenni-souradnice">8.4. Posunutí a homogenní souřadnice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bezierova-krivka">8.5. Bézierova křivka</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tecna-a-hladke-napojeni">8.5.1. Tečna a hladké napojení</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-se-krivky-a-matice-tak-dobre-snaseji">8.5.2. Proč se křivky a matice tak dobře snášejí</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">8.6. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">8.6.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">8.6.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

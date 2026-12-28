@@ -1,0 +1,1429 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>13. Od modelu k simulaci &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'soustavy/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="Vybrané postupy numerické matematiky" href="../numerika/index.html" />
+    <link rel="prev" title="12. Napětí a deformace" href="../mechanika/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Od modelu k simulaci</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-simulace">13.1. Proč simulace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-rovnic-jako-jedna-maticova-rovnice">13.2. Soustava rovnic jako jedna maticová rovnice</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reseni-pomoci-inverzni-matice">13.2.1. Řešení pomocí inverzní matice</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#teplota-desky-ve-ctyrech-uzlech">13.3. Teplota desky ve čtyřech uzlech</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jacobiho-metoda">13.3.1. Jacobiho metoda</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metoda-konecnych-prvku">13.4. Metoda konečných prvků</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nejmensi-priklad-tazeny-prut">13.4.1. Nejmenší příklad: tažený prut</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-simulace-potrebuje">13.4.2. Co simulace potřebuje</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#police-v-metode-konecnych-prvku">13.5. Police v metodě konečných prvků</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vliv-podepreni">13.5.1. Vliv podepření</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrola-vysledku">13.5.2. Kontrola výsledku</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#co-jsme-se-naucili-za-semestr">13.6. Co jsme se naučili za semestr</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">13.7. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">13.7.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">13.7.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="od-modelu-k-simulaci">
+<h1><span class="section-number">13. </span>Od modelu k simulaci<a class="headerlink" href="#od-modelu-k-simulaci" title="Link to this heading">#</a></h1>
+<div class="admonition-o-cem-je-tato-prednaska admonition">
+<p class="admonition-title">O čem je tato přednáška</p>
+<p><strong>Otázka z praxe.</strong> Program metody konečných prvků vykreslil průhyb police <span class="math notranslate nohighlight">\(\displaystyle 1{,}8\,\mathrm{mm}\)</span>. Ruční výpočet dává <span class="math notranslate nohighlight">\(\displaystyle 5{,}3\,\mathrm{mm}\)</span>. Komu věřit a proč se liší?</p>
+<p>Po této přednášce budete umět</p>
+<ul class="simple">
+<li><p>zapsat soustavu rovnic maticí a řešit ji postupným zpřesňováním,</p></li>
+<li><p>vysvětlit, jak se z rovnice pro materiál stane soustava rovnic pro uzly,</p></li>
+<li><p>vyjmenovat vstupy, které simulace potřebuje,</p></li>
+<li><p>poznat příliš hrubou síť a chybné podepření,</p></li>
+<li><p>zkontrolovat výsledek simulace ručním odhadem.</p></li>
+</ul>
+</div>
+<section id="proc-simulace">
+<h2><span class="section-number">13.1. </span>Proč simulace<a class="headerlink" href="#proc-simulace" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/yAozKR9QBls">Minivideo</a> </div>
+<p>Pro popis přírodních dějů je ideální jazyk derivací, protože umožňuje pracovat s okamžitými rychlostmi změn fyzikálních veličin. Pokud mechanismus děje známe, je snadné naformulovat pomocí derivací příslušný matematický model, poté ovšem přijde fáze řešení. Tady málokdy vystačíme s analytickými metodami, které jsme si ukázali v přednášce věnované diferenciálním rovnicím. Často se uchylujeme k numerickému řešení. V naprosté většině případů se toto řešení redukuje na řešení soustav lineárních rovnic. Tyto soustavy ovšem bývají obrovské, řádově obsahující tisíce rovnic a neznámých a proto středoškolské metody nejsou použitelné (například nejsou dostatečně rychlé, nebo mohou být numericky nestabilní). Z tohoto důvodu je nutné se problematice soustav rovnic věnovat podrobněji.</p>
+<p>Pro polici, homogenní stěnu nebo kvádr umíme rovnice vyřešit na papíře. Židle, úhelník nebo dílec s otvory mají tvar, pro který žádný vzorec není. Počítač ale vzorec nepotřebuje. Těleso rozdělí na mnoho malých jednoduchých částí a místo neznámé funkce hledá její hodnoty v konečném počtu bodů. Tomu se říká <em>diskretizace</em>. Z diferenciální rovnice vznikne <strong>soustava lineárních rovnic</strong>, často o tisících až milionech neznámých.</p>
+<p>Se soustavami jsme se setkali i jinde. Nalezení vlastních směrů matice je zásadní pro zjednodušení popisu anizotropního materiálu, protože díky tomu, že matice má v soustavě respektující vlastní směry diagonální tvar, se redukuje počet materiálových konstant. Hledání těchto směrů je vlastně řešení soustavy lineárních rovnic. Situace je relativně jednoduchá, protože soustava má dimenzi dva nebo tři a k tomu nekonečně mnoho řešení, což výpočty urychluje. (Například ve dvourozměrném případě to znamená, že jedna rovnice je násobkem druhé a nemusíme ji uvažovat.)</p>
+<p>Podrobněji viz <a class="reference external" href="https://user.mendelu.cz/marik/mtk/soustavy_motivace.pdf">zde</a>. Numerický výpočet vlastních čísel <a class="reference external" href="https://sagecell.sagemath.org/?z=eJyVVbtu4zgU7Q34H4gEgaWBVhtnMY0BFe4WWGyQYpDGMRa0zNiMJZLDh2LpH_IBi6lSThHMF2Qb2f-194qS7HiSYgxDosjLc1-Hh-fkRktS0SUV0pGcWp5yUpRKptxSUmTUWMFJyk1GyeG7YBsrdRkPB-fkRlpGFIAIupZLwbrFA4qSS56RJcvYhsiFppVrbRxCVvBugL4wYWVr_MBIzioOD2E4WjEL7849-pFW-m235UYzk_GckTU3Vq40zYmWVSYrBrYNnosJmv6N6TEEN2XOrObpBrNSsuKWFxD6kt1zwcEFIA8HPFdSWyJcrkpCDRGqn4NCqUzajC9iVeII11VmewPD6EJqgdNGGESbJkLFVGtaBrPZVTSeR7Nx9Md8HhJyjg2on0X9cgis_u67wYaDx4gUJAH3ccYFzVYx46tgCvtgY1G_Krl7YrYtTv2SrsnuqX4xLGvqhnXe_8AAIDmyYvYfk1LAWQUumoaT4QBgyNR5fPCYuyyYRi70C5pZB1kEB99C6jyYuvD3kykXhujkOhlfwm84cOusBNDZ1ScwVByfmoqlzJtXEJJ7qQknXBD4XrHgOpxDOh2HTM50ORx0VAKco-LBMJUm4CGUEMaGCxzPQ_RhvmobnPo6coZhHTvqPJh2Bg4BEHUj3XDgmQiuT4vWoDlEa3cj4Dskb8mNZVGaCxuctQS8ExfmTpxdTMN-5fb4pE3IhTm7eGyY0bXVNxVOYc8Q1hPkLboBguP52EggR84P5xGWMulUihyZ3InGSdE4yX9hZ-_uLymslhARFwXTlZDG8g72wKUiKuIvoSerhXYYJYUsqKifO694HKXbPVEjdt86MEi4WYZ3AOJi4TCTB2AFKELGDzXoNetQyd8--p1hEKS3u2YPXl2W0lCQitK3cNLFT3PgVTPVRi_e33AM6GXqQ0C6PQV8bwMWRGm6gbQ2JShZwYTXv9x1CggjJEpDLTy6xWwSXc7JG7745hG1_xd54_YgL6-op_tnXOysvJTuvmEWcglNbkQz-UkoiKd4_QIcr7-_R_K2CjdNCngfvL0sgFy-eqci7utz5D3EJg0H93wVEbo1EAwIa2zcAnXWBOPoKiKwaHjFkmB8FX32ykO3YAn2s8s5fsR4GfhyR2TBBeJ8vgybJQPJWW4zFoz-7K8Mf1E0p788SW7UOGhCmXHAh_9BUToNGA7K1mD8kUEf4hg-4FqIocLWMo2JBdtkayJSJiU8144lbeiKZgxskpFh3OQ8Hf2Uwi2vHDSqonCWlHT7_7itX-EWgCOGNW7G3T1wtJsaxVIbjNhX2N3OZ2zFQDAb4GR0c9xvX4OmE2v5GIT_A0gl31s=&amp;lang=python&amp;interacts=eJyLjgUAARUAuQ==">zde</a></p>
+<p>Přednáška proto začne soustavami a potom se vrátí k polici.</p>
+</section>
+<section id="soustava-rovnic-jako-jedna-maticova-rovnice">
+<h2><span class="section-number">13.2. </span>Soustava rovnic jako jedna maticová rovnice<a class="headerlink" href="#soustava-rovnic-jako-jedna-maticova-rovnice" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/E1Ey_xz6_ig">Minivideo</a> </div>
+<p>Uvažujme následující tři problémy:</p>
+<ol class="arabic simple">
+<li><p>Najděte všechna reálná čísla <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span>, splňující dvojici rovnic <div class="math notranslate nohighlight">
+\[\begin{split} \begin{aligned}   4x_1&amp;+5x_2=7\\   \phantom{4}x_1&amp;-2x_2=4 \end{aligned} \end{split}\]</div>
+</p></li>
+<li><p>Najděte všechna reálná čísla <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span>, splňující vektorovou rovnici <div class="math notranslate nohighlight">
+\[\begin{split}   \begin{aligned} \begin{pmatrix}       4\\1     \end{pmatrix}     x_1     +     \begin{pmatrix}       5\\-2     \end{pmatrix}     x_2     =     \begin{pmatrix}       7\\4     \end{pmatrix}   \end{aligned}\end{split}\]</div>
+</p></li>
+<li><p>Najděte všechna reálná čísla <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span>, splňující maticovou rovnici <div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}     \begin{pmatrix}       4&amp;5\\1&amp;-2     \end{pmatrix}     \begin{pmatrix}       x_1\\x_2     \end{pmatrix}     =     \begin{pmatrix}       7\\4     \end{pmatrix}   \end{aligned} \end{split}\]</div>
+</p></li>
+</ol>
+<p>Všechny problémy jsou ekvivalentní a jedná se o jiný zápis téhož.
+Jednou však používáme soustavu rovnic, vektory a jejich lineární
+kombinaci a jednou matice a maticový součin!</p>
+<p>Obecně zapisujeme soustavu ve tvaru</p>
+<div class="math notranslate nohighlight" id="equation-so-axb">
+<span class="eqno">(13.1)<a class="headerlink" href="#equation-so-axb" title="Link to this equation">#</a></span>\[AX=B,\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle A\)</span> je matice soustavy, <span class="math notranslate nohighlight">\(\displaystyle X\)</span> sloupec neznámých a <span class="math notranslate nohighlight">\(\displaystyle B\)</span> sloupec pravých stran. V mechanice bude <span class="math notranslate nohighlight">\(\displaystyle A\)</span> popisovat tuhost výrobku, <span class="math notranslate nohighlight">\(\displaystyle B\)</span> zatížení a <span class="math notranslate nohighlight">\(\displaystyle X\)</span> hledané posunutí.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-0">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.1 </span> (Soustava lineárních rovnic: obecná definice)</p>
+<section class="algorithm-content" id="proof-content">
+<div class="proof definition admonition" id="definition-1">
+<p class="admonition-title" id="definition-1"><span class="caption-number">Definice </span> (Soustava lineárních rovnic)</p>
+<section class="definition-content" id="proof-content">
+<p><em>Soustavou <span class="math notranslate nohighlight">\(\displaystyle m\)</span> lineárních rovnic  o <span class="math notranslate nohighlight">\(\displaystyle n\)</span> neznámých</em> nazýváme soustavu rovnic</p>
+<div class="math notranslate nohighlight" id="equation-soustava1">
+<span class="eqno">(13.2)<a class="headerlink" href="#equation-soustava1" title="Link to this equation">#</a></span>\[\begin{split}  \begin{gathered}   a_{11}x_1+a_{12}x_2+a_{13}x_3+\cdots+a_{1n}x_n=b_1 \\   a_{21}x_1+a_{22}x_2+a_{23}x_3+\cdots+a_{2n}x_n=b_2 \\   a_{31}x_1+a_{32}x_2+a_{33}x_3+\cdots+a_{3n}x_n=b_3 \\   \vdots \\   a_{m1}x_1+a_{m2}x_2+a_{m3}x_3+\cdots+a_{mn}x_n=b_m \end{gathered} \end{split}\]</div>
+<p>Proměnné <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span>, …, <span class="math notranslate nohighlight">\(\displaystyle x_n\)</span> nazýváme <em>neznámé</em>. Reálná čísla <span class="math notranslate nohighlight">\(\displaystyle a_{ij}\)</span> nazýváme <em>koeficienty levých stran</em>, reálná čísla <span class="math notranslate nohighlight">\(\displaystyle b_i\)</span> <em>koeficienty pravých stran</em> soustavy rovnic. <em>Řešením soustavy rovnic</em> rozumíme uspořádanou <span class="math notranslate nohighlight">\(\displaystyle n\)</span>-tici reálných čísel <span class="math notranslate nohighlight">\(\displaystyle [t_1, t_2, \ldots, t_n]\)</span> po jejichž dosazení za neznámé (v tomto pořadí) do soustavy dostaneme ve všech rovnicích identity.</p>
+</section>
+</div><div class="proof definition admonition" id="definition-2">
+<p class="admonition-title" id="definition-2"><span class="caption-number">Definice </span> (Matice soustavy)</p>
+<section class="definition-content" id="proof-content">
+<p>Matici
+<div class="math notranslate nohighlight">
+\[\begin{split}
+   A=\left(
+    \begin{matrix}
+      a_{11}&amp; a_{12}&amp; a_{13}&amp; \cdots{}&amp; a_{1n}\\
+      a_{21}&amp; a_{22}&amp; a_{23}&amp; \cdots{}&amp; a_{2n}\\
+      \vdots{} &amp;\vdots{}&amp; {} &amp;\ddots{}&amp; \vdots{}\\
+      a_{m1}&amp; a_{m2}&amp; a_{m3}&amp; \cdots{}&amp; a_{mn}\\      
+    \end{matrix}\right)
+  \end{split}\]</div>
+
+nazýváme <em>maticí soustavy</em> <a class="reference internal" href="#equation-soustava1">(13.2)</a>.
+Matici <div class="math notranslate nohighlight">
+\[\begin{split}
+A_r=\left(
+  \begin{array}{ccccc|c}
+    a_{11}&amp; a_{12}&amp; a_{13}&amp; \cdots{}&amp; a_{1n}&amp;b_1\\
+    a_{21}&amp; a_{22}&amp; a_{23}&amp; \cdots{}&amp; a_{2n}&amp;b_2\\
+    \vdots{} &amp;\vdots{}&amp; {} &amp;\ddots{}&amp; \vdots{}&amp;\vdots\\
+    a_{m1}&amp; a_{m2}&amp; a_{m3}&amp; \cdots{}&amp; a_{mn}&amp;b_m\\
+  \end{array}
+\right)
+\end{split}\]</div>
+
+nazýváme <em>rozšířenou maticí soustavy</em> <a class="reference internal" href="#equation-soustava1">(13.2)</a>.</p>
+</section>
+</div></section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-3">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.2 </span> (Vektorový a maticový zápis soustavy)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Soustavu <a class="reference internal" href="#equation-soustava1">(13.2)</a> lze ekvivalentně přepsat do vektorového
+tvaru
+ <div class="math notranslate nohighlight">
+\[\begin{split}    \begin{pmatrix}      a_{11}\\a_{21}\\\vdots\\a_{m1}    \end{pmatrix}    x_1+    \begin{pmatrix}      a_{12}\\a_{22}\\\vdots\\a_{m2}    \end{pmatrix}    x_2+    \begin{pmatrix}      a_{13}\\a_{23}\\\vdots\\a_{m3}    \end{pmatrix}    x_3+\cdots+    \begin{pmatrix}      a_{1n}\\a_{2n}\\\vdots\\a_{mn}    \end{pmatrix}    x_n=     \begin{pmatrix}      b_{1}\\b_{2}\\\vdots\\b_{m}    \end{pmatrix}. \end{split}\]</div>
+
+Vidíme tedy, že se vlastně jedná o problém, vyjádřit vektor složený
+z čísel na pravé straně soustavy rovnic jako  lineární
+kombinaci vektorů, které tvoří sloupce  matice
+soustavy.</p>
+<p>Soustavu <a class="reference internal" href="#equation-soustava1">(13.2)</a> lze ekvivalentně přepsat do maticového
+tvaru pomocí  maticového součinu
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left(
+    \begin{matrix}
+      a_{11}&amp; a_{12}&amp; \cdots{}&amp; a_{1n}\\
+      a_{21}&amp; a_{22}&amp;  \cdots{}&amp; a_{2n}\\
+      \vdots{} &amp;\vdots{} &amp;\ddots{}&amp; \vdots{}\\
+      a_{m1}&amp; a_{m2}&amp;  \cdots{}&amp; a_{mn}\\
+    \end{matrix}\right) 
+\left(  \begin{matrix}
+    x_1\\x_2\\ \vdots \\x_n
+  \end{matrix}
+\right)    = \left(  \begin{matrix}
+    b_1\\b_2\\ \vdots \\b_m
+  \end{matrix}
+\right).
+\end{split}\]</div>
+
+Tento tvar se používá často v inženýrských výpočtech pro
+úspornost. Symbolicky zpravidla píšeme soustavu lineárních rovnic ve
+tvaru
+<div class="math notranslate nohighlight">
+\[
+    A\vec x=\vec b,
+    \]</div>
+
+nebo <div class="math notranslate nohighlight">
+\[AX=B\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle A\)</span> je  matice soustavy a <span class="math notranslate nohighlight">\(\displaystyle \vec b\)</span> resp. <span class="math notranslate nohighlight">\(\displaystyle B\)</span> je vektor pravých stran.</p>
+</section>
+</div><section id="reseni-pomoci-inverzni-matice">
+<h3><span class="section-number">13.2.1. </span>Řešení pomocí inverzní matice<a class="headerlink" href="#reseni-pomoci-inverzni-matice" title="Link to this heading">#</a></h3>
+<div class="Ylink">  <a href="https://youtu.be/YpbOWJ_6ZS4">Minivideo</a> </div>
+
+<div class='obtekat'>
+<figure class="align-default" id="id1">
+<img alt="../_images/matrix.jpg" src="../_images/matrix.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.1 </span><span class="caption-text">Inverzní matice umožní zapsat elegantně řešení i neuvěřitelně komplexní a složité soustavy rovnic. Pro praktické počítání se však tato metoda moc nehodí a budeme ji muset ještě o něco vylepšit na iterační metodu. Zdroj: pixabay.com.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Víme už, že pomocí maticového násobení je možné soustavu lineárních rovnic zapsat ve tvaru <div class="math notranslate nohighlight">
+\[AX=B.\]</div>
+ Pokud má matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> inverzní matici, můžeme pomocí této matice soustavu vyřešit. Po vynásobení rovnice inverzní maticí zleva dostáváme
+<div class="math notranslate nohighlight">
+\[A^{-1}(AX)=A^{-1}B\]</div>
+
+a po uplatnění asociativního zákona
+<div class="math notranslate nohighlight">
+\[(A^{-1}A)X=A^{-1}B.\]</div>
+
+Protože výraz v závorce je součinem matice s maticí inverzní, je tento
+součin roven jednotkové matici, která je neutrálním prvkem při
+násobení a proto okamžitě dostáváme řešení soustavy ve tvaru
+<div class="math notranslate nohighlight">
+\[X=A^{-1}B.\]</div>
+
+Jako přirozený důsledek vidíme, že řešení je určeno
+jednoznačně. Známe-li inverzní matici, můžeme řešení dokonce vypočítat
+pro libovolnou pravou stranu velmi pohodlně a rychle pomocí maticového
+násobení. Bohužel, výpočet inverzní matice je zpravidla velmi drahý
+(vyžaduje velké množství operací) a numericky málo stabilní. Proto je
+tento postup užitečným teoretickým nástrojem, ale v praxi postupujeme
+poněkud odlišně.</p>
+<p>Inverzní matici má čtvercová matice <span class="math notranslate nohighlight">\(\displaystyle A\)</span> právě tehdy, když má nenulový determinant. Podmínka <span class="math notranslate nohighlight">\(\displaystyle \det A\neq0\)</span> tedy stačí k tomu, aby soustava měla řešení a aby toto řešení bylo jediné.</p>
+<p>Výjimkou, u které je výpočet inverzní matice snadný, je <em>diagonální matice</em>, tj. matice, která má nenulové prvky jenom na hlavní diagonále. Diagonální matice se násobí tak, že se vynásobí odpovídající prvky na diagonále. Aby v součinu vyšly jedničky, stačí čísla na diagonále nahradit převrácenými hodnotami,
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}2&amp;0\\0&amp;5\end{pmatrix}^{-1}=\begin{pmatrix}\frac12&amp;0\\0&amp;\frac15\end{pmatrix}.\end{split}\]</div>
+
+Této vlastnosti využívají iterační metody, ke kterým se dostaneme za chvíli.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-4">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.3 </span> (Inverzní matice k diagonální matici)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Diagonální matice (tj. matice, které mají nenulové prvky jenom na hlavní
+diagonále) se vzhledem k násobení chovají velice hezky: součinem je
+taková matice, která je diagonální a na hlavní diagonále má prvky
+vytvořené jako součin odpovídajících prvků násobených matic.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}  2&amp;0&amp;0 \\  0&amp;3&amp;0 \\  0&amp;0&amp;12  \end{pmatrix}\begin{pmatrix}  5&amp;0&amp;0 \\  0&amp;7&amp;0 \\  0&amp;0&amp;1  \end{pmatrix}=\begin{pmatrix}  10&amp;0&amp;0 \\  0&amp;21&amp;0 \\  0&amp;0&amp;12  \end{pmatrix}\end{split}\]</div>
+<p>Proto je snadné zařídit, aby v hlavní diagonále vyšly jedničky. Stačí
+uvažovat podobně jako v následujícím příkladě.
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}  2&amp;0&amp;0 \\  0&amp;3&amp;0 \\  0&amp;0&amp;12  \end{pmatrix}\begin{pmatrix}  \frac 12&amp;0&amp;0 \\  0&amp;\frac 13&amp;0 \\  0&amp;0&amp;\frac1{12}  \end{pmatrix}=\begin{pmatrix}  1&amp;0&amp;0 \\  0&amp;1&amp;0 \\  0&amp;0&amp;1  \end{pmatrix}\end{split}\]</div>
+
+a tedy
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}  2&amp;0&amp;0 \\  0&amp;3&amp;0 \\  0&amp;0&amp;12  \end{pmatrix}^{-1}=\begin{pmatrix}  \frac 12&amp;0&amp;0 \\  0&amp;\frac 13&amp;0 \\  0&amp;0&amp;\frac1{12}  \end{pmatrix}.\end{split}\]</div>
+</p>
+</section>
+</div></section>
+</section>
+<section id="teplota-desky-ve-ctyrech-uzlech">
+<span id="pr-soustavy-teplota-desky-ve-ctyrech-uzlech"></span><h2><span class="section-number">13.3. </span>Teplota desky ve čtyřech uzlech<a class="headerlink" href="#teplota-desky-ve-ctyrech-uzlech" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/xV46lYgdHSQ">Minivideo</a> </div>
+<div class='obtekat'>
+<figure class="align-default" id="id2">
+<img alt="../_images/deska.png" src="../_images/deska.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.2 </span><span class="caption-text">Rozložení teploty na tepelně vodivé desce je možné přibližně zkoumat metodami lineární algebry. A až na některé triviální případy jinou možnost vlastně nemáme, protože přesné řešení rovnice vedení tepla je v prakticky zajímavých případech nereálné. Podobně to je s mechanickým namáháním nebo transportem látek porézním prostředím.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<p>Uvažujme čtvercovou desku, kterou si rozdělíme sítí na <span class="math notranslate nohighlight">\(\displaystyle 12\)</span> uzlových bodů
+(rohy zanedbáme) jak je uvedeno na obrázku.  V uzlových bodech na
+okraji desky je teplota zadána (okrajová podmínka), zajímá nás
+rozložení teploty v ostatních uzlových bodech.</p>
+<p>Učiníme (poměrně realistický) předpoklad, že teplota v každém uzlovém
+bodě je díky tepelné vodivosti desky ovlivněna sousedními uzlovými
+body. Každý sousední bod má stejný vliv, proto teplota v uzlovém bodě
+bude přibližně rovna aritmetickému průměru teplot v sousedních
+bodech. Kvantitativně zformulováno, platí</p>
+<div class="math notranslate nohighlight" id="equation-s1">
+<span class="eqno">(13.3)<a class="headerlink" href="#equation-s1" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}  x_1&amp;=\frac 14(10+20+x_2+x_4)\\  x_2&amp;=\frac 14(20+40+x_1+x_3)\\  x_3&amp;=\frac 14(30+40+x_2+x_4)\\  x_4&amp;=\frac 14(10+30+x_1+x_3)\end{aligned}\end{split}\]</div>
+<p>anebo po úpravě
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+  4x_1-x_2-\qquad x_4&amp;=30\\
+  -x_1+4x_2-x_3\qquad&amp;=60\\
+  \qquad-x_2+4x_3-x_4&amp;=70\\
+  -x_1\qquad-x_3+4x_4&amp;=40
+\end{aligned}
+\end{split}\]</div>
+
+Dostali jsme soustavu lineárních rovnic o čtyřech neznámých. Tuto úlohu je možno zformulovat pomocí maticového násobení (s vynechanými nulami uvnitř matice)
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} \phantom{-}4&amp;-1&amp;&amp;-1\\ -1&amp; \phantom{-}4&amp;-1&amp;\\ &amp;-1&amp; \phantom{-}4&amp;-1\\ -1&amp;&amp;-1&amp; \phantom{-}4\end{pmatrix}\begin{pmatrix}  x_1\\x_2\\x_3\\x_4\end{pmatrix} = \begin{pmatrix}  30\\60\\70\\40\end{pmatrix}.\end{split}\]</div>
+
+Úloha je tedy převoditelná na úlohu řešení soustavy lineárních
+rovnic. Pro podrobnější popis použijeme stejnou myšlenku, ale mnohem
+více uzlových bodů. Postup je stejný, pouze vznikne soustava s více
+neznámými a více rovnicemi.</p>
+<p><strong>Poznámka.</strong> Rovnice popisující vedení tepla na základě fyzikálních
+principů je poměrně komplikovaně řešitelná a proto se zpravidla
+převádí na problém lineární algebry. Může to znít překvapivě, ale
+skončíme u něčeho podobného jako v našem jednoduchoučkém modelu. Výše
+uvedený postup se nazývá metoda konečných diferencí, ale jsou i další
+metody, například metoda konečných prvků. Společným znakem je
+rozdělení oblasti našeho zájmu na velké množství bodů a aproximace
+fyzikálních zákonů pro sledovaný jev v každém bodě pomocí lineární
+rovnice. Tím vznikne úloha na řešení soustavy rovnic. Používá se k
+modelování proudění tepla nebo vody, k modelování mechanického
+namáhání od jednoduchých nosníků po komplikované konstrukce nebo stromy.
+Soustava vytvořená pomocí takových modelů je velmi řídká, má hodně
+nul. Je proto možné ji rychle vyřešit i v případě tisíců rovnic.</p>
+<section id="jacobiho-metoda">
+<h3><span class="section-number">13.3.1. </span>Jacobiho metoda<a class="headerlink" href="#jacobiho-metoda" title="Link to this heading">#</a></h3>
+<p>Soustavu <a class="reference internal" href="#equation-s1">(13.3)</a> je možno vyřešit <em>iterační metodou</em>. To znamená, že opakujeme stále stejný výpočet a výsledek jednoho kroku použijeme jako vstup do kroku dalšího. Výsledkem je stále přesnější odhad řešení. Představíme si nejjednodušší, přesto však velmi mocnou metodu, <em>Jacobiho metodu</em>.</p>
+<p>Z první rovnice známe <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span>, z druhé <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span> a tak dále, vždy pomocí ostatních neznámých. Přesně v tomto tvaru je soustava <a class="reference internal" href="#equation-s1">(13.3)</a>. Zvolíme libovolný odhad, dosadíme ho do pravých stran a dostaneme lepší odhad. Postup opakujeme, dokud nejsou dvě následující iterace dostatečně blízké. Osamostatnit neznámé na diagonále je snadné právě proto, že inverzní matici k diagonální matici najdeme pomocí převrácených hodnot.</p>
+<p><strong>Příklad.</strong> Začneme nulovým odhadem. V prvním kroku je
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}x_1&amp;=\tfrac14(10+20+0+0)=7{,}5,&amp;x_2&amp;=\tfrac14(20+40+0+0)=15,\\x_3&amp;=\tfrac14(30+40+0+0)=17{,}5,&amp;x_4&amp;=\tfrac14(10+30+0+0)=10.\end{aligned}\end{split}\]</div>
+
+Tyto hodnoty dosadíme znovu, například <span class="math notranslate nohighlight">\(\displaystyle x_1=\frac14(30+15+10)=13{,}75\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Krok</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\displaystyle x_1\)</span></p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\displaystyle x_2\)</span></p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\displaystyle x_3\)</span></p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\displaystyle x_4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>7,50</p></td>
+<td class="text-right"><p>15,00</p></td>
+<td class="text-right"><p>17,50</p></td>
+<td class="text-right"><p>10,00</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>13,75</p></td>
+<td class="text-right"><p>21,25</p></td>
+<td class="text-right"><p>23,75</p></td>
+<td class="text-right"><p>16,25</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>16,88</p></td>
+<td class="text-right"><p>24,38</p></td>
+<td class="text-right"><p>26,88</p></td>
+<td class="text-right"><p>19,38</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>18,44</p></td>
+<td class="text-right"><p>25,94</p></td>
+<td class="text-right"><p>28,44</p></td>
+<td class="text-right"><p>20,94</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8</p></td>
+<td class="text-right"><p>19,90</p></td>
+<td class="text-right"><p>27,40</p></td>
+<td class="text-right"><p>29,90</p></td>
+<td class="text-right"><p>22,40</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>12</p></td>
+<td class="text-right"><p>19,99</p></td>
+<td class="text-right"><p>27,49</p></td>
+<td class="text-right"><p>29,99</p></td>
+<td class="text-right"><p>22,49</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hodnoty se blíží k řešení <span class="math notranslate nohighlight">\(\displaystyle 20\)</span>; <span class="math notranslate nohighlight">\(\displaystyle 27{,}5\)</span>; <span class="math notranslate nohighlight">\(\displaystyle 30\)</span>; <span class="math notranslate nohighlight">\(\displaystyle 22{,}5\)</span>. Chyba se s každým krokem zmenší na polovinu. Správnost ověříme dosazením, například <span class="math notranslate nohighlight">\(\displaystyle \frac14(30+27{,}5+22{,}5)=20\)</span>.</p>
+<p>Metoda má jednoduchou fyzikální představu. Každý bod opakovaně přebírá průměr svých sousedů, až se teploty vyrovnají.</p>
+<p><strong>Kdy to funguje.</strong> Předchozí postup je možné použít jenom v případě, že
+iterační proces konverguje, tj. ustaluje se. Pokud by nekonvergoval, není možné o
+řešení rovnice nic říct, pouze to, že Jacobiho metoda
+nefunguje. Postačující podmínka, kdy Jacobiho metoda konverguje, je
+aby každý řádek měl v hlavní diagonále číslo, které je v absolutní
+hodnotě větší než je součet absolutních hodnot zbylých čísel v tomto
+řádku. Zde je <span class="math notranslate nohighlight">\(\displaystyle 4&gt;1+1\)</span>. Matice, která splňuje tuto podmínku se nazývá <em>řádkově ostře
+diagonálně dominantní matice</em> a pro takovou matici Jacobiho metoda
+konverguje. I přes
+jednoduchost tohoto kriteria se s diagonálně dominantními maticemi
+setkáváme v aplikacích poměrně často. Podíváme-li se, jak byla
+odvozena soustava popisující rozložení teploty na tepelně vodivé
+desce (požadavek, že teplota je průměrem teplot okolních bodů), není to až takové překvapení.</p>
+<p>Podobnými iteračními metodami je možné efektivně řešit soustavy o
+tisících rovnic a neznámých. Výpočty probíhají rychle a nejsou náročné
+na paměť jako u přímých metod, známých například ze střední
+školy. Tímto způsobem se řeší soustavy rovnic při modelování namáhání
+konstrukcí, vedení tepla, proudění vody apod.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Desku rozdělíme jemnější sítí na <span class="math notranslate nohighlight">\(\displaystyle 100\times100\)</span> vnitřních uzlů. Kolik má soustava neznámých? Kolik nenulových čísel je v jednom řádku matice?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Neznámých je <span class="math notranslate nohighlight">\(\displaystyle 10\,000\)</span> a matice má sto milionů prvků. V každém řádku je ale nejvýš pět nenulových čísel, jedno pro uzel sám a čtyři pro sousedy. Takové matici říkáme <em>řídká</em>. Program ukládá jen nenulové prvky, a proto zvládne i miliony neznámých.</p>
+</div>
+<div class="proof algorithm dropdown admonition" id="algorithm-5">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.4 </span> (Deska: zápis pomocí lineární kombinace vektorů, výpočty online)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Následující text je motivační příklad ukazující aplikaci soustav lineárních rovnic na problém vedení tepla, souvislost s maticovým počtem a zejména přirozenou numerickou metodu řešení soustavy rovnic.</p>
+<p>Ukážeme, že pomocí lineární algebry a maticového počtu je možno popsat funkci dvou proměnných popisující rozložení teploty na tepelně vodivé desce. Postup je takový, že budeme sledovat teplotu v referenčních bodech. Požadavek, že teploty v okolních bodech mají odpovídat našim představám o vedení tepla vyjádříme kvantitativně pomocí vhodné matice.</p>
+<p>Tuto úlohu je možno zformulovat pomocí lineární kombinace
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}  4\\-1\\0\\-1\end{pmatrix} x_1+\begin{pmatrix}  -1\\4\\-1\\0\end{pmatrix} x_2+\begin{pmatrix}  0\\-1\\4\\-1\end{pmatrix} x_3+\begin{pmatrix}  -1\\0\\-1\\4\end{pmatrix} x_4 = \begin{pmatrix}  30\\60\\70\\40\end{pmatrix}. \end{split}\]</div>
+</p>
+<p>Soustavu je možné vyřešit i na počítači.</p>
+<p><a class="reference external" href="https://sagecell.sagemath.org/?z=eJxljcEKgzAMhu-C75Cb6Ra2WMsGAw_6FAXx0IPbPGhHlS2PvzoYIoaEhD__l1Tl4ObQCzYNU06xWmp-nThOe61VaVKvUMF0YboymWV1moMbp5efOoy2twuYSQ6iQQoQk0XNrqjkJJqkIDE7dHr6DyBWB3us1dlsQc30zx149wF66EeI4qMD1KxuaQIxbDluDi4v0KovMJNFkw==&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">Online výpočet maticově.</a></p>
+<p><a class="reference external" href="https://sagecell.sagemath.org/?z=eJxdj81qwzAQhO8Gv8NALlJtqPVzKvhhVEdJRM3KyKqr-Om7JiYxWZjDMszsfkW1RbfFtMWih-7ag4ATpji47AcKIDdnt3gKdXWJCQGBkBxdPYTu5Fddgaco6kmoT_shVNforim6KVZKbF3Lndt8BsXlPtyQ_TTGvOf0M8chyznVFCPl7pqnax7uo3V37fGmec--AHv-jheWYVnafvod48pMmFLE2Y0zY2Wf3MCUdTXf4p8Qh4YN5IQ1fie3hsxA8-jP_ucflI1XEg==&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">Online výpočet rovnicemi.</a></p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-6">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.5 </span> (Jacobiho metoda maticově a podmínky konvergence)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Výše jsme viděli, že je jednoduché najít inverzní
+matici k matici diagonální. Toho využijeme pro řešení soustavy
+lineárních rovnic iterační metodou. Představíme si nejjednodušší, přesto však velmi mocnou metodu, <strong>Jacobiho metodu</strong>.</p>
+<p>Výše jsme modelovali rozložení teploty ve dvourozměrné
+desce pomocí soustavy rovnic
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix} \phantom{-}4&amp;-1&amp; \phantom{-}0&amp;-1\\ -1&amp; \phantom{-}4&amp;-1&amp; \phantom{-}0\\ \phantom{-}0 &amp;-1&amp; \phantom{-}4&amp;-1\\ -1&amp; \phantom{-}0&amp;-1&amp; \phantom{-}4\end{pmatrix}\begin{pmatrix}  x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}  30\\60\\70\\40\end{pmatrix}.\end{split}\]</div>
+
+Pro
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{pmatrix} \phantom{-}4&amp;-1&amp; \phantom{-}0&amp;-1\\ -1&amp; \phantom{-}4&amp;-1&amp; \phantom{-}0\\ \phantom{-}0 &amp;-1&amp; \phantom{-}4&amp;-1\\ -1&amp; \phantom{-}0&amp;-1&amp; \phantom{-}4\end{pmatrix}, \quad X=\begin{pmatrix}  x_1\\x_2\\x_3\\x_4\end{pmatrix},\quad B=\begin{pmatrix}  30\\60\\70\\40\end{pmatrix}\end{split}\]</div>
+ tedy</p>
+<div class="math notranslate nohighlight" id="equation-soustava1b">
+<span class="eqno">(13.4)<a class="headerlink" href="#equation-soustava1b" title="Link to this equation">#</a></span>\[AX=B.\]</div>
+<p>Rozdělíme matici <span class="math notranslate nohighlight">\(\displaystyle A\)</span> na součet diagonální matice a matice s nulami v hlavní diagonále, tj. na součet matic
+<div class="math notranslate nohighlight">
+\[\begin{split}D=\begin{pmatrix} 4&amp;0&amp;0&amp;0\\ 0&amp; 4&amp;0&amp;0\\0 &amp;0&amp; 4&amp;0\\ 0&amp;0&amp;0&amp; 4\end{pmatrix}\quad \text{a}\quad T=\begin{pmatrix} \phantom{-}0&amp;-1&amp; \phantom{-}0&amp;-1\\ -1&amp; \phantom{-}0&amp;-1&amp; \phantom{-}0\\ \phantom{-}0 &amp;-1&amp; \phantom{-}0&amp;-1\\ -1&amp; \phantom{-}0&amp;-1&amp; \phantom{-}0\end{pmatrix}\end{split}\]</div>
+
+Potom můžeme psát rovnici ve tvaru
+<div class="math notranslate nohighlight">
+\[(D+T)X=B\]</div>
+
+a odsud
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}DX+TX&amp;=B\\ DX&amp;=B-TX\end{aligned}\end{split}\]</div>
+ a využitím inverzní matice</p>
+<div class="math notranslate nohighlight" id="equation-soustava2b">
+<span class="eqno">(13.5)<a class="headerlink" href="#equation-soustava2b" title="Link to this equation">#</a></span>\[X=D^{-1}(B-TX).\]</div>
+<p>Definujme nyní iterační vzorec</p>
+<div class="math notranslate nohighlight" id="equation-soustava3b">
+<span class="eqno">(13.6)<a class="headerlink" href="#equation-soustava3b" title="Link to this equation">#</a></span>\[X_{k+1}=D^{-1}(B-TX_k).\]</div>
+<p>Podobně jako u Markovových řetězců můžeme najít postupnými iteracemi z
+vhodného (nebo libovolného) počátečního stavu stacionární stav, kdy se
+<span class="math notranslate nohighlight">\(\displaystyle X_k\)</span> dalšími iteracemi nemění a tím dostaneme řešení rovnice <a class="reference internal" href="#equation-soustava2b">(13.5)</a>,
+která je ekvivalentní rovnici <a class="reference internal" href="#equation-soustava1b">(13.4)</a>. Protože inverzní matici počítáme
+pro matici diagonální, je tento výpočet velice rychlý a levný. Vlastně
+není vůbec nutné mít k dispozici maticový počet. Iterace dostaneme
+tak, že z první rovnice osamostatníme <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span>, z druhé rovnice <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span>
+atd. Výchozí odhad dosadíme do pravých stran a obdržíme zpřesněný
+odhad. Postup opakujeme, dokud nejsou dvě následující iterace
+dostatečně blízké.</p>
+<p>Stejně jako řádkově ostře diagonálně dominantní matice je možné uvažovat <em>sloupcově ostře diagonálně
+dominantní matice</em> porovnáním absolutních hodnot diagonálních prvků se
+součty absolutních hodnot ostatních prvků v daných sloupcích a i pro
+sloupcově ostře diagonálně dominantní matice metoda konverguje.</p>
+<p><a class="reference external" href="https://sagecell.sagemath.org/?z=eJxtj8FqwzAMhu-BvIPoLk5wMnfzOij4kJDTTjv0EMjC8GK31aFycMzY3n5O03YMZozRL_3SJ1fqpIPHL9Z1khdrLuLT8y5Gi4zxnDqrJb_Ivs_SpL41Pwq-EfxZcCn6rAxe0zS6ybJoSpNGyRyNpYDh-_3SIWOlQfpU6_v_iztVFU2atDfEk-DX-xcBdzC6QQc7EIIzR23A28kSzuy984CABNF_sOxBZNs0gXhaRWxeIGd1scvbLCJHjxSArV704D7w6OBkgzN6C2-04m1JzOABw6Rkdv7W1f4aaWQvzMVMrCrjbOvn_fKaw2_nD3USakw=&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">Online výpočet.</a></p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-7">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.6 </span> (Gaussova-Seidelova iterační metoda)</p>
+<section class="algorithm-content" id="proof-content">
+<div class="Ylink">  <a href="https://youtu.be/KBg1tllDhxM">Minivideo</a> </div>
+<p>Gaussova-Seidelova iterační metoda je modifikace Jacobiho
+iterační metody. Postupujeme jako v Jacobiho
+metodě, ale všechny zpřesněné hodnoty použijeme okamžitě, když jsou k
+dispozici. Nikoliv až v další iteraci jako u Jacobiho metody. Metoda
+konverguje za stejných podmínek jako Jacobiho metoda, ale rychleji a
+přesto nevznikají vyšší nároky na výpočetní výkon.</p>
+<p>Použijeme příklad z <a class="reference external" href="https://en.wikipedia.org/wiki/Gauss%E2%80%93Seidel_method#An_example_for_the_equation_version">Wikipedie</a>.
+Soustavu <div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrl}
+10x_1 &amp;-   x_2 &amp;+  2x_3 &amp;       &amp; = 6, \\
+ -x_1 &amp;+ 11x_2 &amp;-   x_3 &amp;+ 3x_4 &amp; =  25, \\
+ 2x_1 &amp;-   x_2 &amp;+ 10x_3 &amp;-  x_4 &amp; =  -11, \\
+      &amp;   3x_2 &amp;-   x_3 &amp;+ 8x_4 &amp; =  15.
+\end{array}\end{split}\]</div>
+
+s diagonálně dominantní maticí převedeme na iterační tvar
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+  x_1 &amp; = x_2/10 - x_3/5 + 3/5, \\           
+x_2 &amp; = x_1/11 + x_3/11 - 3x_4/11 + 25/11, \\
+x_3 &amp; = -x_1/5  + x_2/10 + x_4/10  - 11/10, \\
+x_4 &amp; = -3x_2/8  + x_3/8 + 15/8.
+\end{aligned}
+\end{split}\]</div>
+
+Poté vyjdeme z počátečního odhadu řešení a dosazujeme do pravých
+stran.</p>
+<p>U Jacobiho metody pro počáteční odhad vypočteme nejprve všechny
+pravé strany a dosadíme do proměnných na levé straně jako zpřesnění
+počáteční aproximace. Tento postup opakujeme.</p>
+<p>U Gaussovy-Seidelovy metody nejprve pomocí počátečního odhadu vypočteme
+z první rovnice <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span> a tuto hodnotu ihned použijeme při výpočtu <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span>
+z další rovnice. Obojí, <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span> i <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span> už využijeme při výpočtu <span class="math notranslate nohighlight">\(\displaystyle x_3\)</span> a
+tak dále. Po výpočtu <span class="math notranslate nohighlight">\(\displaystyle x_4\)</span> je první iterace dokončena a postup opět
+opakujeme, dokud dvě po sobě jdoucí iterace nejsou dostatečně blízké.</p>
+<p>S nulovou počáteční aproximací dostáváme v prvním průchodu
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+x_1 &amp; = 3/5 = 0.6, \\
+x_2 &amp; = 0.6/11 + 25/11 = 2.3272, \\
+x_3 &amp; = -0.6/5 +(2.3272)/10-11/10 = -0.9873,\\ 
+x_4 &amp; = -3(2.3272)/8 +(-0.9873)/8+15/8 = 0.8789.
+\end{aligned}
+\end{split}\]</div>
+
+Jak vidno, vypočtenou hodnotu <span class="math notranslate nohighlight">\(\displaystyle x_1\)</span> ihned použijeme pro výpočet <span class="math notranslate nohighlight">\(\displaystyle x_2\)</span>. Obě tyto hodnoty ihned použijeme pro výpočet <span class="math notranslate nohighlight">\(\displaystyle x_3\)</span> a tak dále. V dalších iteracích postup <a class="reference external" href="https://sagecell.sagemath.org/?z=eJytUMGKwjAQvRf6D0NPraakk6RShJ4X9rpXL3WtEpAorcLk73eyCYt4UJFNIC8z782DeefJuguUxefwfdrajevjKao8IxSkBGlBpm_E782z_WkCC9bBNLjDWGJTrfMM-HiEHkhJbKAG0rKFJYQXEq0CjRKR-0wz1qAXZGJHtYxJqVlZs5Rnl8mR0QTkGcTwSVITpOyiZAfRt2PAVnZRcLuCR-GV8Fp4E8lzXN0KV7IOdvZgL3O_qkKt7mp9V5ubmqNKVsXGfQzXea6_Rrsbj39pvhkpPY6UXo6UXo-UnkX6b6n9AO8SliU=&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">opakujeme</a>. Mimo jiné hodnoty v paměti přímo přepisujeme a nemusíme držet v paměti starou a novou hodnotu.</p>
+</section>
+</div></section>
+</section>
+<section id="metoda-konecnych-prvku">
+<h2><span class="section-number">13.4. </span>Metoda konečných prvků<a class="headerlink" href="#metoda-konecnych-prvku" title="Link to this heading">#</a></h2>
+<p>Dosud jsme sledovali hodnoty v pravidelné mřížce bodů. Skutečné výrobky pravidelné nejsou. <em>Metoda konečných prvků</em> proto rozdělí těleso na <em>prvky</em>, nejčastěji trojúhelníky nebo čtyřstěny. Jejich vrcholy se nazývají <em>uzly</em> a dohromady tvoří <em>síť</em>. Uvnitř prvku se posunutí nahradí jednoduchou funkcí, například lineární. Hledáme jen posunutí uzlů.</p>
+<p>Každý prvek se chová jako malá pružina. Posuneme-li jeho uzly, vzniknou v něm síly. Tuto vlastnost popisuje <em>matice tuhosti</em> prvku. Sečtením příspěvků všech prvků dostaneme soustavu</p>
+<div class="math notranslate nohighlight" id="equation-so-kuf">
+<span class="eqno">(13.7)<a class="headerlink" href="#equation-so-kuf" title="Link to this equation">#</a></span>\[K\vec u=\vec f,\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je matice tuhosti celého výrobku, <span class="math notranslate nohighlight">\(\displaystyle \vec u\)</span> jsou posunutí uzlů a <span class="math notranslate nohighlight">\(\displaystyle \vec f\)</span> síly v uzlech.</p>
+<section id="nejmensi-priklad-tazeny-prut">
+<span id="pr-soustavy-tazeny-prut-ze-dvou-prvku"></span><h3><span class="section-number">13.4.1. </span>Nejmenší příklad: tažený prut<a class="headerlink" href="#nejmensi-priklad-tazeny-prut" title="Link to this heading">#</a></h3>
+<p><strong>Příklad.</strong> Prut průřezu <span class="math notranslate nohighlight">\(\displaystyle 20\times20\,\mathrm{mm}\)</span> a délky <span class="math notranslate nohighlight">\(\displaystyle 400\,\mathrm{mm}\)</span> s modulem <span class="math notranslate nohighlight">\(\displaystyle E=12\,000\,\mathrm{MPa}\)</span> je vlevo upevněný a vpravo ho táhneme silou <span class="math notranslate nohighlight">\(\displaystyle 1000\,\mathrm N\)</span>. Rozdělte ho na dva prvky a určete posunutí uzlů.</p>
+<p><strong>Řešení.</strong> Prvek má délku <span class="math notranslate nohighlight">\(\displaystyle 200\,\mathrm{mm}\)</span>. Z Hookova zákona je síla v prvku úměrná jeho prodloužení s konstantou
+<div class="math notranslate nohighlight">
+\[k=\frac{EA}{h}=\frac{12\,000\cdot400}{200}=24\,000\,\mathrm N/\mathrm{mm}.\]</div>
+
+Uzly mají posunutí <span class="math notranslate nohighlight">\(\displaystyle u_0\)</span>, <span class="math notranslate nohighlight">\(\displaystyle u_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle u_2\)</span>. Matice prvku je <span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}k&amp;-k\\-k&amp;k\end{pmatrix}\)</span> a v prostředním uzlu se příspěvky obou prvků sečtou,
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}k&amp;-k&amp;0\\-k&amp;2k&amp;-k\\0&amp;-k&amp;k\end{pmatrix}\begin{pmatrix}u_0\\u_1\\u_2\end{pmatrix}=\begin{pmatrix}f_0\\0\\1000\end{pmatrix}.\end{split}\]</div>
+
+Tato matice má nulový determinant. Prut totiž zatím nic nedrží a může se celý posunout. Upevnění znamená <span class="math notranslate nohighlight">\(\displaystyle u_0=0\)</span>, a tak první řádek a sloupec vynecháme. Zbude
+<div class="math notranslate nohighlight">
+\[2ku_1-ku_2=0,\qquad -ku_1+ku_2=1000.\]</div>
+
+Sečtením obou rovnic je <span class="math notranslate nohighlight">\(\displaystyle ku_1=1000\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle u_1\approx0{,}042\,\mathrm{mm}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle u_2=2u_1\approx0{,}083\,\mathrm{mm}\)</span>. To je stejné prodloužení, jaké jsme v minulé přednášce spočítali přímo z Hookova zákona.</p>
+</section>
+<section id="co-simulace-potrebuje">
+<h3><span class="section-number">13.4.2. </span>Co simulace potřebuje<a class="headerlink" href="#co-simulace-potrebuje" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Vstup</p></th>
+<th class="head text-left"><p>Matematický význam</p></th>
+<th class="head text-left"><p>Častá chyba</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>tvar a síť</p></td>
+<td class="text-left"><p>oblast, na které rovnici řešíme</p></td>
+<td class="text-left"><p>příliš hrubá síť</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>materiál</p></td>
+<td class="text-left"><p>konstanty Hookova nebo Fourierova zákona</p></td>
+<td class="text-left"><p>izotropní dřevo, vlákna ve špatném směru</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>podepření</p></td>
+<td class="text-left"><p>okrajová podmínka pro posunutí</p></td>
+<td class="text-left"><p>příliš tuhé, nebo chybějící podepření</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>zatížení</p></td>
+<td class="text-left"><p>pravá strana a okrajová podmínka pro napětí</p></td>
+<td class="text-left"><p>špatné jednotky, chybějící vlastní tíha</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Stejný postup platí i pro teplo a vlhkost. Místo posunutí jsou v uzlech teploty a místo tuhosti vodivost.</p>
+<p>Vlastnosti materiálu vystupují jen v materiálových konstantách uvnitř matic prvků. Změnit izotropní materiál na ortotropní nebo pootočit vlákna tedy znamená jen dosadit jiná čísla, postup se nezmění. To je jeden z důvodů, proč je metoda konečných prvků tak univerzální.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-8">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 13.7 </span> (Základy metody konečných prvků pro pružnost)</p>
+<section class="algorithm-content" id="proof-content">
+<p>V případové studii o <a class="reference internal" href="../mkp/index.html"><span class="std std-doc">metodě konečných prvků</span></a> jsme si ukázali, jak Galerkinova metoda převede diferenciální rovnici na soustavu lineárních rovnic. Nyní stejný postup použijeme pro rovnice pružnosti. Zopakujeme jen hlavní kroky, podrobnosti jsou v případové studii.</p>
+<p><strong>Princip virtuálních prací</strong></p>
+<p>Začneme jednorozměrným prutem. Rovnici <a class="reference internal" href="../mechanika/index.html#equation-mk4">(12.4)</a> vynásobíme <em>testovací funkcí</em> <span class="math notranslate nohighlight">\(\displaystyle w(x)\)</span>, která je nulová v místech s předepsaným posunutím, a integrujeme po délce prutu. Integrací per partes (pomocí vzorce pro derivaci součinu, jako v případové studii) se zbavíme druhé derivace a dostaneme</p>
+<div class="math notranslate nohighlight">
+\[\int_0^L EA\,u'(x)\,w'(x)\,\mathrm dx=\int_0^L f(x)\,w(x)\,\mathrm dx+F\,w(L),\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle F\)</span> je síla působící na konci prutu. Pro trojrozměrné těleso je postup stejný, jen integrál po délce se změní v integrál přes objem tělesa a místo per partes se použije Gaussova věta o divergenci. Vyjde</p>
+<div class="math notranslate nohighlight" id="equation-mk12">
+<span class="eqno">(13.8)<a class="headerlink" href="#equation-mk12" title="Link to this equation">#</a></span>\[\iiint_\Omega\vec\varepsilon(\vec w)^T D\,\vec\varepsilon(\vec u)\,\mathrm dV=\iiint_\Omega\vec f\cdot\vec w\,\mathrm dV+\iint_{\Gamma}\vec t\cdot\vec w\,\mathrm dS,\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle \vec w\)</span> je libovolné posunutí, které je nulové na podporách, a <span class="math notranslate nohighlight">\(\displaystyle \Gamma\)</span> je zatížená část povrchu. Rovnost <a class="reference internal" href="#equation-mk12">(13.8)</a> má názornou fyzikální interpretaci. Představíme-li si <span class="math notranslate nohighlight">\(\displaystyle \vec w\)</span> jako malé myšlené (virtuální) posunutí, je na pravé straně práce vnějších sil a na levé straně práce vnitřních sil (napětí <span class="math notranslate nohighlight">\(\displaystyle D\vec\varepsilon(\vec u)\)</span> na deformaci <span class="math notranslate nohighlight">\(\displaystyle \vec\varepsilon(\vec w)\)</span>). Rovnost se proto nazývá <em>princip virtuálních prací</em>. Těleso je v rovnováze právě tehdy, když se při libovolném virtuálním posunutí obě práce rovnají.</p>
+<p>Výhoda tohoto tvaru je stejná jako v případové studii. Vystupují v něm jen první derivace posunutí, a proto můžeme posunutí aproximovat po částech lineárními funkcemi.</p>
+<p><strong>Diskretizace</strong></p>
+<p>Těleso (ve 2D stěnu) rozdělíme na trojúhelníky. Každá složka posunutí bude spojitá funkce, lineární na každém trojúhelníku, a zapíšeme ji jako součet stříšek vynásobených hodnotami v uzlech, <span class="math notranslate nohighlight">\(\displaystyle u_h=\sum_i u_i\varphi_i\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v_h=\sum_i v_i\varphi_i\)</span>. Neznámými jsou posunutí <span class="math notranslate nohighlight">\(\displaystyle u_i\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v_i\)</span> ve všech uzlech, ve 2D jsou to dvě čísla na uzel, ve 3D tři.</p>
+<p>Na jednom trojúhelníku s vrcholy <span class="math notranslate nohighlight">\(\displaystyle 1,2,3\)</span> je posunutí lineární a jeho parciální derivace jsou konstantní. Deformace je tedy na trojúhelníku konstantní a lze ji zapsat jako součin matice s vektorem posunutí vrcholů,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec\varepsilon=\begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}=\begin{pmatrix}b_1&amp;0&amp;b_2&amp;0&amp;b_3&amp;0\\0&amp;c_1&amp;0&amp;c_2&amp;0&amp;c_3\\c_1&amp;b_1&amp;c_2&amp;b_2&amp;c_3&amp;b_3\end{pmatrix}\begin{pmatrix}u_1\\v_1\\u_2\\v_2\\u_3\\v_3\end{pmatrix}=B\,\vec u_e,\end{split}\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle b_i=\frac{\partial\varphi_i}{\partial x}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle c_i=\frac{\partial\varphi_i}{\partial y}\)</span> jsou konstantní derivace stříšek. Matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span> je diskrétní podobou geometrických vztahů <a class="reference internal" href="../mechanika/index.html#equation-mk5">(12.5)</a>. Dosazením do <a class="reference internal" href="#equation-mk12">(13.8)</a> dostane trojúhelník s obsahem <span class="math notranslate nohighlight">\(\displaystyle A_e\)</span> a tloušťkou <span class="math notranslate nohighlight">\(\displaystyle t\)</span> příspěvek k matici soustavy</p>
+<div class="math notranslate nohighlight" id="equation-mk13">
+<span class="eqno">(13.9)<a class="headerlink" href="#equation-mk13" title="Link to this equation">#</a></span>\[K_e=t\,A_e\,B^TDB.\]</div>
+<p>Je to matice typu <span class="math notranslate nohighlight">\(\displaystyle 6\times6\)</span>. V 1D by stejný vzorec dal matici prvku <span class="math notranslate nohighlight">\(\displaystyle \frac{EA}h\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}\)</span> z případové studie.</p>
+<p>Další postup je přesně stejný jako u nosníku v případové studii.</p>
+<ol class="arabic simple">
+<li><p><strong>Sestavení.</strong> Matice prvků se přičtou na řádky a sloupce odpovídající neznámým v jejich vrcholech. Vznikne řídká symetrická <em>matice tuhosti</em> <span class="math notranslate nohighlight">\(\displaystyle K\)</span>. Do vektoru <span class="math notranslate nohighlight">\(\displaystyle \vec f\)</span> se zapíší síly působící v uzlech.</p></li>
+<li><p><strong>Okrajové podmínky.</strong> Z matice a vektoru pravých stran se vyškrtnou řádky a sloupce neznámých s předepsaným nulovým posunutím. Bez tohoto kroku by matice byla singulární, protože posunutí a otočení tělesa jako celku nevyvolá žádnou deformaci.</p></li>
+<li><p><strong>Řešení soustavy</strong> <span class="math notranslate nohighlight">\(\displaystyle K\vec u=\vec f\)</span> dá posunutí všech uzlů.</p></li>
+<li><p><strong>Dopočet napětí.</strong> Pro každý trojúhelník spočítáme deformaci <span class="math notranslate nohighlight">\(\displaystyle \vec\varepsilon=B\vec u_e\)</span> a napětí <span class="math notranslate nohighlight">\(\displaystyle \vec\sigma=DB\vec u_e\)</span>. Napětí jsou na trojúhelnících konstantní, a proto se zobrazují obarvením trojúhelníků.</p></li>
+</ol>
+<p>Materiál vystupuje jen v matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span> ve vzorci <a class="reference internal" href="#equation-mk13">(13.9)</a>. Změnit izotropní materiál na ortotropní nebo pootočit vlákna znamená jen dosadit jinou matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span>, postup se nezmění. To je jeden z důvodů, proč je metoda konečných prvků tak univerzální.</p>
+<p><strong>Jádro výpočtu v Pythonu</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">B_matice</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>                  <span class="c1"># p = souřadnice tří vrcholů trojúhelníku</span>
+    <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">),</span> <span class="p">(</span><span class="n">x3</span><span class="p">,</span> <span class="n">y3</span><span class="p">)</span> <span class="o">=</span> <span class="n">p</span>
+    <span class="n">A2</span> <span class="o">=</span> <span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y3</span> <span class="o">-</span> <span class="n">y1</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">x3</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y1</span><span class="p">)</span>   <span class="c1"># dvojnásobek obsahu</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y3</span><span class="p">,</span> <span class="n">y3</span> <span class="o">-</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y1</span> <span class="o">-</span> <span class="n">y2</span><span class="p">])</span> <span class="o">/</span> <span class="n">A2</span>       <span class="c1"># derivace stříšek podle x</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x3</span> <span class="o">-</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">x3</span><span class="p">,</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="p">])</span> <span class="o">/</span> <span class="n">A2</span>       <span class="c1"># derivace stříšek podle y</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span>
+    <span class="n">B</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">B</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="p">,</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="n">B</span><span class="p">,</span> <span class="n">A2</span> <span class="o">/</span> <span class="mi">2</span>
+
+<span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">uzly</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">uzly</span><span class="p">)))</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trojuhelniky</span><span class="p">:</span>                                   <span class="c1"># sestavení</span>
+    <span class="n">B</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">B_matice</span><span class="p">(</span><span class="n">uzly</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="mi">2</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]))</span>  <span class="c1"># neznámé u, v ve vrcholech</span>
+    <span class="n">K</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">idx</span><span class="p">)]</span> <span class="o">+=</span> <span class="n">tloustka</span> <span class="o">*</span> <span class="n">A</span> <span class="o">*</span> <span class="n">B</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">D</span> <span class="o">@</span> <span class="n">B</span>
+<span class="n">u</span><span class="p">[</span><span class="n">volne</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">volne</span><span class="p">,</span> <span class="n">volne</span><span class="p">)],</span> <span class="n">f</span><span class="p">[</span><span class="n">volne</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+</div></section>
+</section>
+<section id="police-v-metode-konecnych-prvku">
+<span id="pr-soustavy-police-v-metode-konecnych-prvku"></span><h2><span class="section-number">13.5. </span>Police v metodě konečných prvků<a class="headerlink" href="#police-v-metode-konecnych-prvku" title="Link to this heading">#</a></h2>
+<p>Polici s rozpětím <span class="math notranslate nohighlight">\(\displaystyle 800\,\mathrm{mm}\)</span>, šířkou <span class="math notranslate nohighlight">\(\displaystyle 250\,\mathrm{mm}\)</span> a tloušťkou <span class="math notranslate nohighlight">\(\displaystyle 18\,\mathrm{mm}\)</span>, s modulem <span class="math notranslate nohighlight">\(\displaystyle E=2500\,\mathrm{MPa}\)</span> a zatížením <span class="math notranslate nohighlight">\(\displaystyle 0{,}3\,\mathrm N/\mathrm{mm}\)</span> jsme rozdělili na trojúhelníky s lineárním posunutím. Poissonovo číslo jsme zvolili <span class="math notranslate nohighlight">\(\displaystyle 0{,}3\)</span>. Podle vzorce je průhyb <span class="math notranslate nohighlight">\(\displaystyle 5{,}27\,\mathrm{mm}\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Vrstev prvků přes tloušťku</p></th>
+<th class="head text-right"><p>Trojúhelníků</p></th>
+<th class="head text-right"><p>Neznámých</p></th>
+<th class="head text-right"><p>Průhyb</p></th>
+<th class="head text-right"><p>Rozdíl proti vzorci</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>40</p></td>
+<td class="text-right"><p>81</p></td>
+<td class="text-right"><p>0,60 mm</p></td>
+<td class="text-right"><p>−89 %</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>160</p></td>
+<td class="text-right"><p>243</p></td>
+<td class="text-right"><p>1,77 mm</p></td>
+<td class="text-right"><p>−66 %</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>640</p></td>
+<td class="text-right"><p>807</p></td>
+<td class="text-right"><p>3,52 mm</p></td>
+<td class="text-right"><p>−33 %</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8</p></td>
+<td class="text-right"><p>2 560</p></td>
+<td class="text-right"><p>2 895</p></td>
+<td class="text-right"><p>4,69 mm</p></td>
+<td class="text-right"><p>−11 %</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>16</p></td>
+<td class="text-right"><p>10 240</p></td>
+<td class="text-right"><p>10 911</p></td>
+<td class="text-right"><p>5,12 mm</p></td>
+<td class="text-right"><p>−3 %</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>32</p></td>
+<td class="text-right"><p>40 960</p></td>
+<td class="text-right"><p>42 303</p></td>
+<td class="text-right"><p>5,23 mm</p></td>
+<td class="text-right"><p>−1 %</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="id3">
+<img alt="../_images/police_mkp.png" src="../_images/police_mkp.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.3 </span><span class="caption-text">Nahoře police se sítí o osmi vrstvách prvků, obarvená podle napětí ve směru délky. Dole průhyb v závislosti na hustotě sítě.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Výpočet provedl skript <a class="reference download internal" download="" href="../_downloads/4c75b36a7b1ddb368de82406471a29c8/police_mkp.py"><code class="xref download docutils literal notranslate"><span class="pre">police_mkp.py</span></code></a>. Plyne z něj několik poučení.</p>
+<ul class="simple">
+<li><p><strong>Hrubá síť je příliš tuhá.</strong> Trojúhelník s lineárním posunutím se neumí ohnout, jen natáhnout a zkosit. S jednou vrstvou prvků vyšel průhyb devětkrát menší. Výsledek přitom vypadá na obrázku úplně normálně.</p></li>
+<li><p><strong>Zjemňujeme, dokud se výsledek nepřestane měnit.</strong> Mezi posledními dvěma sítěmi je rozdíl asi <span class="math notranslate nohighlight">\(\displaystyle 2\,\%\)</span>, a to už stačí.</p></li>
+<li><p><strong>Volba prvku je důležitá.</strong> Pro desky a nosníky mají programy speciální prvky, které umějí ohyb, a ty dají dobrý výsledek i na velmi hrubé síti. Trojúhelníky s jedinou vrstvou do ohýbané desky nepatří.</p></li>
+<li><p><strong>Napětí</strong> vychází uvnitř krajních prvků nejvýše <span class="math notranslate nohighlight">\(\displaystyle 1{,}77\,\mathrm{MPa}\)</span>, ručně jsme na povrchu dostali <span class="math notranslate nohighlight">\(\displaystyle 1{,}78\,\mathrm{MPa}\)</span>.</p></li>
+</ul>
+<p>Hodnota <span class="math notranslate nohighlight">\(\displaystyle 1{,}8\,\mathrm{mm}\)</span> z úvodní otázky je tedy výsledek sítě se dvěma vrstvami. Věřit máme ručnímu výpočtu.</p>
+<section id="vliv-podepreni">
+<h3><span class="section-number">13.5.1. </span>Vliv podepření<a class="headerlink" href="#vliv-podepreni" title="Link to this heading">#</a></h3>
+<p>Síť s šestnácti vrstvami jsme ponechali a změnili jsme jen podepření.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Podepření konců</p></th>
+<th class="head text-right"><p>Průhyb</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>volně položená, jeden konec se může posouvat</p></td>
+<td class="text-right"><p>5,12 mm</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>spodní hrany obou konců se nemohou posunout ani vodorovně</p></td>
+<td class="text-right"><p>2,16 mm</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>oba konce pevně vetknuté</p></td>
+<td class="text-right"><p>1,03 mm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Druhá varianta vypadá v programu skoro stejně jako první. Stačí na obou koncích zaškrtnout i vodorovný směr. Police se pak chová jako mělký oblouk zapřený mezi stěny a vyjde méně než poloviční průhyb. Žádná síť takovou chybu neopraví. Skutečná police položená na kolících má blíž k první variantě.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Zjemnili jste síť a průhyb vzrostl o <span class="math notranslate nohighlight">\(\displaystyle 20\,\%\)</span>. Můžete výsledek odevzdat?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Ne. Tak velká změna znamená, že síť byla příliš hrubá a ani nová nemusí stačit. Zjemňujeme dál, dokud změna neklesne na několik procent. V naší tabulce změnil přechod ze čtyř na osm vrstev průhyb o třetinu a ani osm vrstev ještě nestačilo.</p>
+</div>
+</section>
+<section id="kontrola-vysledku">
+<h3><span class="section-number">13.5.2. </span>Kontrola výsledku<a class="headerlink" href="#kontrola-vysledku" title="Link to this heading">#</a></h3>
+<p>Než výsledku uvěříte, projděte pět otázek.</p>
+<ol class="arabic simple">
+<li><p><strong>Tvar deformace.</strong> Prohýbá se výrobek tam, kam má, a drží v místech podepření?</p></li>
+<li><p><strong>Řád.</strong> Souhlasí výsledek s ručním odhadem na zjednodušeném tvaru?</p></li>
+<li><p><strong>Síť.</strong> Změní se výsledek po zjemnění jen o několik procent?</p></li>
+<li><p><strong>Rovnováha.</strong> Je součet sil v podporách roven zatížení? U naší police je zatížení <span class="math notranslate nohighlight">\(\displaystyle 0{,}3\cdot800=240\,\mathrm N\)</span>, na každou podporu tedy připadá <span class="math notranslate nohighlight">\(\displaystyle 120\,\mathrm N\)</span>.</p></li>
+<li><p><strong>Napětí v ostrých rozích.</strong> Roste s každým zjemněním? Ve vnitřním rohu bez zaoblení růst nepřestane. Není to chyba výpočtu, ale vlastnost modelu.</p></li>
+</ol>
+<p>Podrobnější odvození metody najdete v rozšiřující kapitole <a class="reference internal" href="../mkp/index.html"><span class="std std-doc">Metoda konečných prvků</span></a>.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-9">
+<span id="pr-soustavy-simulace-deformace-dreveneho-nosniku"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 13.8 </span> (Ukázka: deformace dřevěného nosníku)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Spočítáme průhyb smrkového trámu průřezu <span class="math notranslate nohighlight">\(\displaystyle 10\times20\,\mathrm{cm}\)</span>, který je prostě podepřen na obou koncích a uprostřed rozpětí zatížen silou <span class="math notranslate nohighlight">\(\displaystyle F=5\,\mathrm{kN}\)</span>. Trám budeme modelovat jako stěnu v rovině <span class="math notranslate nohighlight">\(\displaystyle xy\)</span> s rovinnou napjatostí, osa <span class="math notranslate nohighlight">\(\displaystyle x\)</span> vede podél trámu. Stěnu rozdělíme na čtverce o straně <span class="math notranslate nohighlight">\(\displaystyle 1\)</span> až <span class="math notranslate nohighlight">\(\displaystyle 2\,\mathrm{cm}\)</span> a každý čtverec na dva trojúhelníky. Úloha má podle rozpětí přibližně <span class="math notranslate nohighlight">\(\displaystyle 4\,200\)</span> až <span class="math notranslate nohighlight">\(\displaystyle 4\,400\)</span> neznámých. Porovnáme tři materiály:</p>
+<ol class="arabic simple">
+<li><p>izotropní materiál s <span class="math notranslate nohighlight">\(\displaystyle E=10\,\mathrm{GPa}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \nu=0{,}3\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle G=3{,}8\,\mathrm{GPa}\)</span>,</p></li>
+<li><p>smrk s vlákny podél osy trámu (matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> z volitelného obsahu o rovinné napjatosti v přednášce <a class="reference internal" href="../mechanika/index.html"><span class="std std-doc">Napětí a deformace</span></a>),</p></li>
+<li><p>smrk s vlákny skloněnými o <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span> (matice <span class="math notranslate nohighlight">\(\displaystyle D_{xy}\)</span> z volitelného obsahu o skloněných vláknech tamtéž).</p></li>
+</ol>
+<p>Výsledky porovnáme s teorií nosníků. <em>Bernoulliho teorie</em> (rovnice z případové studie) předpokládá, že průřezy zůstávají kolmé na osu, a zanedbává tedy smykovou deformaci. Dává průhyb uprostřed <span class="math notranslate nohighlight">\(\displaystyle w=\frac{FL^3}{48EI}\)</span>. <em>Timošenkova teorie</em> přidává člen vyjadřující zkosení průřezů,</p>
+<div class="math notranslate nohighlight">
+\[w=\frac{FL^3}{48EI}+\frac{FL}{4\kappa GA},\qquad \kappa=\frac56.\]</div>
+<p>První člen roste se třetí mocninou rozpětí, druhý jen s první mocninou. U dlouhých nosníků proto smyk nehraje roli, u krátkých ano, a to tím více, čím menší je <span class="math notranslate nohighlight">\(\displaystyle G\)</span>.</p>
+
+<figure class="align-default" id="id4">
+<img alt="../_images/obr_nosnik1.png" src="../_images/obr_nosnik1.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.4 </span><span class="caption-text">Krátký nosník (rozpětí <span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span>) pro tři materiály. Deformovaná síť je obarvena podle napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span> ve směru osy, šedě je nedeformovaný tvar. Pro všechny tři materiály je použito stejné zvětšení deformace. Pro přehlednost je zobrazena hrubší síť <span class="math notranslate nohighlight">\(\displaystyle 50\times 10\)</span> čtverců než ve výpočtech pro tabulku, průhyby se proto mírně liší.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rozpětí</p></th>
+<th class="head"><p>Materiál</p></th>
+<th class="head"><p>MKP</p></th>
+<th class="head"><p>Bernoulli</p></th>
+<th class="head"><p>Timošenko</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm m\)</span></p></td>
+<td><p>izotropní</p></td>
+<td><p>9,74 mm</p></td>
+<td><p>10,00 mm</p></td>
+<td><p>10,08 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna podél osy</p></td>
+<td><p>10,27 mm</p></td>
+<td><p>10,00 mm</p></td>
+<td><p>10,50 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna skloněná o <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span></p></td>
+<td><p>42,45 mm</p></td>
+<td><p>–</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span></p></td>
+<td><p>izotropní</p></td>
+<td><p>0,173 mm</p></td>
+<td><p>0,156 mm</p></td>
+<td><p>0,176 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna podél osy</p></td>
+<td><p>0,277 mm</p></td>
+<td><p>0,156 mm</p></td>
+<td><p>0,281 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\displaystyle 1\,\mathrm m\)</span></p></td>
+<td><p>smrk, vlákna skloněná o <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span></p></td>
+<td><p>0,745 mm</p></td>
+<td><p>–</p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Co z výpočtu vyčteme:</p>
+<ul class="simple">
+<li><p><strong>Napětí.</strong> Ve všech případech jsou horní vlákna tlačena a dolní tažena, uprostřed výšky je napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span> nulové (neutrální osa). Největší napětí je uprostřed rozpětí pod silou. Největší napětí je asi <span class="math notranslate nohighlight">\(\displaystyle 2\,\mathrm{MPa}\)</span> u krátkého a <span class="math notranslate nohighlight">\(\displaystyle 7{,}5\,\mathrm{MPa}\)</span> u dlouhého nosníku, tedy hluboko pod pevností smrku v ohybu (řádově <span class="math notranslate nohighlight">\(\displaystyle 70\,\mathrm{MPa}\)</span>). Podle teorie nosníků je největší napětí <span class="math notranslate nohighlight">\(\displaystyle \frac{FL}4\big/\frac{bh^2}6\)</span>. U krátkého nosníku vychází MKP o něco vyšší, protože v blízkosti síly se namáhání nedá popsat jednoduchou teorií nosníků.</p></li>
+<li><p><strong>Dlouhý nosník.</strong> Výsledky MKP souhlasí s teorií nosníků. Smyk přidává k průhybu izotropního nosníku jen <span class="math notranslate nohighlight">\(\displaystyle 1\,\%\)</span> a u smrku <span class="math notranslate nohighlight">\(\displaystyle 5\,\%\)</span>. Pro dlouhé nosníky tedy stačí jednoduchá Bernoulliho teorie s modulem pružnosti <span class="math notranslate nohighlight">\(\displaystyle E_L\)</span> a ostatní materiálové konstanty dřeva nehrají roli.</p></li>
+<li><p><strong>Krátký nosník.</strong> U izotropního materiálu zvětší smyk průhyb o <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span>, u smrku o <span class="math notranslate nohighlight">\(\displaystyle 80\,\%\)</span>. Bernoulliho teorie by průhyb krátkého dřevěného nosníku výrazně podcenila. To je přímý důsledek malého modulu pružnosti ve smyku <span class="math notranslate nohighlight">\(\displaystyle G_{LR}\)</span>. Výsledky MKP jsou o <span class="math notranslate nohighlight">\(\displaystyle 1{,}5\)</span> až <span class="math notranslate nohighlight">\(\displaystyle 3{,}5\,\%\)</span> menší než podle Timošenkovy teorie. To je zčásti chyba sítě (lineární trojúhelníky jsou v ohybu tužší než skutečnost, jak je vidět v případové studii) a zčásti zjednodušení samotné Timošenkovy teorie.</p></li>
+<li><p><strong>Skloněná vlákna.</strong> Při sklonu vláken <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span> je nosník více než čtyřikrát poddajnější. To odpovídá poklesu modulu pružnosti <span class="math notranslate nohighlight">\(\displaystyle E_x\)</span> z <span class="math notranslate nohighlight">\(\displaystyle 10\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 2{,}3\,\mathrm{GPa}\)</span>. Na obrázku je také vidět, že deformace už není symetrická. Kvůli nenulovým prvkům mimo diagonálu matice <span class="math notranslate nohighlight">\(\displaystyle D_{xy}\)</span> se nosník při ohybu zároveň zkosí. Na tento případ už jednoduchá teorie nosníků nestačí, metoda konečných prvků jej však zvládne bez jakékoliv změny postupu.</p></li>
+</ul>
+
+<figure class="align-default" id="id5">
+<img alt="../_images/obr_pruhyby.png" src="../_images/obr_pruhyby.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.5 </span><span class="caption-text">Vlevo průhyb uprostřed rozpětí vztažený k průhybu podle Bernoulliho teorie. Vpravo průhyb krátkého nosníku v závislosti na sklonu vláken (výpočet na hrubší síti <span class="math notranslate nohighlight">\(\displaystyle 50\times10\)</span> čtverců). Pro vlákna kolmá na osu nosníku je průhyb sedmkrát větší než pro vlákna podél osy.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<p>Ve skutečném trámu jsou vlákna skloněná jen místy, například v okolí suku, a sklon se mění od místa k místu. V metodě konečných prvků to není problém. Každý trojúhelník může mít vlastní matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span> podle místního sklonu vláken. Podobně je možné modelovat lepené lamelové nosníky, ve kterých se střídají lamely s různými vlastnostmi, nebo překližku, kde jsou vlákna sousedních vrstev na sebe kolmá.</p>
+<p>Ve 3D se těleso rozdělí na čtyřstěny, v každém uzlu jsou tři neznámé posuny, matice <span class="math notranslate nohighlight">\(\displaystyle B\)</span> je typu <span class="math notranslate nohighlight">\(\displaystyle 6\times12\)</span> a matice <span class="math notranslate nohighlight">\(\displaystyle D\)</span> je ortotropní matice <span class="math notranslate nohighlight">\(\displaystyle 6\times 6\)</span> s devíti konstantami. Jinak se postup nemění. Výsledek takového výpočtu ukazuje následující obrázek. Pro dřevo se navíc často uvažuje nelineární chování materiálu při velkém zatížení. Výpočet se pak provádí postupně po malých přírůstcích zatížení a v každém kroku se řeší soustava lineárních rovnic, jak bylo zmíněno v rozšiřujícím textu k přednáškám o derivacích.</p>
+
+<figure class="align-default" id="id6">
+<img alt="../_images/nosnik_3bodovy.png" src="../_images/nosnik_3bodovy.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 13.6 </span><span class="caption-text">Trojrozměrný model tříbodového ohybu nosníku. Barevně je napětí ve směru osy nosníku.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<ul class="simple">
+<li><p>Metoda konečných prvků vychází z principu virtuálních prací. Matice prvku je <span class="math notranslate nohighlight">\(\displaystyle tA\,B^TDB\)</span>, materiál vstupuje jen v matici <span class="math notranslate nohighlight">\(\displaystyle D\)</span>, a proto lze stejným programem počítat izotropní i anizotropní materiál.</p></li>
+<li><p>U krátkých dřevěných nosníků je smyková deformace významná a jednoduchá teorie nosníků průhyb podceňuje.</p></li>
+</ul>
+</section>
+</div></section>
+</section>
+<section id="co-jsme-se-naucili-za-semestr">
+<h2><span class="section-number">13.6. </span>Co jsme se naučili za semestr<a class="headerlink" href="#co-jsme-se-naucili-za-semestr" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Otázka</p></th>
+<th class="head text-left"><p>Nástroj</p></th>
+<th class="head text-right"><p>Přednáška</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Jak rychle se to mění?</p></td>
+<td class="text-left"><p>derivace</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Co udělá odchylka rozměru?</p></td>
+<td class="text-left"><p>lineární aproximace, parciální derivace</p></td>
+<td class="text-right"><p>2</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Který rozměr je nejlepší?</p></td>
+<td class="text-left"><p>extrém funkce</p></td>
+<td class="text-right"><p>3</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Jaký je součet malých příspěvků?</p></td>
+<td class="text-left"><p>integrál</p></td>
+<td class="text-right"><p>4, 5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Proč je profil tuhý?</p></td>
+<td class="text-left"><p>kvadratický moment</p></td>
+<td class="text-right"><p>6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Jak se děj vyvíjí v čase?</p></td>
+<td class="text-left"><p>diferenciální rovnice</p></td>
+<td class="text-right"><p>7</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Jak popsat otočení a tvar?</p></td>
+<td class="text-left"><p>matice</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Které směry jsou významné?</p></td>
+<td class="text-left"><p>vlastní vektory</p></td>
+<td class="text-right"><p>9</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Co když materiál závisí na směru?</p></td>
+<td class="text-left"><p>gradient a tenzor</p></td>
+<td class="text-right"><p>10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Kudy teče teplo a voda?</p></td>
+<td class="text-left"><p>divergence a bilance</p></td>
+<td class="text-right"><p>11</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Kde se to poruší?</p></td>
+<td class="text-left"><p>tenzor napětí</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Jak to spočítat pro skutečný tvar?</p></td>
+<td class="text-left"><p>soustava rovnic, konečné prvky</p></td>
+<td class="text-right"><p>13</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Police prošla celým semestrem. Zjistili jsme, že je citlivá hlavně na rozpětí a tloušťku, odvodili jsme její průhyb <span class="math notranslate nohighlight">\(\displaystyle 5{,}3\,\mathrm{mm}\)</span>, lištou jsme ho snížili na <span class="math notranslate nohighlight">\(\displaystyle 0{,}9\,\mathrm{mm}\)</span>, ověřili jsme, že napětí <span class="math notranslate nohighlight">\(\displaystyle 1{,}8\,\mathrm{MPa}\)</span> nehrozí zlomením, a nakonec jsme ručním výpočtem zkontrolovali simulaci. Pokaždé šlo o stejné kroky: popsat situaci rovnicí, vyřešit ji a posoudit, zda výsledek dává smysl. Prostřední krok dnes často udělá počítač, první a poslední ne.</p>
+</section>
+<section id="shrnuti-hlavni-myslenky">
+<h2><span class="section-number">13.7. </span>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/aeUs2y2QrRw">Minivideo</a> </div>
+<ul class="simple">
+<li><p>Řada numerických metod pro řešení modelů založených na matematickém modelování fyzikálních zákonů se v nějaké fázi redukuje na řešení soustav lineárních rovnic. Kromě toho se se soustavami lineárních rovnic setkáváme při hledání vlastních směrů matic, což je důležité pro matice reprezentující materiálové charakteristiky.</p></li>
+<li><p>Ukázali jsme si tři různé formulace soustav lineárních rovnic, klasickou pomocí rovnic, vektorovou pomocí jedné vektorové rovnice a maticovou pomocí jediné maticové rovnice a jediné maticové operace, maticového součinu.</p></li>
+<li><p>Ukázali jsme si, že v případě známé inverze k matici soustavy se řešení redukuje na součin inverzní matice s maticí pravých stran.</p></li>
+<li><p>Kromě možnosti využít inverzní matici jsme si ukázali další metody řešení.</p></li>
+<li><p>Diskretizace nahradí neznámou funkci hodnotami v uzlech. Z rovnice pro materiál vznikne soustava <span class="math notranslate nohighlight">\(\displaystyle AX=B\)</span>.</p></li>
+<li><p>Velké soustavy se řeší iteračně. Jacobiho metoda opakovaně dosazuje poslední odhad do pravých stran.</p></li>
+<li><p>Metoda konečných prvků skládá matici tuhosti výrobku z malých příspěvků jednotlivých prvků.</p></li>
+<li><p>Výsledek závisí na síti, materiálu, podepření a zatížení. Správné podepření je stejně důležité jako správné rozměry.</p></li>
+<li><p>Hrubá síť může průhyb výrazně podcenit. Výsledek kontrolujeme zjemněním a ručním odhadem.</p></li>
+</ul>
+<p>Další využití soustav lineárních rovnic najdete v případových studiích věnovaných <a class="reference internal" href="../tomograf/index.html"><span class="std std-doc">akustickému tomografu</span></a> a <a class="reference internal" href="../mkp/index.html"><span class="std std-doc">metodě konečných prvků</span></a>.</p>
+<p><strong>Ke zkoušce</strong> si odneste zápis soustavy jedním maticovým součinem, řešení pomocí inverzní matice včetně podmínky, kdy inverzní matice existuje, a inverzní matici k diagonální matici. Pro práci se simulacemi se hodí umět dva kroky Jacobiho metody, význam pojmů prvek, uzel, síť a matice tuhosti, seznam vstupů simulace a způsoby, jak výsledek zkontrolovat.</p>
+<section id="otazky-z-pisemek">
+<span id="pisemky-soustavy"></span><h3><span class="section-number">13.7.1. </span>Otázky z písemek<a class="headerlink" href="#otazky-z-pisemek" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Zapište pomocí jednoho maticového součinu soustavu lineárních rovnic <div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}3x_1-x_2&amp;=4\\x_1+2x_2&amp;=-1\end{aligned}\end{split}\]</div>
+</p></li>
+<li><p>Zapište pomocí maticového součinu soustavu <div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}x_1+7x_2&amp;=1\\2x_1+4x_2&amp;=-1\end{aligned}\end{split}\]</div>
+ Vysvětlete, co je to inverzní matice a jak by se dala použít pro práci s touto soustavou.</p></li>
+<li><p>Maticový součin můžeme použít ke studiu soustav lineárních rovnic. Vysvětlete, jak je možné využít inverzní matici, a uveďte alespoň jednu dostatečnou podmínku, aby tato inverzní matice existovala.</p></li>
+<li><p>V iterační metodě pro řešení soustav lineárních rovnic využíváme toho, že určit inverzní matici k diagonální matici je snadné. Jak tedy vypadá inverzní matice k diagonální matici?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}3&amp;-1\\1&amp;2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}4\\-1\end{pmatrix}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \begin{pmatrix}1&amp;7\\2&amp;4\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}\)</span>. Inverzní matice <span class="math notranslate nohighlight">\(\displaystyle A^{-1}\)</span> je matice, pro kterou je <span class="math notranslate nohighlight">\(\displaystyle A^{-1}A=AA^{-1}=I\)</span>. Zde <span class="math notranslate nohighlight">\(\displaystyle \det A=4-14=-10\neq0\)</span>, inverzní matice tedy existuje. Vynásobíme jí soustavu zleva a dostaneme <span class="math notranslate nohighlight">\(\displaystyle X=A^{-1}B\)</span>. Řešením je <span class="math notranslate nohighlight">\(\displaystyle x_1=-1{,}1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x_2=0{,}3\)</span>.</p></li>
+<li><p>Soustavu zapíšeme ve tvaru <span class="math notranslate nohighlight">\(\displaystyle AX=B\)</span>. Po vynásobení inverzní maticí zleva je <span class="math notranslate nohighlight">\(\displaystyle X=A^{-1}B\)</span>. Inverzní matice ke čtvercové matici <span class="math notranslate nohighlight">\(\displaystyle A\)</span> existuje, je-li <span class="math notranslate nohighlight">\(\displaystyle \det A\neq0\)</span>. Řešení je potom jediné.</p></li>
+<li><p>Je také diagonální a na diagonále má převrácené hodnoty původních čísel.</p></li>
+</ol>
+</div>
+</section>
+<section id="kontrolni-otazky">
+<h3><span class="section-number">13.7.2. </span>Kontrolní otázky<a class="headerlink" href="#kontrolni-otazky" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Které vstupy simulace potřebuje?</p></li>
+<li><p>Výsledek se po zjemnění sítě změnil o <span class="math notranslate nohighlight">\(\displaystyle 20\,\%\)</span>. Co to znamená?</p></li>
+<li><p>Jak poznáte špatně zadané podepření?</p></li>
+<li><p>Proveďte dva kroky Jacobiho metody pro soustavu <span class="math notranslate nohighlight">\(\displaystyle 4x+y=9\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x+3y=5\)</span> z nulového odhadu. Konverguje metoda?</p></li>
+<li><p>Proč program ohlásí chybu, když zapomeneme výrobek podepřít?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Tvar a síť, materiálové konstanty (u dřeva i směr vláken), podepření a zatížení.</p></li>
+<li><p>Síť je příliš hrubá. Je třeba ji zjemňovat, dokud se výsledek téměř nemění.</p></li>
+<li><p>Zobrazíme zvětšenou deformaci a sledujeme, zda se podepřená místa chovají jako ve skutečnosti. Porovnáme průhyb s ručním odhadem a reakce v podporách se zatížením.</p></li>
+<li><p>Iterujeme <span class="math notranslate nohighlight">\(\displaystyle x=\frac{9-y}4\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y=\frac{5-x}3\)</span>. První krok dá <span class="math notranslate nohighlight">\(\displaystyle x=2{,}25\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\approx1{,}67\)</span>, druhý <span class="math notranslate nohighlight">\(\displaystyle x\approx1{,}83\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\approx0{,}92\)</span>. Metoda konverguje, protože <span class="math notranslate nohighlight">\(\displaystyle 4&gt;1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle 3&gt;1\)</span>. Přesné řešení je <span class="math notranslate nohighlight">\(\displaystyle x=2\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y=1\)</span>.</p></li>
+<li><p>Těleso se může volně posunout nebo otočit, aniž by se deformovalo. Řešení proto není jediné a matice tuhosti nemá inverzní matici.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../mechanika/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">12. </span>Napětí a deformace</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../numerika/index.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title">Vybrané postupy numerické matematiky</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proc-simulace">13.1. Proč simulace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soustava-rovnic-jako-jedna-maticova-rovnice">13.2. Soustava rovnic jako jedna maticová rovnice</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reseni-pomoci-inverzni-matice">13.2.1. Řešení pomocí inverzní matice</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#teplota-desky-ve-ctyrech-uzlech">13.3. Teplota desky ve čtyřech uzlech</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jacobiho-metoda">13.3.1. Jacobiho metoda</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metoda-konecnych-prvku">13.4. Metoda konečných prvků</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nejmensi-priklad-tazeny-prut">13.4.1. Nejmenší příklad: tažený prut</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-simulace-potrebuje">13.4.2. Co simulace potřebuje</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#police-v-metode-konecnych-prvku">13.5. Police v metodě konečných prvků</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vliv-podepreni">13.5.1. Vliv podepření</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrola-vysledku">13.5.2. Kontrola výsledku</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#co-jsme-se-naucili-za-semestr">13.6. Co jsme se naučili za semestr</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">13.7. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">13.7.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">13.7.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

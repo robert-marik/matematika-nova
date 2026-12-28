@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T15:37:50+01:00" />
+    <title>12. Napětí a deformace &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cviceni/cviceni12';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="13. Soustavy rovnic, opakování semestru" href="cviceni13.html" />
+    <link rel="prev" title="11. Tok tepla a vlhkosti, difuzní rovnice" href="cviceni11.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body class="cviceni" data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Napětí a deformace</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noha-stolu">12.1. Noha stolu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posunuti-deformace-a-otoceni">12.2. Posunutí, deformace a otočení</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hlavni-napeti-v-lepenem-spoji">12.3. Hlavní napětí v lepeném spoji</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-dreva-v-osach-vlaken">12.4. Deformace dřeva v osách vláken</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lat-se-sklonenymi-vlakny">12.5. Lať se skloněnými vlákny</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dlouha-police-pevnost-nebo-tuhost">12.6. Dlouhá police: pevnost, nebo tuhost?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operadlo-zidle">12.7. Opěradlo židle</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="napeti-a-deformace">
+<h1><span class="section-number">12. </span>Napětí a deformace<a class="headerlink" href="#napeti-a-deformace" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><ul class="simple">
+<li><p>Vypočítáme napětí a deformaci taženého, tlačeného a ohýbaného dílce.</p></li>
+<li><p>Z posunutí určíme složky tenzoru deformace a hlavní deformace.</p></li>
+<li><p>Najdeme hlavní napětí a přepočítáme napětí do směru vláken.</p></li>
+</ul>
+</div></blockquote>
+<section id="noha-stolu">
+<span id="pr-cv12-noha-stolu"></span><h2><span class="section-number">12.1. </span>Noha stolu<a class="headerlink" href="#noha-stolu" title="Link to this heading">#</a></h2>
+<p>Stůl stojí na čtyřech nohách průřezu <span class="math notranslate nohighlight">\(\displaystyle 40\times40\,\mathrm{mm}\)</span> a délky <span class="math notranslate nohighlight">\(\displaystyle 720\,\mathrm{mm}\)</span> z buku s modulem pružnosti <span class="math notranslate nohighlight">\(\displaystyle E=12\,000\,\mathrm{MPa}\)</span>. Celkové zatížení včetně desky je <span class="math notranslate nohighlight">\(\displaystyle 1600\,\mathrm N\)</span> a rozdělí se rovnoměrně.</p>
+<ol class="arabic simple">
+<li><p>Určete napětí v jedné noze.</p></li>
+<li><p>O kolik se noha zkrátí?</p></li>
+<li><p>Pevnost v tlaku podél vláken je řádově <span class="math notranslate nohighlight">\(\displaystyle 50\,\mathrm{MPa}\)</span>. Kolikrát je napětí menší? Co jiného by mohlo o únosnosti štíhlé nohy rozhodnout?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-0">
+<p class="admonition-title" id="example-0"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Na jednu nohu připadá <span class="math notranslate nohighlight">\(\displaystyle 400\,\mathrm N\)</span>. Napětí je <span class="math notranslate nohighlight">\(\displaystyle \sigma=-\frac{400}{40\cdot 40}=-0{,}25\,\mathrm{MPa}\)</span>. Záporné znaménko značí tlak.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \varepsilon=\frac{\sigma}{E}=-\frac{0{,}25}{12\,000}\approx-2{,}1\cdot 10^{-5}\)</span> a zkrácení je <span class="math notranslate nohighlight">\(\displaystyle 2{,}1\cdot10^{-5}\cdot 720\approx 0{,}015\,\mathrm{mm}\)</span>.</p></li>
+<li><p>Napětí je asi dvěstěkrát menší než pevnost. Noha se tedy nerozdrtí. U štíhlých noh rozhoduje spíše vybočení do strany a tuhost spojů při vodorovné síle.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="posunuti-deformace-a-otoceni">
+<span id="pr-cv12-posunuti-deformace-a-otoceni"></span><h2><span class="section-number">12.2. </span>Posunutí, deformace a otočení<a class="headerlink" href="#posunuti-deformace-a-otoceni" title="Link to this heading">#</a></h2>
+<p>Pro následující posunutí určete Jacobiho matici, tenzor malých deformací a zkos <span class="math notranslate nohighlight">\(\displaystyle \gamma_{xy}\)</span>. Rozhodněte, zda se materiál namáhá.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle u=0{,}003x+0{,}001y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v=0{,}002x-0{,}001y\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle u=-0{,}01y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v=0{,}01x\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle u=5\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v=-3\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle u=0{,}001xy\)</span>, <span class="math notranslate nohighlight">\(\displaystyle v=0{,}002x^2\)</span> v bodě <span class="math notranslate nohighlight">\(\displaystyle (1,2)\)</span></p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-1">
+<p class="admonition-title" id="example-1"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \nabla\vec u=\begin{pmatrix}0{,}003&amp;0{,}001\\0{,}002&amp;-0{,}001\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon=\begin{pmatrix}0{,}003&amp;0{,}0015\\0{,}0015&amp;-0{,}001\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \gamma_{xy}=0{,}003\)</span>. Materiál se namáhá, prodlužuje se ve směru <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, zkracuje se ve směru <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a zároveň se zkosí.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \nabla\vec u=\begin{pmatrix}0&amp;-0{,}01\\0{,}01&amp;0\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon\)</span> je nulová matice a <span class="math notranslate nohighlight">\(\displaystyle \gamma_{xy}=0\)</span>. Jde o otočení o úhel <span class="math notranslate nohighlight">\(\displaystyle 0{,}01\)</span> radiánu, materiál se nenamáhá.</p></li>
+<li><p>Všechny derivace jsou nulové, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon\)</span> je nulová matice. Těleso se jen posunulo.</p></li>
+<li><p>Parciální derivace jsou <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial x}=0{,}001y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial u}{\partial y}=0{,}001x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial v}{\partial x}=0{,}004x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial v}{\partial y}=0\)</span>. V bodě <span class="math notranslate nohighlight">\(\displaystyle (1,2)\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \nabla\vec u=\begin{pmatrix}0{,}002&amp;0{,}001\\0{,}004&amp;0\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon=\begin{pmatrix}0{,}002&amp;0{,}0025\\0{,}0025&amp;0\end{pmatrix}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \gamma_{xy}=0{,}005\)</span>. V jiných bodech by deformace byla jiná.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="hlavni-napeti-v-lepenem-spoji">
+<span id="pr-cv12-hlavni-napeti-v-lepenem-spoji"></span><h2><span class="section-number">12.3. </span>Hlavní napětí v lepeném spoji<a class="headerlink" href="#hlavni-napeti-v-lepenem-spoji" title="Link to this heading">#</a></h2>
+<p>Simulace udává v jednom bodě spoje napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma_x=8\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \sigma_y=0\,\mathrm{MPa}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \tau_{xy}=3\,\mathrm{MPa}\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Sestavte tenzor napětí a najděte hlavní napětí.</p></li>
+<li><p>Určete směry hlavních napětí a ověřte, že jsou na sebe kolmé.</p></li>
+<li><p>Jaké napětí působí na řezu s normálou <span class="math notranslate nohighlight">\(\displaystyle \vec n=(0,1)\)</span>?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-2">
+<p class="admonition-title" id="example-2"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \sigma=\begin{pmatrix}8&amp;3\\3&amp;0\end{pmatrix}\)</span>. Charakteristická rovnice je <span class="math notranslate nohighlight">\(\displaystyle (8-\lambda)(0-\lambda)-9=\lambda^2-8\lambda-9=(\lambda-9)(\lambda+1)=0\)</span>. Hlavní napětí jsou <span class="math notranslate nohighlight">\(\displaystyle 9\,\mathrm{MPa}\)</span> (tah) a <span class="math notranslate nohighlight">\(\displaystyle -1\,\mathrm{MPa}\)</span> (tlak).</p></li>
+<li><p>Pro <span class="math notranslate nohighlight">\(\displaystyle \lambda=9\)</span> řešíme <span class="math notranslate nohighlight">\(\displaystyle -x+3y=0\)</span>, směr je <span class="math notranslate nohighlight">\(\displaystyle (3,1)\)</span>. Pro <span class="math notranslate nohighlight">\(\displaystyle \lambda=-1\)</span> řešíme <span class="math notranslate nohighlight">\(\displaystyle 9x+3y=0\)</span>, směr je <span class="math notranslate nohighlight">\(\displaystyle (-1,3)\)</span>. Skalární součin je <span class="math notranslate nohighlight">\(\displaystyle 3\cdot(-1)+1\cdot 3=0\)</span>, směry jsou kolmé.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \vec t=\sigma\vec n=\begin{pmatrix}3\\0\end{pmatrix}\)</span>. Na tomto řezu tedy působí jen smyk <span class="math notranslate nohighlight">\(\displaystyle 3\,\mathrm{MPa}\)</span>.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="deformace-dreva-v-osach-vlaken">
+<span id="pr-cv12-deformace-dreva-v-osach-vlaken"></span><h2><span class="section-number">12.4. </span>Deformace dřeva v osách vláken<a class="headerlink" href="#deformace-dreva-v-osach-vlaken" title="Link to this heading">#</a></h2>
+<p>Smrkový dílec má v osách podél vláken a napříč vlákny konstanty <span class="math notranslate nohighlight">\(\displaystyle E_L=10\,000\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle E_R=800\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle G_{LR}=600\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \nu_{LR}=0{,}4\)</span>. Působí v něm napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma_L=10\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \sigma_R=1\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \tau_{LR}=1{,}2\,\mathrm{MPa}\)</span>. Určete <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_L\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \varepsilon_R\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \gamma_{LR}\)</span> a výsledky porovnejte.</p>
+<div class="proof example dropdown admonition" id="example-3">
+<p class="admonition-title" id="example-3"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Dosadíme do Hookova zákona pro dřevo.
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\varepsilon_L&amp;=\frac{\sigma_L}{E_L}-\frac{\nu_{LR}}{E_L}\sigma_R=\frac{10}{10\,000}-\frac{0{,}4}{10\,000}\cdot 1=0{,}00096\\
+\varepsilon_R&amp;=-\frac{\nu_{LR}}{E_L}\sigma_L+\frac{\sigma_R}{E_R}=-\frac{0{,}4}{10\,000}\cdot 10+\frac{1}{800}=0{,}00085\\
+\gamma_{LR}&amp;=\frac{\tau_{LR}}{G_{LR}}=\frac{1{,}2}{600}=0{,}002
+\end{aligned}\end{split}\]</div>
+
+Napětí napříč vlákny je desetkrát menší než podél vláken, a přesto vyvolá srovnatelnou deformaci. Příčina je malý modul <span class="math notranslate nohighlight">\(\displaystyle E_R\)</span>. Největší je zkos, protože dřevo je velmi poddajné ve smyku.</p>
+</section>
+</div></section>
+<section id="lat-se-sklonenymi-vlakny">
+<span id="pr-cv12-lat-se-sklonenymi-vlakny"></span><h2><span class="section-number">12.5. </span>Lať se skloněnými vlákny<a class="headerlink" href="#lat-se-sklonenymi-vlakny" title="Link to this heading">#</a></h2>
+<p>Lať je tažena napětím <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span> ve směru své délky. Vlákna jsou od osy odkloněná o <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span>. Pevnost podél vláken je <span class="math notranslate nohighlight">\(\displaystyle 70\,\mathrm{MPa}\)</span>, napříč vlákny <span class="math notranslate nohighlight">\(\displaystyle 3\,\mathrm{MPa}\)</span> a ve smyku podél vláken <span class="math notranslate nohighlight">\(\displaystyle 7\,\mathrm{MPa}\)</span>. Hodnoty jsou orientační.</p>
+<ol class="arabic simple">
+<li><p>Pomocí matice rotace <span class="math notranslate nohighlight">\(\displaystyle R=\begin{pmatrix}\cos\alpha&amp;-\sin\alpha\\\sin\alpha&amp;\cos\alpha\end{pmatrix}\)</span> a vzorce <span class="math notranslate nohighlight">\(\displaystyle R^T\sigma R\)</span> přepočítejte napětí do os vláken.</p></li>
+<li><p>Určete složky pro <span class="math notranslate nohighlight">\(\displaystyle \sigma_x=10\,\mathrm{MPa}\)</span>.</p></li>
+<li><p>Při jakém napětí <span class="math notranslate nohighlight">\(\displaystyle \sigma_x\)</span> se lať poruší a jakým způsobem? Každou složku porovnejte s příslušnou pevností samostatně.</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-4">
+<p class="admonition-title" id="example-4"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Označme <span class="math notranslate nohighlight">\(\displaystyle c=\cos\alpha\)</span>, <span class="math notranslate nohighlight">\(\displaystyle s=\sin\alpha\)</span>. Pak
+<div class="math notranslate nohighlight">
+\[\begin{split}R^T\begin{pmatrix}\sigma_x&amp;0\\0&amp;0\end{pmatrix}R=\sigma_x\begin{pmatrix}c^2&amp;-cs\\-cs&amp;s^2\end{pmatrix}.\end{split}\]</div>
+</p></li>
+<li><p>Pro <span class="math notranslate nohighlight">\(\displaystyle 30^\circ\)</span> je <span class="math notranslate nohighlight">\(\displaystyle c^2=0{,}75\)</span>, <span class="math notranslate nohighlight">\(\displaystyle s^2=0{,}25\)</span>, <span class="math notranslate nohighlight">\(\displaystyle cs\approx0{,}433\)</span>. Tedy <span class="math notranslate nohighlight">\(\displaystyle \sigma_L=7{,}5\,\mathrm{MPa}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \sigma_R=2{,}5\,\mathrm{MPa}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \tau_{LR}\approx-4{,}3\,\mathrm{MPa}\)</span>. Znaménko smyku souvisí jen se směrem, pro pevnost je důležitá velikost.</p></li>
+<li><p>Podél vláken by se pevnost vyčerpala při <span class="math notranslate nohighlight">\(\displaystyle \sigma_x=\frac{70}{0{,}75}\approx93\,\mathrm{MPa}\)</span>, smyk při <span class="math notranslate nohighlight">\(\displaystyle \frac{7}{0{,}433}\approx16\,\mathrm{MPa}\)</span> a tah napříč vlákny při <span class="math notranslate nohighlight">\(\displaystyle \frac{3}{0{,}25}=12\,\mathrm{MPa}\)</span>. Nejmenší hodnota rozhoduje. Lať se poruší přibližně při <span class="math notranslate nohighlight">\(\displaystyle 12\,\mathrm{MPa}\)</span> roztržením napříč vlákny. S vlákny podél osy by vydržela <span class="math notranslate nohighlight">\(\displaystyle 70\,\mathrm{MPa}\)</span>. Skutečné kritérium porušení navíc zohledňuje, že složky působí současně, a skutečná mez by tak byla ještě o něco nižší.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="dlouha-police-pevnost-nebo-tuhost">
+<span id="pr-cv12-dlouha-police-pevnost-nebo-tuhost"></span><h2><span class="section-number">12.6. </span>Dlouhá police: pevnost, nebo tuhost?<a class="headerlink" href="#dlouha-police-pevnost-nebo-tuhost" title="Link to this heading">#</a></h2>
+<p>Police má šířku <span class="math notranslate nohighlight">\(\displaystyle 250\,\mathrm{mm}\)</span>, tloušťku <span class="math notranslate nohighlight">\(\displaystyle 18\,\mathrm{mm}\)</span>, modul pružnosti <span class="math notranslate nohighlight">\(\displaystyle 2500\,\mathrm{MPa}\)</span> a zatížení <span class="math notranslate nohighlight">\(\displaystyle 0{,}3\,\mathrm N/\mathrm{mm}\)</span>. Rozpětí je tentokrát <span class="math notranslate nohighlight">\(\displaystyle 1200\,\mathrm{mm}\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Určete největší ohybový moment a napětí.</p></li>
+<li><p>Určete průhyb ze vzorce <span class="math notranslate nohighlight">\(\displaystyle w=\frac{5qL^4}{384EI}\)</span>.</p></li>
+<li><p>Jaká je nejmenší tloušťka, chceme-li napětí nejvýše <span class="math notranslate nohighlight">\(\displaystyle 5\,\mathrm{MPa}\)</span>? A jaká, chceme-li průhyb nejvýše <span class="math notranslate nohighlight">\(\displaystyle \frac{L}{200}\)</span>?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-5">
+<p class="admonition-title" id="example-5"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle M=\frac{qL^2}8=\frac{0{,}3\cdot 1200^2}8=54\,000\,\mathrm{N\,mm}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle I=\frac{250\cdot 18^3}{12}=121\,500\,\mathrm{mm}^4\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \sigma_{\max}=\frac{54\,000}{121\,500}\cdot 9=4\,\mathrm{MPa}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle w=\frac{5\cdot0{,}3\cdot1200^4}{384\cdot2500\cdot121\,500}\approx 26{,}7\,\mathrm{mm}\)</span>. Proti rozpětí <span class="math notranslate nohighlight">\(\displaystyle 800\,\mathrm{mm}\)</span> je to <span class="math notranslate nohighlight">\(\displaystyle 1{,}5^4\approx5\)</span>krát víc.</p></li>
+<li><p>Z podmínky <span class="math notranslate nohighlight">\(\displaystyle \frac{6M}{bh^2}\leq 5\)</span> je <span class="math notranslate nohighlight">\(\displaystyle h^2\geq\frac{6\cdot54\,000}{250\cdot5}=259{,}2\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle h\geq16{,}1\,\mathrm{mm}\)</span>. Pro průhyb <span class="math notranslate nohighlight">\(\displaystyle 6\,\mathrm{mm}\)</span> je <span class="math notranslate nohighlight">\(\displaystyle \frac{5qL^4}{32Ebh^3}\leq 6\)</span>, odkud <span class="math notranslate nohighlight">\(\displaystyle h^3\geq\frac{5\cdot0{,}3\cdot1200^4}{32\cdot2500\cdot250\cdot6}=25\,920\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle h\geq29{,}6\,\mathrm{mm}\)</span>. O tloušťce rozhoduje tuhost.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="operadlo-zidle">
+<span id="pr-cv12-operadlo-zidle"></span><h2><span class="section-number">12.7. </span>Opěradlo židle<a class="headerlink" href="#operadlo-zidle" title="Link to this heading">#</a></h2>
+<p>Opěradlo drží dvě zadní nohy. Člověk se opře silou <span class="math notranslate nohighlight">\(\displaystyle 300\,\mathrm N\)</span> ve výšce <span class="math notranslate nohighlight">\(\displaystyle 400\,\mathrm{mm}\)</span> nad sedákem. Každá noha má v místě sedáku průřez <span class="math notranslate nohighlight">\(\displaystyle 25\times40\,\mathrm{mm}\)</span>, delší rozměr je ve směru síly.</p>
+<ol class="arabic simple">
+<li><p>Jaký ohybový moment působí v místě sedáku na jednu nohu?</p></li>
+<li><p>Určete největší napětí.</p></li>
+<li><p>Jak se napětí změní, vydlabeme-li do nohy uprostřed výšky průřezu dlab široký <span class="math notranslate nohighlight">\(\displaystyle 10\,\mathrm{mm}\)</span> přes celou šířku nohy?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-6">
+<p class="admonition-title" id="example-6"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Na jednu nohu připadá <span class="math notranslate nohighlight">\(\displaystyle 150\,\mathrm N\)</span> na rameni <span class="math notranslate nohighlight">\(\displaystyle 400\,\mathrm{mm}\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle M=150\cdot400=60\,000\,\mathrm{N\,mm}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \sigma_{\max}=\frac{6M}{bh^2}=\frac{360\,000}{25\cdot1600}=9\,\mathrm{MPa}\)</span>.</p></li>
+<li><p>Kvadratický moment se zmenší o moment odebraného obdélníku, který má střed ve stejné ose. <span class="math notranslate nohighlight">\(\displaystyle I=\frac{25(40^3-10^3)}{12}=131\,250\,\mathrm{mm}^4\)</span> místo <span class="math notranslate nohighlight">\(\displaystyle 133\,333\,\mathrm{mm}^4\)</span>. Napětí je <span class="math notranslate nohighlight">\(\displaystyle \frac{60\,000}{131\,250}\cdot20\approx9{,}1\,\mathrm{MPa}\)</span>, vzroste jen asi o <span class="math notranslate nohighlight">\(\displaystyle 1{,}6\,\%\)</span>. Materiál uprostřed průřezu ohyb téměř nepřenáší. Ostré rohy dlabu ale napětí místně zvyšují a to tento výpočet nezachytí.</p></li>
+</ol>
+</section>
+</div></section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cviceni11.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">11. </span>Tok tepla a vlhkosti, difuzní rovnice</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cviceni13.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">13. </span>Soustavy rovnic, opakování semestru</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noha-stolu">12.1. Noha stolu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posunuti-deformace-a-otoceni">12.2. Posunutí, deformace a otočení</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hlavni-napeti-v-lepenem-spoji">12.3. Hlavní napětí v lepeném spoji</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformace-dreva-v-osach-vlaken">12.4. Deformace dřeva v osách vláken</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lat-se-sklonenymi-vlakny">12.5. Lať se skloněnými vlákny</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dlouha-police-pevnost-nebo-tuhost">12.6. Dlouhá police: pevnost, nebo tuhost?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operadlo-zidle">12.7. Opěradlo židle</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

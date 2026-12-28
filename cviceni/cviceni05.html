@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>5. Střední hodnota a numerický integrál &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cviceni/cviceni05';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="6. Integrál přes průřez" href="cviceni06.html" />
+    <link rel="prev" title="4. Neurčitý a určitý integrál" href="cviceni04.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body class="cviceni" data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ode/index.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Střední hodnota a numerický integrál</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-s-linearni-vnitrni-slozkou">5.1. Integrál s lineární vnitřní složkou</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stredni-hodnota-funkce">5.2. Střední hodnota funkce</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prumerna-vlhkost-dilce">5.3. Průměrná vlhkost dílce</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hmotnost-tramu-s-promennou-vlhkosti">5.4. Hmotnost trámu s proměnnou vlhkostí</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energie-z-tahove-zkousky-spoje">5.5. Energie z tahové zkoušky spoje</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prace-na-pruzine-v-ruznych-jednotkach">5.6. Práce na pružině v různých jednotkách</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="stredni-hodnota-a-numericky-integral">
+<h1><span class="section-number">5. </span>Střední hodnota a numerický integrál<a class="headerlink" href="#stredni-hodnota-a-numericky-integral" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><ul class="simple">
+<li><p>Vypočítáme střední hodnotu ze vzorce i z naměřených dat.</p></li>
+<li><p>Procvičíme si integrál funkce <span class="math notranslate nohighlight">\(\displaystyle f(ax+b)\)</span>.</p></li>
+<li><p>Určíme práci síly, která se během pohybu mění.</p></li>
+</ul>
+</div></blockquote>
+<section id="integral-s-linearni-vnitrni-slozkou">
+<span id="pr-cv05-integral-s-linearni-vnitrni-slozkou"></span><h2><span class="section-number">5.1. </span>Integrál s lineární vnitřní složkou<a class="headerlink" href="#integral-s-linearni-vnitrni-slozkou" title="Link to this heading">#</a></h2>
+<p>Najděte následující integrály.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int (3x-2)^4\,\mathrm dx\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int e^{-t/4}\,\mathrm dt\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \frac{1}{5-2x}\,\mathrm dx\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \sqrt{4x+1}\,\mathrm dx\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \frac{1}{u-10}\,\mathrm du\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int_0^2\frac{1}{(x+2)^2}\,\mathrm dx\)</span></p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-0">
+<p class="admonition-title" id="example-0"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int (3x-2)^4\,\mathrm dx=\frac 13\cdot\frac{(3x-2)^5}5+C=\frac{(3x-2)^5}{15}+C\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int e^{-t/4}\,\mathrm dt=-4e^{-t/4}+C\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \frac{1}{5-2x}\,\mathrm dx=-\frac 12\ln|5-2x|+C\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \sqrt{4x+1}\,\mathrm dx=\frac 14\cdot\frac 23(4x+1)^{3/2}+C=\frac 16(4x+1)^{3/2}+C\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \frac{1}{u-10}\,\mathrm du=\ln|u-10|+C\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int_0^2(x+2)^{-2}\,\mathrm dx=\left[-\frac 1{x+2}\right]_0^2=-\frac 14+\frac 12=\frac 14\)</span></p></li>
+</ol>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-1">
+<span id="pr-cv05-substitucni-metoda"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 5.8 </span> (Integrace substituční metodou)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Najděte následující integrály integrováním substituční metodou.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int x e^{x^2}\mathrm dx\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int  e^{-ax}\mathrm dx\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \frac x{x^2+1}\mathrm dx\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \sin x\cos^5x\mathrm dx\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int \cos x\sqrt{\sin x}\mathrm dx\)</span></p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-2">
+<p class="admonition-title" id="example-2"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>V integrované funkci se snažíme „rozšifrovat“ součin složené funkce a
+derivace vnitřní složky. Pokud se to podaří, dáváme substituci
+takovou, že vnitřní složka složené funkce bude novou proměnnou. V
+prvním případě je složenou funkcí exponenciální funkce, která má
+vnitřní složku <span class="math notranslate nohighlight">\(\displaystyle x^2\)</span>. Derivace funkce <span class="math notranslate nohighlight">\(\displaystyle x^2\)</span> je <span class="math notranslate nohighlight">\(\displaystyle 2x\)</span> a toto hledáme v
+součinu se složenou funkcí. Část s proměnnou <span class="math notranslate nohighlight">\(\displaystyle x\)</span> vidíme na začátku
+integrované funkce. Dvojku ve funkci nemáme, ale to je naštěstí jenom
+multiplikativní konstanta a s takovou konstantou si dokážeme
+poradit. Viz níže.</p>
+<ol class="arabic simple">
+<li><p>Integrál vypočteme substitucí <div class="math notranslate nohighlight">
+\[x^2=t,\]</div>
+ odkud plyne <div class="math notranslate nohighlight">
+\[2x\,\mathrm dx=\mathrm dt\]</div>
+ a <div class="math notranslate nohighlight">
+\[x\,\mathrm dx=\frac 12 \mathrm dt.\]</div>
+ S touto substitucí dostáváme
+<div class="math notranslate nohighlight">
+\[\int x e^{x^2}\mathrm dx = \frac 12 \int e^t\mathrm dt.\]</div>
+
+Nyní vypočítáme integrál v proměnné <span class="math notranslate nohighlight">\(\displaystyle t\)</span> a odsud
+<div class="math notranslate nohighlight">
+\[\int x e^{x^2}\mathrm dx = \frac 12 e^t =\frac 12 e^{x^2}+C.\]</div>
+</p></li>
+<li><p>Integrál vypočteme substitucí <div class="math notranslate nohighlight">
+\[-ax=t,\]</div>
+ odkud plyne <div class="math notranslate nohighlight">
+\[-a\,\mathrm dx=\mathrm dt\]</div>
+ a <div class="math notranslate nohighlight">
+\[\mathrm dx=-\frac 1a \mathrm dt.\]</div>
+ S touto substitucí dostáváme
+<div class="math notranslate nohighlight">
+\[\int  e^{-ax}\mathrm dx = -\frac 1a \int e^t\mathrm dt.\]</div>
+
+Nyní vypočítáme integrál v proměnné <span class="math notranslate nohighlight">\(\displaystyle t\)</span> a odsud
+<div class="math notranslate nohighlight">
+\[\int e^{-ax}\mathrm dx = -\frac 1a e^t =-\frac 1a e^{-ax}+C.\]</div>
+</p></li>
+<li><p>Integrál vypočteme substitucí <div class="math notranslate nohighlight">
+\[x^2+1=t,\]</div>
+ odkud plyne <div class="math notranslate nohighlight">
+\[2x\,\mathrm dx=\mathrm dt\]</div>
+ a <div class="math notranslate nohighlight">
+\[x\,\mathrm dx=\frac 12 \mathrm dt.\]</div>
+ S touto substitucí dostáváme
+<div class="math notranslate nohighlight">
+\[\int  \frac{x}{x^2+1}\mathrm dx = \frac 12 \int \frac 1t \mathrm dt.\]</div>
+
+Nyní vypočítáme integrál v proměnné <span class="math notranslate nohighlight">\(\displaystyle t\)</span> a odsud
+<div class="math notranslate nohighlight">
+\[\int  \frac{x}{x^2+1}\mathrm dx = \frac 12 \ln|t| =\frac 12 \ln(x^2+1)+C.\]</div>
+</p></li>
+<li><p>Integrál vypočteme substitucí <div class="math notranslate nohighlight">
+\[\cos x=t,\]</div>
+ odkud plyne <div class="math notranslate nohighlight">
+\[-\sin x\,\mathrm dx=\mathrm dt\]</div>
+ a <div class="math notranslate nohighlight">
+\[\sin x\,\mathrm dx=- \mathrm dt.\]</div>
+ S touto substitucí dostáváme
+<div class="math notranslate nohighlight">
+\[\int  \sin x\cos^5 x\,\mathrm dx = - \int t^5 \mathrm dt.\]</div>
+
+Nyní vypočítáme integrál v proměnné <span class="math notranslate nohighlight">\(\displaystyle t\)</span> a odsud
+<div class="math notranslate nohighlight">
+\[\int  \sin x\cos^5 x\,\mathrm dx  =- \frac 16 t^6 =-\frac 16 \cos^6 x+C.\]</div>
+</p></li>
+<li><p>Integrál vypočteme substitucí <div class="math notranslate nohighlight">
+\[\sin x=t,\]</div>
+ odkud plyne <div class="math notranslate nohighlight">
+\[\cos x\,\mathrm dx=\mathrm dt.\]</div>
+ S touto substitucí dostáváme
+<div class="math notranslate nohighlight">
+\[\int  \cos x\sqrt{\sin x}\,\mathrm dx = \int \sqrt t \,\mathrm dt.\]</div>
+
+Nyní vypočítáme integrál v proměnné <span class="math notranslate nohighlight">\(\displaystyle t\)</span> a odsud
+<div class="math notranslate nohighlight">
+\[\int  \cos x\sqrt{\sin x}\,\mathrm dx  = \frac 23 t^{3/2} = \frac 23 \sin^{3/2} x+C.\]</div>
+</p></li>
+</ol>
+<p>Kontrola <a class="reference external" href="https://sagecell.sagemath.org/?z=eJwljMEKwjAQRO-F_sPcuolVUfAi9EvESiiJBiGpSdT9fDfmMvvYN8zHJBrMoPrOvcNzsdOFteWVeD6qEZW2RrMg7-tvcxDMPhArvcQsZz6NaKTzKxVqUl1lMCY4-IC2fO47wN18KJPbSdp7MsVKF6gmP-IX9PfqBxQILQY=&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">zde</a>.</p>
+</section>
+</div></section>
+</div></section>
+<section id="stredni-hodnota-funkce">
+<span id="pr-cv05-stredni-hodnota-funkce"></span><h2><span class="section-number">5.2. </span>Střední hodnota funkce<a class="headerlink" href="#stredni-hodnota-funkce" title="Link to this heading">#</a></h2>
+<p>Určete střední hodnotu funkce na zadaném intervalu.</p>
+<ol class="arabic simple">
+<li><p>funkce <span class="math notranslate nohighlight">\(\displaystyle \sqrt x\)</span> na intervalu <span class="math notranslate nohighlight">\(\displaystyle [1,4]\)</span></p></li>
+<li><p>funkce <span class="math notranslate nohighlight">\(\displaystyle \sin x\)</span> na intervalu <span class="math notranslate nohighlight">\(\displaystyle [0,\pi]\)</span></p></li>
+<li><p>funkce <span class="math notranslate nohighlight">\(\displaystyle \sin x\)</span> na intervalu <span class="math notranslate nohighlight">\(\displaystyle [0,2\pi]\)</span></p></li>
+<li><p>funkce <span class="math notranslate nohighlight">\(\displaystyle ax^2\)</span> na intervalu <span class="math notranslate nohighlight">\(\displaystyle [0,1]\)</span></p></li>
+</ol>
+<p>V posledním příkladě určete hodnotu konstanty <span class="math notranslate nohighlight">\(\displaystyle a\)</span> tak, aby střední hodnota byla rovna jedné.</p>
+<div class="proof example dropdown admonition" id="example-3">
+<p class="admonition-title" id="example-3"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac 13\int_1^4\sqrt x\,\mathrm dx=\frac 13\left[\frac 23x^{3/2}\right]_1^4=\frac 29(8-1)=\frac{14}9\approx 1{,}56\)</span>. Průměr krajních hodnot je <span class="math notranslate nohighlight">\(\displaystyle 1{,}5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac 1\pi\int_0^\pi\sin x\,\mathrm dx=\frac 1\pi\left[-\cos x\right]_0^\pi=\frac 2\pi\approx 0{,}64\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac 1{2\pi}\int_0^{2\pi}\sin x\,\mathrm dx=\frac 1{2\pi}\left[-\cos x\right]_0^{2\pi}=0\)</span>. Kladná a záporná část se vyruší.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \int_0^1ax^2\,\mathrm dx=\left[\frac{ax^3}3\right]_0^1=\frac a3\)</span>. Střední hodnota je rovna jedné pro <span class="math notranslate nohighlight">\(\displaystyle a=3\)</span>.</p></li>
+</ol>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-4">
+<span id="pr-cv05-vedeni-tepla-stenou-s-konstantni-vodivosti"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 5.9 </span> (Vedení tepla stěnou s konstantní vodivostí)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Tok tepla v jedné dimenzi je dán Fourierovým zákonem <div class="math notranslate nohighlight">
+\[Q=-k\frac{\mathrm dT}{\mathrm dx}.\]</div>
+ Pro ustálené proudění je <span class="math notranslate nohighlight">\(\displaystyle Q\)</span> konstantní. Pro homogenní materiál s lineární odezvou je výše uvedený vztah přesně lineární, tj. <span class="math notranslate nohighlight">\(\displaystyle k\)</span> je konstanta. Určete tok tepla stěnou šířky <span class="math notranslate nohighlight">\(\displaystyle d\)</span> oddělující prostory o teplotě <span class="math notranslate nohighlight">\(\displaystyle T_1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle T_2\)</span>.</p>
+<div class="proof example dropdown admonition" id="example-5">
+<p class="admonition-title" id="example-5"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Vztah
+<div class="math notranslate nohighlight">
+\[Q=-k\frac{\mathrm dT}{\mathrm dx}\]</div>
+
+udává derivaci teploty podle polohy ve tvaru
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dT}{\mathrm dx}=-\frac Qk\]</div>
+
+a integrací na intervalu <span class="math notranslate nohighlight">\(\displaystyle x\in [0,d]\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[T(d)-T(0)=\int _0^d -\frac Qk\,\mathrm dx=-\frac Qk\int _0^d \mathrm dx= -\frac Qk d.\]</div>
+
+Pro <span class="math notranslate nohighlight">\(\displaystyle T(0)=T_1\)</span> a <span class="math notranslate nohighlight">\(\displaystyle T(d)=T_2\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[T_2-T_1=-\frac Qk d\]</div>
+
+a odsud
+<div class="math notranslate nohighlight">
+\[Q=k\frac{T_1-T_2}d.\]</div>
+
+Toto je příklad, kdy se integrál redukuje na násobení díky tomu, že derivace je konstantní. V tomto případě pravá strana vztahu
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dT}{\mathrm dx}=-\frac Qk\]</div>
+
+nezávisí na <span class="math notranslate nohighlight">\(\displaystyle x\)</span>.</p>
+</section>
+</div></section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-6">
+<span id="pr-cv05-stena-s-vodivosti-zavislou-na-teplote"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 5.10 </span> (Vedení tepla stěnou s vodivostí závislou na teplotě)</p>
+<section class="algorithm-content" id="proof-content">
+<p>Zopakujte předchozí výpočet pro materiál s nelineární materiálovou odezvou, kdy Fourierův zákon není lineární, tj. <span class="math notranslate nohighlight">\(\displaystyle k\)</span> závisí na teplotě. Nejjednodušší zobecnění je případ, kdy <span class="math notranslate nohighlight">\(\displaystyle k(T)\)</span> je lineární, tj. platí <div class="math notranslate nohighlight">
+\[k(T)=a+bT.\]</div>
+ Použijte substituční metodu převádějící integrál <span class="math notranslate nohighlight">\(\displaystyle \int k(T(x))\frac{\mathrm dT}{\mathrm dx}\,\mathrm dx\)</span> na integrál <span class="math notranslate nohighlight">\(\displaystyle \int k(T)\,\mathrm dT.\)</span> Použijte dále skutečnost, že střední hodnota lineární funkce je aritmetickým průměrem hodnot v krajních bodech intervalu.</p>
+<p>Na tomto příkladě jsou zajímavé tři věci.</p>
+<ul class="simple">
+<li><p>Odvodíme vzorec používaný při posuzování tepelných
+ztrát.</p></li>
+<li><p>Přirozeně vychází vzorec, který po
+zavedení střední hodnoty funkce <span class="math notranslate nohighlight">\(\displaystyle k(T)\)</span> splývá se vzorcem z
+předchozího příkladu, odvozeného pro konstantní
+vodivost.</p></li>
+<li><p>Nejzajímavější je fakt, že jsme substituční metodou
+vypočítali integrál funkce, kterou vlastně vůbec neznáme. Vskutku,
+neznáme teplotní profil <span class="math notranslate nohighlight">\(\displaystyle T(x)\)</span> ve stěně a tím pádem neznáme ani
+závislost vodivosti <span class="math notranslate nohighlight">\(\displaystyle k(T(x))\)</span> na poloze a ani gradient
+teploty. Přesto se podařilo integrál vypočítat. Teplotní profil se naučíme hledat jako řešení rovnice vedení tepla.</p></li>
+</ul>
+<div class="proof example dropdown admonition" id="example-7">
+<p class="admonition-title" id="example-7"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Stejně jako v předchozím příkladě, máme
+<div class="math notranslate nohighlight">
+\[k(T)\frac{\mathrm dT}{\mathrm dx}=-Q\]</div>
+
+a integrací na intervalu <span class="math notranslate nohighlight">\(\displaystyle [0,d]\)</span> dostáváme
+<div class="math notranslate nohighlight">
+\[\int_0^d k(T)\frac{\mathrm dT}{\mathrm dx}\,\mathrm dx=-Qd\]</div>
+
+a po substituci a označení <span class="math notranslate nohighlight">\(\displaystyle T(0)=T_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle T(d)=T_2\)</span>
+<div class="math notranslate nohighlight">
+\[\int_{T_1}^{T_2} k(T)\,{\mathrm dT}=-Qd.\]</div>
+
+S využitím střední hodnoty dostáváme
+<div class="math notranslate nohighlight">
+\[(T_2-T_1)\frac{k (T_1)+k (T_2)}2=-Qd\]</div>
+
+a po výpočtu
+<div class="math notranslate nohighlight">
+\[Q=\frac{k (T_1)+k (T_2)}{2}\frac{T_1-T_2}{d}.\]</div>
+</p>
+</section>
+</div></section>
+</div></section>
+<section id="prumerna-vlhkost-dilce">
+<span id="pr-cv05-prumerna-vlhkost-dilce"></span><h2><span class="section-number">5.3. </span>Průměrná vlhkost dílce<a class="headerlink" href="#prumerna-vlhkost-dilce" title="Link to this heading">#</a></h2>
+<p>V dílci tloušťky <span class="math notranslate nohighlight">\(\displaystyle 16\,\mathrm{mm}\)</span> byly naměřeny tyto hodnoty vlhkosti. Jedna strana schla rychleji.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Hloubka (mm)</p></th>
+<th class="head text-right"><p>0</p></th>
+<th class="head text-right"><p>4</p></th>
+<th class="head text-right"><p>8</p></th>
+<th class="head text-right"><p>12</p></th>
+<th class="head text-right"><p>16</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Vlhkost (%)</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>Vypočtěte střední hodnotu vlhkosti lichoběžníkovým pravidlem a porovnejte ji s prostým průměrem.</p></li>
+<li><p>Vypočtěte střední hodnotu jen z hodnot v hloubkách 0, 8 a 16 mm. Co lze z porovnání obou výsledků usoudit?</p></li>
+<li><p>Sušina dílce má hmotnost <span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm{kg}\)</span>. Vlhkost je poměr hmotnosti vody a sušiny. Kolik vody dílec obsahuje?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-8">
+<p class="admonition-title" id="example-8"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Krok je <span class="math notranslate nohighlight">\(\displaystyle 4\,\mathrm{mm}\)</span>.
+<div class="math notranslate nohighlight">
+\[\int_0^{16}u\,\mathrm dx\approx\frac 42\bigl(7+2\cdot 10+2\cdot 13+2\cdot 12+8\bigr)=170,\qquad \mu=\frac{170}{16}\approx 10{,}6\,\%\]</div>
+
+Prostý průměr je <span class="math notranslate nohighlight">\(\displaystyle \frac{50}5=10\,\%\)</span>.</p></li>
+<li><p>S krokem <span class="math notranslate nohighlight">\(\displaystyle 8\,\mathrm{mm}\)</span> vychází <span class="math notranslate nohighlight">\(\displaystyle \frac 82(7+2\cdot 13+8)=164\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \mu=10{,}25\,\%\)</span>. Rozdíl proti jemnějšímu dělení je necelé <span class="math notranslate nohighlight">\(\displaystyle 0{,}4\)</span> procentního bodu. Dá se očekávat, že další zjemnění by výsledek změnilo ještě méně, asi o desetinu procentního bodu.</p></li>
+<li><p>Rozhoduje střední hodnota, <span class="math notranslate nohighlight">\(\displaystyle 0{,}106\cdot 4\approx 0{,}42\,\mathrm{kg}\)</span> vody.</p></li>
+</ol>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-9">
+<span id="pr-cv05-tepelna-vodivost-dana-tabulkou"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 5.11 </span> (Střední hodnota tepelné vodivosti dané tabulkou)</p>
+<section class="algorithm-content" id="proof-content">
+
+<figure class="align-default" id="id1">
+<img alt="../_images/medene_nadobi.jpg" src="../_images/medene_nadobi.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 5.9 </span><span class="caption-text">pixabay.com</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<p>Určete střední hodnotu koeficientu tepelné vodivosti <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span> mědi na teplotním intervalu od 100 do 400 kelvinů. Porovnejte výsledek s aritmetickým průměrem.</p>
+<p>Pro výpočet na intervalu od 100 do 800 kelvinů bychom museli integrovat na intervalu, na kterém nemáme rovnoměrně rozložené uzlové body. Navrhněte, jak v takovém případě postupovat a jak vypočítat <span class="math notranslate nohighlight">\(\displaystyle \int_{100}^{800}\lambda(T)\,\mathrm dT\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle T/\mathrm{K}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\displaystyle \lambda/ (\mathrm{W}/(\mathrm{m}\,\mathrm{K}))\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>482</p></td>
+</tr>
+<tr class="row-odd"><td><p>200</p></td>
+<td><p>413</p></td>
+</tr>
+<tr class="row-even"><td><p>300</p></td>
+<td><p>401</p></td>
+</tr>
+<tr class="row-odd"><td><p>400</p></td>
+<td><p>393</p></td>
+</tr>
+<tr class="row-even"><td><p>600</p></td>
+<td><p>379</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>366</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Table: Zdroj: Cengel, Mass and heat transfer.</p>
+<div class="proof example dropdown admonition" id="example-10">
+<p class="admonition-title" id="example-10"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Integrál vypočteme lichoběžníkovým pravidlem
+<div class="math notranslate nohighlight">
+\[\int_{100}^{400}\lambda(T)\,\mathrm dT\approx
+\frac {100}2(482+2\times 413+2\times401+393)=125150\]</div>
+</p>
+<p>Střední hodnota na intervalu <span class="math notranslate nohighlight">\(\displaystyle [100,400]\)</span> je
+<div class="math notranslate nohighlight">
+\[\frac{1}{300}\int_{100}^{400}\lambda(T)\,\mathrm dT \approx 417\]</div>
+</p>
+<p>Aritmetický průměr je
+<div class="math notranslate nohighlight">
+\[\frac{482+413+401+393}4=422.\]</div>
+</p>
+<p>Střední hodnota je vlastně (po dosazení lichoběžníkového pravidla)
+<div class="math notranslate nohighlight">
+\[\frac {482+2\times 413+2\times401+393}6\]</div>
+
+a jedná se tedy o vážený průměr, kdy vnitřní body jsou započteny dvojnásobnou vahou.</p>
+<p>Integrál na intervalu <span class="math notranslate nohighlight">\(\displaystyle [100,800]\)</span> vypočteme díky aditivitě vzhledem k
+integračnímu oboru
+<div class="math notranslate nohighlight">
+\[\int_{100}^{800}\lambda(T)\,\mathrm dT=\int_{100}^{400}\lambda(T)\,\mathrm dT+\int_{400}^{800}\lambda(T)\,\mathrm dT\]</div>
+
+a pro každý integrál máme data v ekvidistantních krocích a můžeme
+použít přímo lichoběžníkové pravidlo.</p>
+</section>
+</div></section>
+</div></section>
+<section id="hmotnost-tramu-s-promennou-vlhkosti">
+<span id="pr-cv05-hmotnost-tramu-s-promennou-vlhkosti"></span><h2><span class="section-number">5.4. </span>Hmotnost trámu s proměnnou vlhkostí<a class="headerlink" href="#hmotnost-tramu-s-promennou-vlhkosti" title="Link to this heading">#</a></h2>
+
+<figure class="align-default" id="id2">
+<img alt="../_images/molo.jpg" src="../_images/molo.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 5.10 </span><span class="caption-text">pixabay.com</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<p>Svislý trám mola má délku <span class="math notranslate nohighlight">\(\displaystyle H=3\,\mathrm m\)</span> a konstantní průřez o obsahu <span class="math notranslate nohighlight">\(\displaystyle S=0{,}04\,\mathrm m^2\)</span>. Blízkost hladiny způsobila, že směrem dolů roste vlhkost, a tedy i hustota dřeva. V hloubce <span class="math notranslate nohighlight">\(\displaystyle h\)</span> metrů pod horním koncem je hustota
+<div class="math notranslate nohighlight">
+\[\rho(h)=\rho_0(1+kh),\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle \rho_0=500\,\mathrm{kg}/\mathrm m^3\)</span> je hustota dřeva nahoře a <span class="math notranslate nohighlight">\(\displaystyle k=0{,}1\,\mathrm m^{-1}\)</span>. Trám nemůžeme zvážit, protože je součástí mola. Určete jeho hmotnost výpočtem. Lze použít průměr hustoty na horním a dolním konci?</p>
+<div class="proof example dropdown admonition" id="example-11">
+<p class="admonition-title" id="example-11"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Kousek trámu délky <span class="math notranslate nohighlight">\(\displaystyle \Delta h\)</span> má objem <span class="math notranslate nohighlight">\(\displaystyle S\,\Delta h\)</span> a hmotnost <span class="math notranslate nohighlight">\(\displaystyle \rho(h)S\,\Delta h\)</span>. Příspěvky sečteme integrálem.
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+m&amp;=\int_0^HS\rho_0(1+kh)\,\mathrm dh=S\rho_0\left[h+\frac{kh^2}2\right]_0^H=S\rho_0H\left(1+\frac{kH}2\right)\\
+&amp;=0{,}04\cdot 500\cdot 3\cdot 1{,}15=69\,\mathrm{kg}
+\end{aligned}\end{split}\]</div>
+
+Hustota je lineární funkcí polohy. Její střední hodnota je proto průměrem krajních hodnot, <span class="math notranslate nohighlight">\(\displaystyle \frac{500+650}2=575\,\mathrm{kg}/\mathrm m^3\)</span>, a stačí ji vynásobit objemem <span class="math notranslate nohighlight">\(\displaystyle 0{,}12\,\mathrm m^3\)</span>. Výsledek je stejný. Pro nelineární závislost by to neplatilo.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-12">
+<span id="pr-cv05-rust-populace-a-prezivani-jedincu"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 5.12 </span> (Růst populace a přežívání jedinců)</p>
+<section class="algorithm-content" id="proof-content">
+<p><em>Trošku náročnější aplikace integrálu. Je zadána rychlost růstu populace a zajímá nás cílový stav. Tohoto cílového stavu se však dožije z každé kohorty jenom určité procento jedinců.</em></p>
+
+<figure class="align-default" id="id3">
+<img alt="../_images/znecisteni.jpg" src="../_images/znecisteni.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 5.11 </span><span class="caption-text">pixabay.com</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<p>Populace živočišného druhu
+činí 5600 jedinců a tato populace roste rychlostí
+<div class="math notranslate nohighlight">
+\[R(t)=720 e^{0.1t}\]</div>
+ jedinců za rok. (V tomto čísle je zahrnuta
+přirozená natalita, mortalita a povolený lov.) Vlivem znečištění
+životního prostředí se však jedinci dožívají kratšího věku, než je
+zahrnuto v popsaném modelu. Zlomek populace, který přežije časový interval délky <span class="math notranslate nohighlight">\(\displaystyle t\)</span>,
+je <div class="math notranslate nohighlight">
+\[S(t)=e^{-0.2t}.\]</div>
+ Odhadněte počet živočichů za 10 let a
+odhadněte, jaký by tento počet byl, kdyby k  žádnému znečištění
+nedocházelo, tj. kdyby bylo <span class="math notranslate nohighlight">\(\displaystyle S(t)=1\)</span>.</p>
+<p>Napište jenom příslušné integrály a okomentujte, jakými metodami
+bychom je počítali. Vlastní výpočet provádět nemusíte.</p>
+<p><em>(Podle J. Stewart, T. Day: Biocalculus,  Calculus for Life Sciences.)</em></p>
+<div class="proof example dropdown admonition" id="example-13">
+<p class="admonition-title" id="example-13"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Nechť výchozí stav je rok <span class="math notranslate nohighlight">\(\displaystyle t=0\)</span>.</p>
+<p>Bez znečištění:
+Pokud je <span class="math notranslate nohighlight">\(\displaystyle N(t)\)</span> počet jedinců po roce <span class="math notranslate nohighlight">\(\displaystyle t\)</span>, platí
+<div class="math notranslate nohighlight">
+\[N(10)=N(0)+\int_0^{10} R(t)\,\mathrm dt=5600+\int_0^{10} 720 e^{0.1 t}\,\mathrm dt= 5600+\left[7200 e^{0.1t}\right]_0^{10}\approx 18000,
+\]</div>
+
+kde integrál se dá vypočítat přímou integrací pomocí vzorce.</p>
+<p>Se znečištěním: Jedinci, kteří jsou v populaci na začátku, musí přežít 10 let, to znamená, že se jejich počet sníží na <span class="math notranslate nohighlight">\(\displaystyle S(10)\)</span>-násobek. Jedinci, kteří se narodí v roce <span class="math notranslate nohighlight">\(\displaystyle t\)</span>, musí přežít <span class="math notranslate nohighlight">\(\displaystyle 10-t\)</span> let a to znamená, že jejich počet se sníží na <span class="math notranslate nohighlight">\(\displaystyle S(10-t)\)</span>-násobek. Toto snížení musíme započítat do předchozího modelu bez znečištění a dostaneme
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+N(10)&amp;=N(0)S(10)+\int_0^{10} R(t)S(10-t)\,\mathrm dt=\\&amp;=5600 e^{-2}+\int_0^{10} 720 e^{0.1 t}e^{-0.2(10-t)}\,\mathrm dt\\&amp;= 5600 e^{-2}+720 e^{-2} \int_0^{10}  e^{0.3 t}\,\mathrm dt= \cdots \approx 7000,
+\end{aligned}
+\end{split}\]</div>
+
+kde i tento integrál se dá vypočítat přímou integrací pomocí vzorce.</p>
+</section>
+</div></section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-14">
+<span id="pr-cv05-rodicovske-stromy"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 5.13 </span> (Rodičovské stromy)</p>
+<section class="algorithm-content" id="proof-content">
+<p><em>Další trošku náročnější aplikace integrálu. Jak je v úlohách na integrál obvyklé, potřebujeme posčítat příspěvky k aditivní veličině, jejíž hodnota nás zajímá. V tomto případě potřebujeme posčítat příspěvky z kruhové oblasti okolo stromu.</em></p>
+
+<figure class="align-default" id="id4">
+<img alt="../_images/zaludy.jpg" src="../_images/zaludy.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 5.12 </span><span class="caption-text">publicdomainpictures.net</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+<p>Při obnově lesů je nutné velké množství
+sadebního materiálu. Kromě školek hrají při obnově lesa důležitou roli
+rodičovské stromy. Plošná hustota semen (například v počtu semen na
+metr čtvereční) ve vzdálenosti <span class="math notranslate nohighlight">\(\displaystyle r\)</span> od stromu je dána
+funkcí <div class="math notranslate nohighlight">
+\[D(r)=D_0 e^{-r^2/a^2}.\]</div>
+ Pro vhodnou volbu jednotek dosáhneme
+toho, že platí <span class="math notranslate nohighlight">\(\displaystyle a=1\)</span>. Pracujme proto s funkcí
+<div class="math notranslate nohighlight">
+\[D(r)=D_0 e^{-r^2}.\]</div>
+ Určete množství semen uvnitř kruhu o poloměru <span class="math notranslate nohighlight">\(\displaystyle R\)</span>.</p>
+<p>Napište jenom příslušný integrál a okomentujte, jakou metodou bychom
+ho počítali. Vlastní výpočet provádět nemusíte.</p>
+<p><em>(Volně přeformulováno podle L. Edelstein-Keshet: Differential calculus
+for the life sciences. Příklad je použitelný pro stromy s velkými semeny, například dub. Pro jiné stromy musí semena sbírat stromolezci.)</em></p>
+<div class="proof example dropdown admonition" id="example-15">
+<p class="admonition-title" id="example-15"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Množství semen na metr čtvereční závisí na vzdálenosti od
+stromu, je to tedy podobná úloha jako úloha s prouděním tekutiny
+potrubím v přednášce o integrálu. Postupujeme analogicky, jenom místo rychlosti tekutiny
+máme hustotu semen.  Množství je součin hustoty a obsahu, <span class="math notranslate nohighlight">\(\displaystyle N=S\cdot D\)</span>. Protože <span class="math notranslate nohighlight">\(\displaystyle D\)</span> není na celém obsahu konstantní, rozdělíme na části, kde konstantní je, a příspěvky sečteme, tj. <div class="math notranslate nohighlight">
+\[N=\sum_{kruh} D\cdot\Delta S.\]</div>
+ Protože <span class="math notranslate nohighlight">\(\displaystyle D\)</span> je funkce <span class="math notranslate nohighlight">\(\displaystyle r\)</span>, potřebujeme sčítat (integrovat) přes <span class="math notranslate nohighlight">\(\displaystyle r\)</span>. Proto kruh dělíme na mezikruží a přes tato mezikruží sčítáme, tj.
+<div class="math notranslate nohighlight">
+\[N=\sum_{kruh} D \frac{\Delta S}{\Delta r}\Delta r.\]</div>
+ Limitním přechodem uděláme skok v součtu nekonečně malý a součet přejde na integrál, podíl změn přejde na derivaci, tj. dostaneme
+<div class="math notranslate nohighlight">
+\[N=\int_{kruh} D \frac{\mathrm dS}{\mathrm dr}\,\mathrm d r.\]</div>
+
+Obsah <span class="math notranslate nohighlight">\(\displaystyle S=\pi r^2\)</span>
+roste s poloměrem, <span class="math notranslate nohighlight">\(\displaystyle \frac {\mathrm dS}{\mathrm dr}=2\pi r\)</span>. Po dosazení této derivace a po dosazení za <span class="math notranslate nohighlight">\(\displaystyle D\)</span> a vyjádření toho, co znamená integrál přes kruh o poloměru <span class="math notranslate nohighlight">\(\displaystyle R\)</span>, získáme integrál
+<div class="math notranslate nohighlight">
+\[N=\int _0^R D_0e^{-r^2}2\pi r\,\mathrm dr,\]</div>
+
+který můžeme vypočítat pomocí substituce <span class="math notranslate nohighlight">\(\displaystyle -r^2=t\)</span>.</p>
+</section>
+</div></section>
+</div></section>
+<section id="energie-z-tahove-zkousky-spoje">
+<span id="pr-cv05-energie-z-tahove-zkousky-spoje"></span><h2><span class="section-number">5.5. </span>Energie z tahové zkoušky spoje<a class="headerlink" href="#energie-z-tahove-zkousky-spoje" title="Link to this heading">#</a></h2>
+<p>Při zkoušce kolíkového spoje byla měřena síla v závislosti na posunutí.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Posunutí (mm)</p></th>
+<th class="head text-right"><p>0</p></th>
+<th class="head text-right"><p>0,5</p></th>
+<th class="head text-right"><p>1,0</p></th>
+<th class="head text-right"><p>1,5</p></th>
+<th class="head text-right"><p>2,0</p></th>
+<th class="head text-right"><p>2,5</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Síla (kN)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>1,2</p></td>
+<td class="text-right"><p>2,2</p></td>
+<td class="text-right"><p>2,9</p></td>
+<td class="text-right"><p>3,3</p></td>
+<td class="text-right"><p>3,4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>Odhadněte práci potřebnou k posunutí o <span class="math notranslate nohighlight">\(\displaystyle 2{,}5\,\mathrm{mm}\)</span>.</p></li>
+<li><p>Jak velká by byla práce, kdyby síla rostla až do <span class="math notranslate nohighlight">\(\displaystyle 3{,}4\,\mathrm{kN}\)</span> lineárně? Proč je skutečná práce větší?</p></li>
+</ol>
+<div class="proof example dropdown admonition" id="example-16">
+<p class="admonition-title" id="example-16"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Práce je integrál síly podle dráhy. Lichoběžníkové pravidlo s krokem <span class="math notranslate nohighlight">\(\displaystyle 0{,}5\,\mathrm{mm}\)</span> dává
+<div class="math notranslate nohighlight">
+\[W\approx\frac{0{,}5}2\bigl(0+2\cdot 1{,}2+2\cdot 2{,}2+2\cdot 2{,}9+2\cdot 3{,}3+3{,}4\bigr)=5{,}65\,\mathrm{kN}\,\mathrm{mm}=5{,}65\,\mathrm J.\]</div>
+</p></li>
+<li><p>Plocha pod přímkou je trojúhelník, <span class="math notranslate nohighlight">\(\displaystyle \frac 12\cdot 2{,}5\cdot 3{,}4=4{,}25\,\mathrm J\)</span>. Skutečný graf nejprve strmě roste a potom se zplošťuje, leží tedy nad přímkou. Spoj pohltí více energie, protože se v něm materiál trvale deformuje.</p></li>
+</ol>
+</section>
+</div></section>
+<section id="prace-na-pruzine-v-ruznych-jednotkach">
+<span id="pr-cv05-prace-na-pruzine-v-ruznych-jednotkach"></span><h2><span class="section-number">5.6. </span>Práce na pružině v různých jednotkách<a class="headerlink" href="#prace-na-pruzine-v-ruznych-jednotkach" title="Link to this heading">#</a></h2>
+<p>Síla působící na pružinu je úměrná
+deformaci pružiny. Natáhneme-li pružinu z rovnovážného stavu o hodnotu
+<span class="math notranslate nohighlight">\(\displaystyle x\)</span>, je nutno působit silou <span class="math notranslate nohighlight">\(\displaystyle kx\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle k\)</span> je konstanta (tuhost
+pružiny). Vypočtěte práci nutnou k natažení pružiny z nedeformovaného
+stavu o jednotkovou délku a poté o délku <span class="math notranslate nohighlight">\(\displaystyle l\)</span>.</p>
+<p>Po obecném výpočtu vypočtěte práci pro pružinu o zadané tuhosti <span class="math notranslate nohighlight">\(\displaystyle k\)</span> a
+deformaci <span class="math notranslate nohighlight">\(\displaystyle \Delta x\)</span>. Výpočet proveďte určitým integrálem třikrát,
+postupně pro jednotku délky centimetr, decimetr a metr. Až po
+dokončení výpočtu převeďte na joule (newton krát metr).</p>
+<div class="math notranslate nohighlight">
+\[k=10 \,\mathrm{N}/\mathrm{cm}=100 \,\mathrm{N}/\mathrm{dm}=1000 \,\mathrm{N}/\mathrm{m}, \qquad \Delta x=10\,\mathrm{cm}=1\,\mathrm{dm}=0.1\,\mathrm{m}\]</div>
+<p><em>Všimněte si, že v každém případě se integruje jiná funkce a v jiných
+mezích. Protože však všechny výpočty charakterizují stejnou situaci,
+výsledky jsou po převedení na stejné jednotky stejné, což je
+očekávané.
+Změna jednotek je speciální případ substituce, kdy proměnnou, podle
+které integrujeme, nahradíme proměnnou jinou.</em></p>
+<div class="proof example dropdown admonition" id="example-17">
+<p class="admonition-title" id="example-17"><span class="caption-number">Příklad </span> (Řešení)</p>
+<section class="example-content" id="proof-content">
+<p>Jednotková délka:
+<div class="math notranslate nohighlight">
+\[W=\int_0^1 F\,\mathrm dx = \int_0^1 kx\,\mathrm dx = \left[k\frac 12 x^2\right]_0^1=\frac 12 k-0=\frac 12 k\]</div>
+</p>
+<p>Délka <span class="math notranslate nohighlight">\(\displaystyle l\)</span>:
+<div class="math notranslate nohighlight">
+\[W=\int_0^l F\,\mathrm dx = \int_0^l kx\,\mathrm dx = \left[k\frac 12 x^2\right]_0^l=\frac 12 kl^2-0=\frac 12 kl^2\]</div>
+</p>
+<p>Výpočet v centimetrech:
+<div class="math notranslate nohighlight">
+\[W=\int_0^{10}  10 x\,\mathrm dx = \left[5 x^2\right]_0^{10}=5\times 100=500\,\mathrm N \mathrm{cm}=5\,\mathrm N\mathrm m\]</div>
+</p>
+<p>Výpočet v decimetrech:
+<div class="math notranslate nohighlight">
+\[W=\int_0^{1}  100 x\,\mathrm dx = \left[50 x^2\right]_0^{1}=50\,\mathrm N \mathrm{dm}=5\,\mathrm N\mathrm m\]</div>
+</p>
+<p>Výpočet v metrech:
+<div class="math notranslate nohighlight">
+\[W=\int_0^{0.1}  1000 x\,\mathrm dx = \left[500 x^2\right]_0^{0.1}=500\times 0.01\,\mathrm N \mathrm{m}=5\,\mathrm N \mathrm{m}\]</div>
+</p>
+</section>
+</div></section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cviceni04.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">4. </span>Neurčitý a určitý integrál</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cviceni06.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">6. </span>Integrál přes průřez</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integral-s-linearni-vnitrni-slozkou">5.1. Integrál s lineární vnitřní složkou</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stredni-hodnota-funkce">5.2. Střední hodnota funkce</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prumerna-vlhkost-dilce">5.3. Průměrná vlhkost dílce</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hmotnost-tramu-s-promennou-vlhkosti">5.4. Hmotnost trámu s proměnnou vlhkostí</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energie-z-tahove-zkousky-spoje">5.5. Energie z tahové zkoušky spoje</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prace-na-pruzine-v-ruznych-jednotkach">5.6. Práce na pružině v různých jednotkách</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

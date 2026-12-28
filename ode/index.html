@@ -1,0 +1,1827 @@
+
+<!DOCTYPE html>
+
+
+<html lang="cs" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-27T19:17:20+01:00" />
+    <title>7. Diferenciální rovnice &#8212; Matematika</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=397fc153" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=4cdba38b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Klikněte pro zobrazení';</script>
+    <script>let toggleHintHide = 'Klikněte pro skrytí';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=22e1c300"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ode/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=74b03a85"></script>
+    <link rel="index" title="Rejstřík" href="../genindex.html" />
+    <link rel="search" title="Vyhledávání" href="../search.html" />
+    <link rel="next" title="8. Vektory a matice: tvar v CAD" href="../matice/index.html" />
+    <link rel="prev" title="6. Integrál přes průřez" href="../dvojny_integral/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="cs"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="27.12.2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode=""><div style="background:#b45309;color:#fff;text-align:center;padding:.4rem;font-weight:bold">Připravovaná verze. Platné texty jsou na <a style="color:#fff;text-decoration:underline" href="https://robert-marik.github.io/matematika/">robert-marik.github.io/matematika</a>.</div>
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Přejít k hlavnímu obsahu</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Zpět na začátek</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navigace na stránce">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Vyhledávání</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="Na této stránce">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Matematika</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Přednášky</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../derivace_I/index.html">1. Derivace jako rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_II/index.html">2. Citlivost a lineární aproximace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../derivace_III/index.html">3. Optimalizace a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly/index.html">4. Integrál: od změny k celku</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integraly2/index.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dvojny_integral/index.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../matice/index.html">8. Vektory a matice: tvar v CAD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inverzni_matice/index.html">9. Determinant, inverze a vlastní směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anizotropie/index.html">10. Anizotropie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vektorove_pole/index.html">11. Teplo a vlhkost v materiálu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mechanika/index.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../soustavy/index.html">13. Od modelu k simulaci</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Rozšiřující kapitoly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../numerika/index.html">Vybrané postupy numerické matematiky</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mkp/index.html">Metoda konečných prvků</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tomograf/index.html">Matematika akustického tomografu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../shrnuti/index.html">Shrnutí za předmět Matematika</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Příklady</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../priklady/index.html">Příklady z praxe podle oborů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Opakování a symboly</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni00.html">Opakování ze střední školy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../symboly.html">Přehled symbolů</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cvičení</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni01.html">1. Výpočet derivací a rychlost změny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni02.html">2. Lineární aproximace, tolerance a řešení rovnic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni03.html">3. Lokální extrémy a rozměrová analýza</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni04.html">4. Neurčitý a určitý integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni05.html">5. Střední hodnota a numerický integrál</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni06.html">6. Integrál přes průřez</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni07.html">7. Diferenciální rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni08.html">8. Matice a transformace tvaru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni09.html">9. Determinanty, inverze, vlastní čísla a směry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni10.html">10. Anizotropie a transformace tenzoru</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni11.html">11. Tok tepla a vlhkosti, difuzní rovnice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni12.html">12. Napětí a deformace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cviceni/cviceni13.html">13. Soustavy rovnic, opakování semestru</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Světlý"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Tmavý"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Světlý</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Tmavý</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Vyhledávání" aria-label="Vyhledávání" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Diferenciální rovnice</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Obsah </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#od-slovniho-popisu-k-rovnici">7.1. Od slovního popisu k rovnici</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obecne-a-partikularni-reseni">7.1.1. Obecné a partikulární řešení</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modely-vyuzivajici-diferencialni-rovnice">7.2. Modely využívající diferenciální rovnice</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tepelna-vymena">7.2.1. Tepelná výměna</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stejna-rovnice-jiny-dej">7.2.2. Stejná rovnice, jiný děj</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#od-slov-k-prave-strane-rovnice">7.2.3. Od slov k pravé straně rovnice</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smerove-pole-reseni-nakreslene-bez-vypoctu">7.3. Směrové pole: řešení nakreslené bez výpočtu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reseni-separaci-promennych">7.4. Řešení separací proměnných</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jak-dlouho-schne-dilec">7.4.1. Jak dlouho schne dílec</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnovazny-stav-a-stabilita">7.5. Rovnovážný stav a stabilita</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eulerova-metoda-rovnice-v-pocitaci">7.6. Eulerova metoda: rovnice v počítači</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">7.7. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">7.7.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">7.7.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="diferencialni-rovnice">
+<h1><span class="section-number">7. </span>Diferenciální rovnice<a class="headerlink" href="#diferencialni-rovnice" title="Link to this heading">#</a></h1>
+<div class="admonition-o-cem-je-tato-prednaska admonition">
+<p class="admonition-title">O čem je tato přednáška</p>
+<p><strong>Otázka z praxe.</strong> Dílec s vlhkostí <span class="math notranslate nohighlight">\(\displaystyle 30\,\%\)</span> schne v sušárně, kde se vlhkost dřeva ustálí na <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span>. Po pěti dnech má <span class="math notranslate nohighlight">\(\displaystyle 20\,\%\)</span>. Kdy bude mít <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span> a bude možné ho opracovat?</p>
+<p>Po této přednášce budete umět</p>
+<ul class="simple">
+<li><p>zapsat slovní popis děje jako diferenciální rovnici, i když se na ději podílí více vlivů,</p></li>
+<li><p>vysvětlit význam konstant v rovnici a určit jejich jednotky,</p></li>
+<li><p>vyřešit jednoduchou rovnici separací proměnných,</p></li>
+<li><p>poznat bez řešení, kde se děj ustálí a zda je rovnováha stabilní,</p></li>
+<li><p>spočítat přibližné řešení Eulerovou metodou, na které stojí simulační programy.</p></li>
+</ul>
+</div>
+<div class="Ylink">  <a href="https://youtu.be/gU6ClJwLFs0">Minivideo</a> </div>
+<p>V této přednášce se seznámíme s diferenciálními rovnicemi. To není nic jiného, než správný název pro to, čemu jsme dříve říkali matematické modely formulované pomocí derivace. Viděli jsme, že tyto modely jsou v některých případech přirozeným matematickým aparátem pro popis reálně probíhajících dějů v přírodě.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-0">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 7.1 </span> (Kde všude diferenciální rovnice uspěly)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Motivace, přehled úspěchů</strong></p>
+<p>Diferenciální rovnice jsou jakýmsi zlatým grálem modelování. V historii byly matematické modely založené na těchto rovnicích přímou motivací k rozvoji diferenciálního počtu (aby bylo možno tyto rovnice formulovat) a integrálního počtu (aby bylo možno tyto rovnice řešit). Od té doby dosáhla trojice derivace+integrál+diferenciální rovnice na obrovskou řadu úspěchů napříč mnoha obory.</p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id1">
+<img alt="../_images/planet-neptune.jpg" src="../_images/planet-neptune.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.1 </span><span class="caption-text">Planeta Neptun. Její existence byla matematicky předpovězena na základě jinak nevysvětlitelných poruch v dráze planety Uran. Ještě týž den byl Neptun nalezen na obloze a následující den bylo potvrzeno, že se jedná o planetu. www.publicdomainpictures.net</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img alt="../_images/vodyanoj-kompyuterfoto7.webp" src="../_images/vodyanoj-kompyuterfoto7.webp" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.2 </span><span class="caption-text">Analogové počítače využívaly toho, že různé děje mohou být popisovány stejnými diferenciálními rovnicemi. V SSSR se používaly do 80-tých let vzhledem k nedostatku polovodičů a politické definici kybernetiky jako buržoazní pavědy. https://un-sci.com/ru/2020/01/10/vodyanoj-kompyuter-gidrointegrator-lukyanova/</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<ul class="simple">
+<li><p>Odvození <a class="reference external" href="https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion">Keplerových zákonů</a> pohybu planet matematickou cestou a tím potvrzení gravitačního zákona (Newton).</p></li>
+<li><p>Matematický aparát pro statické výpočty a výpočty <a class="reference external" href="https://cs.wikipedia.org/wiki/Bernoulliho%E2%80%93Navierova_hypot%C3%A9za">nosníků</a> (Euler, Bernoulli, Timoshenko).</p></li>
+<li><p>Objev planety <a class="reference external" href="https://cs.wikipedia.org/wiki/Neptun_(planeta)">Neptun</a> předpovězením existence této planety na základě jinak nevysvětlitelných poruch v dráze planety Uran (Le Verrier).</p></li>
+<li><p>Teorie rovnováhy populací na ostrovech (MacArthur, Wilson).</p></li>
+<li><p>Teorie epidemií (Kermack, McKendrick).</p></li>
+<li><p><a class="reference external" href="https://cs.wikipedia.org/wiki/Brusel%C3%A1tor">Chemické oscilátory</a> (Prigogine), Nobelova cena za nerovnovážnou termodynamiku.</p></li>
+<li><p>Modely konkurence živočišných druhů, <a class="reference external" href="https://cs.wikipedia.org/wiki/Konkuren%C4%8Dn%C3%AD_vylou%C4%8Den%C3%AD">princip konkurenčního vyloučení</a> (Gause).</p></li>
+<li><p>Modely <a class="reference external" href="https://cs.wikipedia.org/wiki/Pred%C3%A1tor">predace</a> živočišných druhů, oscilace v systému dravce a kořisti (Lotka, Volterra, Holling).</p></li>
+<li><p>Vysvětlení podstaty periodického přemnožování <em><a class="reference external" href="https://en.wikipedia.org/wiki/Choristoneura_fumiferana">Choristoneura fumiferana</a></em> v kanadských lesích (Ludwig, Jones, Holling).</p></li>
+<li><p>Systémová biologie, výzkum složitých interakcí mezi enzymy, geny a proteiny v živých organismech (Alon).</p></li>
+<li><p>Výzkum meteoritů s rodokmenem (<a class="reference external" href="https://cs.wikipedia.org/wiki/Zden%C4%9Bk_Ceplecha">Zdeněk Ceplecha</a>, <a class="reference external" href="https://cs.wikipedia.org/wiki/Pavel_Spurn%C3%BD">Pavel Spurný</a>), výpočet jejich místa dopadu a místa, odkud meteorit přiletěl. Nesmírně cenný zdroj studijního materiálu.</p></li>
+<li><p>Zaměřovače pro řízení protiletecké obrany (<a class="reference external" href="https://historiepocitacu.cz/prukopnik-pocitacu-antonin-svoboda.html">Antonín Svoboda</a>, český kybernetik). Svoboda  později konstruoval výkonnější zaměřovače, získal prestižní vyznamenání námořnictva USA, jeho práce pomohla rozhodnout válku v Tichomoří.</p></li>
+</ul>
+<p>Někdy je nutné znát řešení rovnice, někdy stačí znát rovnici řídící studovaný proces a i bez znalosti řešení je možné získat užitečné informace.</p>
+<ul class="simple">
+<li><p>Chování řešení při změně rozměrů systému. Využívá se například v aerodynamických tunelech, kdy se rozměrné objekty testují na zmenšeninách. Dále se využívá tam, kde rovnici nedokážeme vyřešit, například model sesuvu hory do přehrady a následná tsunami v údolí Vajont nebo akustika v Janáčkově hudební síni.</p></li>
+<li><p>Náhrada jednoho problému jiným, který se chová stejně, ale je možné jej modelovat. Zahrnuje sestavování mechanických počítačů (zaměřovače prof. Svobody) nebo vodních počítačů (<a class="reference external" href="https://en.wikipedia.org/wiki/MONIAC">Moniac</a> sestavený v roce 1949 pro model ekonomiky Nového Zélandu, <a class="reference external" href="https://en.wikipedia.org/wiki/Water_integrator">vodní integrátor</a> používaný Ruskem do 80-tých let)</p></li>
+</ul>
+</section>
+</div><section id="od-slovniho-popisu-k-rovnici">
+<h2><span class="section-number">7.1. </span>Od slovního popisu k rovnici<a class="headerlink" href="#od-slovniho-popisu-k-rovnici" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/GSjgp7FGvVw">Minivideo</a> </div>
+<p>Vraťme se k dílci v sušárně. Nabízí se rychlá odpověď. Za pět dní ubylo <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span>, zbývá <span class="math notranslate nohighlight">\(\displaystyle 8\,\%\)</span>, budou to tedy ještě čtyři dny. Tato odpověď je špatně. Předpokládá totiž stálou rychlost schnutí, a dřevo ke konci schne pomaleji než na začátku.</p>
+<p>Lepší předpoklad zní: <em>rychlost schnutí je úměrná tomu, o kolik je dílec vlhčí než rovnovážný stav</em>. Označíme</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle u(t)\)</span> vlhkost dílce v procentech po <span class="math notranslate nohighlight">\(\displaystyle t\)</span> dnech,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span> rovnovážnou vlhkost, která odpovídá vzduchu v sušárně,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle k\)</span> kladnou konstantu úměrnosti s jednotkou <span class="math notranslate nohighlight">\(\displaystyle \text{den}^{-1}\)</span>.</p></li>
+</ul>
+<p>Rychlost změny je derivace. Vlhkost klesá, a proto píšeme znaménko minus,</p>
+<div class="math notranslate nohighlight" id="equation-ode-suseni">
+<span class="eqno">(7.1)<a class="headerlink" href="#equation-ode-suseni" title="Link to this equation">#</a></span>\[\frac{\mathrm du}{\mathrm dt}=-k(u-10),\qquad u(0)=30.\]</div>
+<p>Neznámou v této rovnici není číslo, ale celá funkce <span class="math notranslate nohighlight">\(\displaystyle u(t)\)</span>. Známe pravidlo, podle kterého se funkce mění, a hledáme její průběh.</p>
+<p>Obyčejná diferenciální rovnice je rovnice, kde vystupuje neznámá funkce a její derivace. Setkáváme se s ní například všude tam, kde rychlost růstu nebo poklesu veličiny souvisí s její velikostí. Takto se přirozeně diferenciální rovnice objevují v modelech nejrůznějších dějů a jevů. Podstatu děje, který modelujeme, musí dodat fyzika, biologie nebo jiná aplikovaná věda. To v matematice obsaženo není. Matematika poté poslouží k analýze, jaké jsou pozorovatelné důsledky a tím se ověří, jestli příslušná aplikovaná věda správně vystihuje podstatu modelovaného děje.</p>
+<div class="proof definition admonition" id="definition-1">
+<p class="admonition-title" id="definition-1"><span class="caption-number">Definice </span> (Diferenciální rovnice)</p>
+<section class="definition-content" id="proof-content">
+<p><em>Obyčejnou diferenciální rovnicí prvního řádu rozřešenou vzhledem
+k derivaci</em> (stručněji též diferenciální rovnicí, DR) s neznámou <span class="math notranslate nohighlight">\(\displaystyle y\)</span>
+rozumíme rovnici tvaru</p>
+<div class="math notranslate nohighlight" id="equation-r1">
+<span class="eqno">(7.2)<a class="headerlink" href="#equation-r1" title="Link to this equation">#</a></span>\[ \frac{\mathrm{d}y}{\mathrm{d}x}=\varphi(x,y)\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle \varphi\)</span> je funkce dvou proměnných.</p>
+</section>
+</div><p>(anglicky ordinary differential equation, ODE)</p>
+<p>V rovnici <a class="reference internal" href="#equation-ode-suseni">(7.1)</a> je nezávislou proměnnou čas a hledanou funkcí vlhkost.</p>
+<p>Diferenciální rovnice bývá v aplikacích matematickým modelem kvantifikujícím scénář vývoje systému. Řešením jsou všechny možnosti, jak se tento systém může vyvíjet. Stejným pravidlem se řídí dílec, který měl na začátku <span class="math notranslate nohighlight">\(\displaystyle 30\,\%\)</span>, i dílec s <span class="math notranslate nohighlight">\(\displaystyle 50\,\%\)</span>. K jednoznačnému předpovězení budoucího stavu je ovšem nutno znát také stav počáteční, který ze všech teoreticky možných průběhů vybere průběh odpovídající modelované situaci. Tento stav vyjadřuje počáteční podmínka, uvedená v následující definici.</p>
+<div class="proof definition admonition" id="definition-2">
+<p class="admonition-title" id="definition-2"><span class="caption-number">Definice </span> (Počáteční podmínka, Cauchyova úloha)</p>
+<section class="definition-content" id="proof-content">
+<p>Nechť <span class="math notranslate nohighlight">\(\displaystyle x_0\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y_0\)</span> jsou reálná čísla. Úloha najít
+řešení rovnice <a class="reference internal" href="#equation-r1">(7.2)</a>
+<div class="math notranslate nohighlight">
+\[  \frac{\mathrm{d}y}{\mathrm{d}x}=\varphi(x,y), \]</div>
+ které splňuje zadanou <em>počáteční podmínku</em></p>
+<div class="math notranslate nohighlight" id="equation-r2">
+<span class="eqno">(7.3)<a class="headerlink" href="#equation-r2" title="Link to this equation">#</a></span>\[  y(x_0)=y_0 \]</div>
+<p>se nazývá <em>počáteční</em> (též <em>Cauchyova</em>) <em>úloha</em>.</p>
+<p>Řešení Cauchyovy úlohy nazýváme též <em>partikulárním řešením
+rovnice</em>. Graf libovolného partikulárního řešení se nazývá <em>integrální
+křivka</em>.</p>
+</section>
+</div><p>(anglicky initial condition, IC, initial value problem, IVP)</p>
+<p><strong>Příklad (praktická interpretace řešení počáteční úlohy).</strong></p>
+<ul class="simple">
+<li><p>Pokud diferenciální rovnice udává rychlost ochlazování horkého nápoje a počáteční podmínka teplotu na počátku, je řešením počáteční úlohy funkce, do které dosadíme čas a přímo dostáváme teplotu nápoje v daném čase.</p></li>
+<li><p>Pokud diferenciální rovnice udává rychlost růstu populace živočišného druhu v čase a počáteční podmínka velikost populace na počátku sledování, je řešením počáteční úlohy funkce, do které dosadíme čas a přímo dostáváme velikost populace v daném čase.</p></li>
+<li><p>Pokud diferenciální rovnice udává rychlost nárůstu hladiny podzemní vody ve směru od čerpané studny a počáteční podmínka udává výšku hladiny ve studni, je řešením počáteční úlohy funkce udávající výšku hladiny podzemní vody jako funkci vzdálenosti od studny.</p></li>
+</ul>
+<section id="obecne-a-partikularni-reseni">
+<h3><span class="section-number">7.1.1. </span>Obecné a partikulární řešení<a class="headerlink" href="#obecne-a-partikularni-reseni" title="Link to this heading">#</a></h3>
+<p>Řešení diferenciální rovnice je nekonečně mnoho. Zpravidla je dokážeme
+zapsat pomocí jediného vzorce, který obsahuje nějakou (alespoň do
+jisté míry libovolnou) konstantu <span class="math notranslate nohighlight">\(\displaystyle C\)</span>. Takový vzorec se nazývá <strong>obecné
+řešení rovnice</strong>. Pokud není zadána počáteční podmínka a mluvíme o
+<strong>partikulárním řešení</strong>, máme tím na mysli jednu libovolnou funkci
+splňující diferenciální rovnici.</p>
+<p><strong>Příklad:</strong> Obecným řešením diferenciální rovnice <div class="math notranslate nohighlight">
+\[y'=2xy\]</div>
+ je <div class="math notranslate nohighlight">
+\[y=Ce^{x^2}, \quad C\in\mathbb{R}.\]</div>
+ Žádná jiná řešení neexistují,
+všechna řešení se dají zapsat v tomto tvaru pro nějakou vhodnou
+konstantu <span class="math notranslate nohighlight">\(\displaystyle C\)</span>.  Partikulárním řešením je například <span class="math notranslate nohighlight">\(\displaystyle y=5e^{x^2}\)</span>. Řešením počáteční úlohy <div class="math notranslate nohighlight">
+\[y'=2xy, \quad y(0)=3\]</div>
+ je <div class="math notranslate nohighlight">
+\[y=3e^{x^2}.\]</div>
+ Jak se taková řešení hledají, si ukážeme později.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-3">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 7.2 </span> (Další formy zápisu, existence a jednoznačnost řešení)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Další formy zápisu</strong> rovnice <a class="reference internal" href="#equation-r1">(7.2)</a> jsou
+<div class="math notranslate nohighlight">
+\[y'=\varphi(x,y),\]</div>
+
+<div class="math notranslate nohighlight">
+\[{\mathrm{d}y}=\varphi(x,y)\mathrm{d}x,\]</div>
+
+<div class="math notranslate nohighlight">
+\[{\mathrm{d}y}-\varphi(x,y)\mathrm{d}x=0.\]</div>
+</p>
+<div class="proof theorem admonition" id="theorem-4">
+<p class="admonition-title" id="theorem-4"><span class="caption-number">Věta </span> (Existence a jednoznačnost řešení Cauchyovy úlohy)</p>
+<section class="theorem-content" id="proof-content">
+<p>Je-li funkce <span class="math notranslate nohighlight">\(\displaystyle \varphi (x,y)\)</span> spojitá a má-li ohraničenou parciální derivaci <span class="math notranslate nohighlight">\(\displaystyle \frac{\partial \varphi}{\partial y}\)</span> v okolí počáteční podmínky, potom má počáteční úloha <a class="reference internal" href="#equation-r1">(7.2)</a>-<a class="reference internal" href="#equation-r2">(7.3)</a> právě jedno řešení definované v nějakém okolí počáteční podmínky.</p>
+</section>
+</div><p><strong>Příklad.</strong> Rovnice</p>
+<div class="math notranslate nohighlight" id="equation-rovnice3">
+<span class="eqno">(7.4)<a class="headerlink" href="#equation-rovnice3" title="Link to this equation">#</a></span>\[y'=y\]</div>
+<p>má řešení <span class="math notranslate nohighlight">\(\displaystyle y=e^x\)</span>, což nahlédneme
+snadno, protože exponenciální funkce se nemění derivováním. Dosazením je možné ukázat, že má dokonce řešení</p>
+<div class="math notranslate nohighlight" id="equation-rovnice4">
+<span class="eqno">(7.5)<a class="headerlink" href="#equation-rovnice4" title="Link to this equation">#</a></span>\[y=Ce^x,\]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle C\)</span> je libovolné číslo.</p>
+<p><strong>Příklad.</strong> Řešení počáteční úlohy <div class="math notranslate nohighlight">
+\[y'=y, \quad y(x_0)=y_0\]</div>
+ najdeme tak, že využijeme řešení <a class="reference internal" href="#equation-rovnice4">(7.5)</a> a zařídíme, aby byla splněna počáteční podmínka. Tj. řešením počáteční úlohy je <div class="math notranslate nohighlight">
+\[y=  (y_0 e^{-x_0}) e^x.\]</div>
+ Vidíme, že toto řešení existuje pro každou počáteční podmínku a proto vzorec <a class="reference internal" href="#equation-rovnice4">(7.5)</a> popisuje dokonce <strong>všechna</strong> řešení rovnice <a class="reference internal" href="#equation-rovnice3">(7.4)</a>.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-5">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 7.3 </span> (Softwarové řešiče)</p>
+<section class="algorithm-content" id="proof-content">
+
+<p><strong>Softwarové řešiče ODE (symbolicky):</strong></p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://www.wolframalpha.com/input/?i=solve+y%27%2Bx*y%3Dx%2Fy">Wolfram Alpha</a></p></li>
+<li><p><a class="reference external" href="https://www.mathworks.com/help/symbolic/solve-a-single-differential-equation.html">Matlab</a></p></li>
+<li><p><a class="reference external" href="https://sagecell.sagemath.org/?z=eJyrtE0rzUsuyczP01CvVNfUqNDk4lJWKMovy8tMTlWoVLet1K_QNuSCCdgqpGSmpWlU6lRoKtjaKgAlFbQVDEFajs5IPbowNe_wWq6U1OL8nLJUDageHYVKTb3ijPxyDU1kZQplQFuq8g4vLM5PAvJX5iqUlCUWlWLVnVpRkJiXogEzBgCkOj_s&amp;lang=sage&amp;interacts=eJyLjgUAARUAuQ==">Sage</a></p></li>
+</ul>
+
+</section>
+</div></section>
+</section>
+<section id="modely-vyuzivajici-diferencialni-rovnice">
+<h2><span class="section-number">7.2. </span>Modely využívající diferenciální rovnice<a class="headerlink" href="#modely-vyuzivajici-diferencialni-rovnice" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/UaSCLmV_g4o">Minivideo</a> </div>
+<section id="tepelna-vymena">
+<span id="pr-ode-tepelna-vymena"></span><h3><span class="section-number">7.2.1. </span>Tepelná výměna<a class="headerlink" href="#tepelna-vymena" title="Link to this heading">#</a></h3>
+
+<div class='obtekat'>
+<figure class="align-default" id="id3">
+<img alt="../_images/hot.jpg" src="../_images/hot.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.3 </span><span class="caption-text">Tepelná výměna probíhá intenzivněji při velkém rozdílu teplot, https://pixabay.com</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<ul class="simple">
+<li><p>Z fyziky víme, že <em>rychlost tepelné výměny mezi dvěma tělesy je úměrná rozdílu jejich
+teplot</em> (Newtonův zákon).</p></li>
+<li><p>Z přednášek o derivacích víme, že rychlost je matematicky
+derivace. Proces tepelné výměny probíhající podle Newtonova zákona
+je tedy možno modelovat diferenciální rovnicí <div class="math notranslate nohighlight">
+\[ \frac{\mathrm
+dT}{\mathrm dt}=-k(T-T_0).  \]</div>
+</p></li>
+<li><p>Rovnice udává, že teplota <span class="math notranslate nohighlight">\(\displaystyle T\)</span> horkého tělesa se mění (rychlost změny
+je derivace) tak, že klesá (znaménko minus) rychlostí úměrnou
+(konstanta <span class="math notranslate nohighlight">\(\displaystyle k\)</span>) teplotnímu rozdílu mezi teplotou tělesa a teplotou
+okolí <span class="math notranslate nohighlight">\(\displaystyle T_0\)</span> (člen <span class="math notranslate nohighlight">\(\displaystyle T-T_0\)</span>).</p></li>
+<li><p>K rovnici v ideálním případě dodáváme materiálovou charakteristiku
+(konstantu úměrnosti <span class="math notranslate nohighlight">\(\displaystyle k\)</span>) a počáteční teplotu. Řešením rovnice je
+funkce udávající závislost teploty na čase. Chceme-li znát teplotu
+za určitý čas, není nutné provádět pokus a čekat na uplynutí
+požadované doby. Můžeme teplotu přímo vypočítat.</p></li>
+<li><p>Jednotka konstanty úměrnosti <span class="math notranslate nohighlight">\(\displaystyle k\)</span> je rovna převrácené hodnotě času. Tato konstanta číselně vyjadřuje rychlost ochlazování horkého tělesa v okamžiku, kdy je jednotkový rozdíl teplot. Podrobnější rozbor těchto tvrzení je uveden v úvodní přednášce o derivaci, kdy jsme se s danou rovnicí setkali poprvé.</p></li>
+<li><p>Někdy může být vhodné nesledovat teplotu <span class="math notranslate nohighlight">\(\displaystyle T\)</span>, ale rozdíl oproti
+okolní teplotě, <span class="math notranslate nohighlight">\(\displaystyle \tau=T-T_0\)</span>. Rovnice se potom zjednoduší na <div class="math notranslate nohighlight">
+\[
+\frac{\mathrm d\tau}{\mathrm dt}=-k\tau,\]</div>
+
+tedy na rovnici, kdy rychlost změny je úměrná funkční hodnotě.</p></li>
+<li><p>Různé podmínky se v rovnici projeví různou hodnotou konstanty <span class="math notranslate nohighlight">\(\displaystyle k\)</span>. Nápoj v plechovém hrnku chladne ve stejné místnosti rychleji než v hrnku polystyrenovém, a proto má plechový hrnek konstantu <span class="math notranslate nohighlight">\(\displaystyle k\)</span> větší. Hodnota <span class="math notranslate nohighlight">\(\displaystyle k\)</span> blízká nule znamená dobrou tepelnou izolaci.</p></li>
+</ul>
+</section>
+<section id="stejna-rovnice-jiny-dej">
+<h3><span class="section-number">7.2.2. </span>Stejná rovnice, jiný děj<a class="headerlink" href="#stejna-rovnice-jiny-dej" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Děj</p></th>
+<th class="head text-left"><p>Slovní popis</p></th>
+<th class="head text-left"><p>Rovnice</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>chladnutí výlisku na teplotu haly <span class="math notranslate nohighlight">\(\displaystyle T_0\)</span></p></td>
+<td class="text-left"><p>rychlost je úměrná rozdílu teplot</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dT}{\mathrm dt}=-k(T-T_0)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>formaldehyd z nového nábytku v nevětrané místnosti</p></td>
+<td class="text-left"><p>rychlost je úměrná tomu, co chybí do rovnovážné koncentrace <span class="math notranslate nohighlight">\(\displaystyle c_r\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dc}{\mathrm dt}=k(c_r-c)\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>rozpad radioaktivní látky</p></td>
+<td class="text-left"><p>rychlost je úměrná zbývajícímu množství</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dy}{\mathrm dt}=-\lambda y\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Ve druhé rovnici veličina roste, protože <span class="math notranslate nohighlight">\(\displaystyle c&lt;c_r\)</span>. Po vytknutí minus jedničky má ale stejný tvar jako rovnice schnutí. Kdo umí vyřešit jednu z nich, umí vyřešit všechny.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-6">
+<span id="pr-ode-datovani-uhlikem-jako-rovnice"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.4 </span> (Datování pomocí uhlíku)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Datování pomocí uhlíku</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id4">
+<img alt="../_images/archeology.jpg" src="../_images/archeology.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.4 </span><span class="caption-text">Rovnice konstantního růstu nebo úbytku je základem datování pomocí uhlíku, https://www.flickr.com/photos/capturetheuncapturable, licence CC BY 2.0</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<ul class="simple">
+<li><p>Při datování archeologických nálezů pozůstatků živých organismů se
+využívá fyzikálního poznatku, že radioaktivní prvky se rozpadají
+rychlostí, která je úměrná množství dosud nerozpadnutého materiálu.</p></li>
+<li><p>Rychlost, s jakou se mění množství (a tedy i koncentrace <span class="math notranslate nohighlight">\(\displaystyle y\)</span> v daném
+vzorku) nerozpadnutého radioaktivního materiálu je tedy matematicky popsána rovnicí
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dt}=-\lambda y,\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span> je konstanta úměrnosti. Tato rovnice je přirozeným
+důsledkem toho, že pro daný nestabilní izotop mají všechny atomy
+stejnou pravděpodobnost, že u nich dojde k rozpadu a tato
+pravděpodobnost se s časem nemění.</p></li>
+<li><p>Konstanta <span class="math notranslate nohighlight">\(\displaystyle \lambda\)</span> má jednotku rovnu převrácené hodnotě jednotky času a udává rychlost radioaktivního rozpadu pro jednotkové množství vzorku.</p></li>
+<li><p>Měříme množství radioaktivního uhlíku
+<span class="math notranslate nohighlight">\(\displaystyle ^{14}C\)</span> vztažené k množství stabilního <span class="math notranslate nohighlight">\(\displaystyle ^{12}C\)</span>. Počáteční podmínka
+je známa (předpokládáme stejný poměr zastoupení jako relativně
+nedávno, před průmyslovou revolucí) a díky tomu můžeme najít funkci
+udávající, jak s časem klesá zastoupení radioaktivního uhlíku. Obsah
+radioaktivního i stabilního uhlíku je možné změřit a tím získáme
+odhad, kolik procent radioaktivního
+uhlíku se rozpadlo. Řešení počáteční úlohy poté použijeme pro odhad
+doby, kdy organismus přestal spotřebovávat uhlík z atmosféry. Tím získáme odhad, před kolika lety došlo ke smrti studovaného objektu.</p></li>
+<li><p>Při pokusu o datování kostí dinosaurů klesne množství
+radioaktivního uhlíku pod měřitelnou úroveň. Proto se
+v tomto případě používají látky s delším poločasem rozpadu.</p></li>
+</ul>
+</section>
+</div></section>
+<section id="od-slov-k-prave-strane-rovnice">
+<h3><span class="section-number">7.2.3. </span>Od slov k pravé straně rovnice<a class="headerlink" href="#od-slov-k-prave-strane-rovnice" title="Link to this heading">#</a></h3>
+<p>Rychlost změny nemusí být úměrná jen rozdílu dvou hodnot. Tabulka ukazuje, jak se na pravou stranu rovnice pro veličinu <span class="math notranslate nohighlight">\(\displaystyle y\)</span> přepisují nejčastější formulace. Konstanty <span class="math notranslate nohighlight">\(\displaystyle a\)</span>, <span class="math notranslate nohighlight">\(\displaystyle k\)</span> a <span class="math notranslate nohighlight">\(\displaystyle M\)</span> volíme kladné a o růstu nebo poklesu rozhoduje znaménko.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Slovní popis</p></th>
+<th class="head text-left"><p>Člen na pravé straně</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>přibývá konstantní rychlostí</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle a\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>ubývá rychlostí úměrnou svému množství</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle -ky\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>za jednotku času se rozloží čtvrtina aktuálního množství</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle -0{,}25y\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>roste rychlostí úměrnou tomu, co chybí do hodnoty <span class="math notranslate nohighlight">\(\displaystyle M\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle k(M-y)\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>klesá rychlostí úměrnou rozdílu od hodnoty <span class="math notranslate nohighlight">\(\displaystyle M\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle -k(y-M)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>roste rychlostí nepřímo úměrnou své velikosti</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle \frac ky\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>klesá rychlostí úměrnou své druhé odmocnině</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\displaystyle -k\sqrt y\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p id="pr-ode-rust-ledu-na-hladine"><strong>Příklad (nepřímá úměrnost).</strong> Tloušťka <span class="math notranslate nohighlight">\(\displaystyle h\)</span> ledu na hladině roste ve stabilních podmínkách rychlostí nepřímo úměrnou této tloušťce, tedy
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dh}{\mathrm dt}=\frac kh.\]</div>
+
+Pravá strana je klesající funkcí proměnné <span class="math notranslate nohighlight">\(\displaystyle h\)</span>. Přímo z rovnice proto vidíme, že silný led přirůstá pomaleji než tenký.</p>
+<p id="pr-ode-rozpoustedlo-ve-vzduchu-lakovny"><strong>Příklad (dva děje současně).</strong> V lakovně se z čerstvých dílců odpařuje rozpouštědlo konstantní rychlostí <span class="math notranslate nohighlight">\(\displaystyle a\)</span>. Větráním ho ubývá rychlostí úměrnou jeho množství <span class="math notranslate nohighlight">\(\displaystyle x\)</span> ve vzduchu. Rychlost změny je dána jako rozdíl rychlosti, kterou rozpouštědlo přibývá, a rychlosti, kterou ubývá,</p>
+<div class="math notranslate nohighlight" id="equation-ode-vetrani">
+<span class="eqno">(7.6)<a class="headerlink" href="#equation-ode-vetrani" title="Link to this equation">#</a></span>\[\frac{\mathrm dx}{\mathrm dt}=a-kx.\]</div>
+<p>Pokud by se k ději přidal další proces, přičteme nebo odečteme další člen.</p>
+<ul class="simple">
+<li><p><em>Jednotky.</em> Sčítat smíme jen veličiny se stejnou jednotkou, a proto má každý člen na pravé straně stejnou jednotku jako derivace nalevo. Měříme-li množství v gramech a čas v hodinách, má konstanta <span class="math notranslate nohighlight">\(\displaystyle a\)</span> jednotku <span class="math notranslate nohighlight">\(\displaystyle \mathrm g/\mathrm h\)</span> a konstanta <span class="math notranslate nohighlight">\(\displaystyle k\)</span> jednotku <span class="math notranslate nohighlight">\(\displaystyle \mathrm h^{-1}\)</span>.</p></li>
+<li><p><em>Změna podmínek.</em> Výkonnější větrání zvětší konstantu <span class="math notranslate nohighlight">\(\displaystyle k\)</span>. Lakování více dílců zvětší konstantu <span class="math notranslate nohighlight">\(\displaystyle a\)</span>. Tvar rovnice zůstane stejný.</p></li>
+</ul>
+<p>Oba členy mohou záviset na sledované veličině. Pokud například veličina <span class="math notranslate nohighlight">\(\displaystyle N\)</span> přibývá rychlostí nepřímo úměrnou <span class="math notranslate nohighlight">\(\displaystyle N\)</span> a ubývá rychlostí úměrnou <span class="math notranslate nohighlight">\(\displaystyle N\)</span>, platí <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dN}{\mathrm dt}=\frac aN-bN\)</span>.</p>
+<p id="pr-ode-vytekani-laku-z-nadrze"><strong>Příklad (zákon pro jinou veličinu).</strong> Z válcové nádrže vytéká lak otvorem u dna rychlostí úměrnou druhé odmocnině výšky hladiny <span class="math notranslate nohighlight">\(\displaystyle h\)</span>. Zákon mluví o úbytku objemu <span class="math notranslate nohighlight">\(\displaystyle V\)</span>, nás ale zajímá výška. Objem je <span class="math notranslate nohighlight">\(\displaystyle V=Sh\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle S\)</span> je obsah dna, a proto
+<div class="math notranslate nohighlight">
+\[S\frac{\mathrm dh}{\mathrm dt}=\frac{\mathrm dV}{\mathrm dt}=-k_1\sqrt h,\qquad \frac{\mathrm dh}{\mathrm dt}=-k\sqrt h,\quad k=\frac{k_1}S.\]</div>
+
+Obsah <span class="math notranslate nohighlight">\(\displaystyle S\)</span> se dal zahrnout do konstanty úměrnosti jen proto, že nádrž má v každé výšce stejný průřez. U nádrže tvaru koule nebo trychtýře by rovnice vypadala jinak.</p>
+<p id="pr-ode-logisticky-rust"><strong>Příklad (omezený růst).</strong> Nejčastějším modelem pro růst populací je <em>logistická rovnice</em>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right),\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je nosná kapacita prostředí. Podle ní je rychlost růstu úměrná současně velikosti populace a volnému procentu životního prostředí. Měříme-li velikost populace počtem jedinců a čas v letech, má <span class="math notranslate nohighlight">\(\displaystyle K\)</span> jednotku počtu jedinců a <span class="math notranslate nohighlight">\(\displaystyle r\)</span> jednotku <span class="math notranslate nohighlight">\(\displaystyle \text{rok}^{-1}\)</span>. Závorka je bez jednotky. Lov konstantní intenzity <span class="math notranslate nohighlight">\(\displaystyle h\)</span> zmenší pravou stranu o <span class="math notranslate nohighlight">\(\displaystyle h\)</span> jedinců za rok.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-7">
+<span id="pr-ode-lov-populace"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.5 </span> (Vývoj populace a její ekologický lov)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Vývoj populace a její ekologický lov</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id5">
+<img alt="../_images/kralik.jpg" src="../_images/kralik.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.5 </span><span class="caption-text">Při intenzivním lovu může dojít ke zničení populace https://pixabay.com</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<ul class="simple">
+<li><p>Zkoumejme velikost <span class="math notranslate nohighlight">\(\displaystyle y\)</span>  určité populace, v prostředí s nosnou kapacitou <span class="math notranslate nohighlight">\(\displaystyle K\)</span>.</p></li>
+<li><p>Budeme pracovat s pojmem specifická míra růstu populace, což je rychlost růstu populace vztažená na jednotkové množství
+populace. Realistickým předpokladem dodaným biologickými vědami je, že v prostředí s omezenými úživnými
+vlastnostmi specifická míra růstu populace klesá s tím, jak se velikost populace přibližuje k nosné
+kapacitě, a specifická rychlost růstu populace je modelována funkcí <span class="math notranslate nohighlight">\(\displaystyle r\left(1-\frac yK\right)\)</span>.  Podle
+velikosti koeficientů v této rovnici dělíme živočichy na <a class="reference external" href="http://cs.wikipedia.org/wiki/%C5%BDivotn%C3%AD_strategie">r-stratégy
+a K-stratégy</a> a
+toto dělení odráží, jak se snaží druh vyrovnávat se změnami prostředí.</p></li>
+<li><p>Za uvedených předpokladů je možno vývoj populace popsat rovnicí
+<div class="math notranslate nohighlight">
+\[\frac 1y \frac{\mathrm dy}{\mathrm dt}=r\left(1-\frac yK\right),\]</div>
+ tj.
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right).\]</div>
+ Tato rovnice se nazývá <em>logistická rovnice.</em></p></li>
+<li><p>Pokud lovem snížíme přírůstky populace, můžeme tento proces modelovat rovnicí
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right)-h(y),\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle h(y)\)</span> je intenzita lovu populace o velikosti <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Modelování
+tohoto procesu umožní nalezení ekonomicky výhodné ale přitom trvale
+udržitelné strategie lovu. Nejčastěji studované jsou případy konstantního lovu a lovu úměrného velikosti populace, tedy rovnice
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right)-h\]</div>
+
+a
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right)-hy,\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle h\)</span> je konstanta.</p></li>
+</ul>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-8">
+<span id="pr-ode-ostrovni-biogeografie"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.6 </span> (Model ostrovní biogeografie)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Model ostrovní biogeografie</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id6">
+<img alt="../_images/Mangrove_plants_swamp_in_Florida.jpg" src="../_images/Mangrove_plants_swamp_in_Florida.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.6 </span><span class="caption-text">Závěry modelu ostrovní biogeografie byly verifikovány pomocí experimentů na mangrovových ostrůvcích u pobřeží Floridy. Experimenty zahrnovaly vliv vzdálenosti od pevniny, vliv velikosti (některé ostrůvky byly uměle zmenšeny) a sledování kolonizace (na některých ostrůvcích byl zničen život, aby mohly být opětovně kolonizovány). Obrázek z https://commons.wikimedia.org/wiki/File:Mangrove_plants_swamp_in_Florida.jpg</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Matematické modely je možné použít i pro studium ekosystémů. Následující model katapultoval jeho autory, Roberta MacArthura a Edwarda Wilsona mezi nejvýznamnější ekology. Slouží pro vysvětlení dynamické rovnováhy počtu druhů na ostrově, kdy se druhová skladba na ostrově mění, ale bohatost (počet druhů) zůstává. Původně byl odvozen pro skutečné ostrovy v moři, platí však pro jakýkoliv biotop odlišující se od okolí, například les v moři polí, vrcholky hor v moři krajiny s nižší nadmořskou výškou a podobně. Množství druhů, žijících na ostrově, označíme <span class="math notranslate nohighlight">\(\displaystyle N\)</span>.</p>
+<ul class="simple">
+<li><p>Na ostrov migrují nové druhy, které se mohou trvale usadit. Kromě toho, některé druhy, které kolonizovaly ostrov v minulosti, pod tlakem nových kolonizátorů vymírají. Rychlost změny počtu druhů na ostrově je dána jako rozdíl rychlosti kolonizace a vymírání druhů. <div class="math notranslate nohighlight">
+\[\frac{\mathrm dN}{\mathrm dt}=\text{kolonizace}-\text{vymírání}.\]</div>
+</p></li>
+<li><p>Rozmanitější ekosystémy jsou stabilnější. Je-li na ostrově hodně druhů, je pro nové kolonizátory těžké se usadit. Proto je rychlost kolonizace klesající funkcí počtu druhů. Pro jednoduchost můžeme předpokládat, že rychlost kolonizace je nepřímo úměrná počtu druhů a tedy pro nějakou konstantu <span class="math notranslate nohighlight">\(\displaystyle k_1\)</span> platí <div class="math notranslate nohighlight">
+\[\text{kolonizace}=\frac{k_1}{N}.\]</div>
+</p></li>
+<li><p>Je-li na ostrově více druhů, je pravděpodobnější, že některý vymře. Proto je rychlost mizení druhů z ostrova rostoucí funkcí počtu druhů. Pro jednoduchost můžeme předpokládat, že závislost je přímou úměrností, tj. <div class="math notranslate nohighlight">
+\[\text{vymírání}=k_2 N\]</div>
+ pro nějakou konstantu <span class="math notranslate nohighlight">\(\displaystyle k_2\)</span>.</p></li>
+</ul>
+<p>Model má potom tvar <div class="math notranslate nohighlight">
+\[\frac{\mathrm dN}{\mathrm dt}=\frac{k_1}{N}-k_2 N.\]</div>
+ Analýza tohoto modelu dokáže objasnit, jak probíhá kolonizace a jaká je druhová pestrost v izolovaných biotopech. Umožňuje posoudit, jak se tato druhová pestrost mění s velikostí ostrova, jeho izolovaností (vzdáleností od pevniny) a má vliv například na posuzování míry ochrany chráněných lokalit v závislosti na jejich velikosti.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-9">
+<span id="pr-ode-aktivace-kambia"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.7 </span> (Model aktivace kambia)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Model aktivace kambia</strong></p>
+<p>Kambium je pletivo, které se nachází mezi dřevem a lýkem u dřevin. Jeho aktivace
+vede k přírůstku tloušťky kmene. Aktivace kambia byla modelována pomocí
+diferenciální rovnice v článku <a class="reference external" href="https://elifesciences.org/articles/66627">Computational modeling of cambium activity
+provides a regulatory framework for simulating radial plant
+growth</a>. V tomto modelu je vysvětlena
+dynamika pomocí receptoru PXY a jeho aktivátoru CLE41. Tato aktivace probíhá podle
+schematu <div class="math notranslate nohighlight">
+\[ \text{CLE41} + \text{PXY} \to \text{PXY}_{\text{active}}.\]</div>
+
+Označíme-li koncentrace látek <span class="math notranslate nohighlight">\(\displaystyle \text{PXY}_{\text{active}}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \text{PXY}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \text{CLE41}\)</span> po řadě <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a <span class="math notranslate nohighlight">\(\displaystyle z\)</span>, je v odkazované
+publikaci navržen model popsaný rovnicemi
+<div class="math notranslate nohighlight">
+\[\begin{split} \begin{aligned}\frac{\mathrm dx}{\mathrm dt} &amp;= yz-k_1x,\\
+\frac{\mathrm dy}{\mathrm dt} &amp;= \frac{k_2}{1+k_3x} - yz-k_4y,\\
+\frac{\mathrm dz}{\mathrm dt} &amp;= k_5 - yz-k_6z.\\
+\end{aligned}
+\end{split}\]</div>
+
+V tomto modelu jsou patrné předpoklady, že každá z látek degraduje rychlostí
+úměrnou své koncentraci (členy s koeficienty <span class="math notranslate nohighlight">\(\displaystyle k_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle k_4\)</span> a <span class="math notranslate nohighlight">\(\displaystyle k_6\)</span>) a že produkce
+<span class="math notranslate nohighlight">\(\displaystyle \text{CLE41}\)</span> je konstantní (člen s koeficientem <span class="math notranslate nohighlight">\(\displaystyle k_5\)</span>). Rychlost
+chemické reakce je úměrná součinu koncentrací reaktantů. Proto se člen <span class="math notranslate nohighlight">\(\displaystyle yz\)</span>
+vyskytuje ve všech třech rovnicích. Pro produkty reakce je tento člen kladný,
+pro reaktanty záporný. Přítomnost <span class="math notranslate nohighlight">\(\displaystyle \text{PXY}_{\text{active}}\)</span> brzdí
+produkci <span class="math notranslate nohighlight">\(\displaystyle \text{PXY}\)</span>, což je modelováno členem <span class="math notranslate nohighlight">\(\displaystyle \frac{k_2}{1+k_3x}\)</span> v druhé rovnici.</p>
+<p>Na rozdíl od předchozích příkladů se zde setkáváme se systémem tří vzájemně
+propojených diferenciálních rovnic. Takové systémy jsou běžné v modelování
+biologických dějů, kde dochází k vzájemným interakcím mezi několika látkami nebo
+druhy. Studují se podobnými metodami jako jedna diferenciální rovnice, ale jejich analýza je
+složitější. Zejména posouzení stability rovnovážných stavů není tak přímočaré
+jako u jedné rovnice.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-10">
+<span id="pr-ode-cisteni-jezer-leky-a-krev-pri-operaci"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.8 </span> (Čištění jezer, odbourávání léků a krev při operaci)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Rovnice samočištění jezer</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id7">
+<img alt="../_images/voda.jpg" src="../_images/voda.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.7 </span><span class="caption-text">Jezero, ve kterém se přirozeně obměňuje znečištěná voda za čistou,  se dokáže samo zotavit ze znečištění.  Rychlost vyplavování nečistot je úměrná míře znečištění.  https://pixabay.com</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+
+<figure class="align-default" id="id8">
+<img alt="../_images/chirurg.jpg" src="../_images/chirurg.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.8 </span><span class="caption-text">Při operaci ztrácí pacient krvinky rychlostí úměrnou koncentraci krvinek. Pokud je tato koncentrace malá, pacient ztratí krvinek málo. Zdroj: https://pixabay.com</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<ul class="simple">
+<li><p>Nechť veličina <span class="math notranslate nohighlight">\(\displaystyle y\)</span> udává množství látky, která znečišťuje vodu v jezeře o objemu <span class="math notranslate nohighlight">\(\displaystyle V\)</span>.</p></li>
+<li><p>Předpokládejme, že do jezera přitéká čistá voda a stejnou rychlostí
+odtéká voda s nečistotami (hladina se nemění, je v ustáleném
+stavu). Nechť veličina <span class="math notranslate nohighlight">\(\displaystyle r\)</span> udává, jaký objem vody se v jezeře takto
+vymění za jeden den.  Předpokládejme dále (poněkud nerealisticky),
+že rozdělení znečišťujících částic v jezeře je rovnoměrné.</p></li>
+<li><p>Úbytek hmotnosti nečistot za časovou jednotku je dán derivací
+<span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dy}{\mathrm dt}\)</span>.</p></li>
+<li><p>Protože koncentrace nečistot v jezeře a v odtékající vodě je <span class="math notranslate nohighlight">\(\displaystyle \frac
+yV\)</span>, je úbytek znečištění možno vyjádřit též ve tvaru <span class="math notranslate nohighlight">\(\displaystyle \frac
+rVy\)</span>. Podíl <span class="math notranslate nohighlight">\(\displaystyle \frac rV\)</span> je pro dané jezero kladná konstanta
+udávající, jak velká část z celkového množství vody se v jezeře
+vymění za časovou jednotku.  Označíme-li tuto konstantu symbolem
+<span class="math notranslate nohighlight">\(\displaystyle k\)</span>, je proces úbytku nečistot v jezeře popsán diferenciální
+rovnicí
+<div class="math notranslate nohighlight">
+\[
+\frac{\mathrm dy}{\mathrm dt}  =-ky.
+\]</div>
+</p></li>
+<li><p>Výše uvedená rovnice se nazývá <em>rovnice samočištění jezer</em>, ale
+tento název je čistě formální. Jedná se vlastně o stejnou rovnici,
+která popisuje radioaktivní rozpad nebo
+změnu rozdílu mezi teplotou horkého nápoje a místnosti při chladnutí
+nápoje.</p></li>
+<li><p>Stejnou rovnicí je možné popsat nejenom odbourávání nečistot z
+životního prostředí, ale i odbourávání léků nebo drog z
+těla. Považujme krevní oběh za jezero a lék nebo drogu za
+znečišťující látku. V případě, že rychlost odbourávání je úměrná
+koncentraci (platí pro farmakokinetiku prvního řádu, toto splňuje
+většina léčiv za běžných koncentrací), řídí se proces odbourávání
+stejnou diferenciální rovnicí.</p></li>
+</ul>
+<p><strong>Akutní normovolemická hemodiluce</strong></p>
+<ul class="simple">
+<li><p>Při chirurgické operaci dochází ke krvácení. Pacient ztrácí krev a s
+ní i krvinky. Při konstantní intenzitě krvácení to znamená, že
+pacient ztrácí krvinky rychlostí úměrnou počtu krvinek. Formálně na
+krvinky v krvi můžeme pohlížet stejně jako na znečištění
+jezera. Jedná se o stejný proces vyplavování látek obsažených v
+tekutině, jenom měníme interpretaci veličin.</p></li>
+<li><p>Pokud očekáváme takový průběh operace, že i po uvedeném poklesu bude
+pořád množství krvinek nad minimální přípustnou hodnotou, je možné
+před operací toto množství snížit tím, že se část krve odebere a
+krev se poté doplní vhodnými roztoky.</p></li>
+<li><p>Protože pacient bude po výše uvedeném zákroku už od začátku operace
+mít menší počet krvinek, ztrácí tyto krvinky pomaleji a celkový úbytek
+během operace je menší. Na konci operace se pacientovi vrátí dříve
+odebraná krev. Výsledkem je, že po operaci v jeho těle koluje více
+krvinek, než pokud by byl operován s „původní krví“.</p></li>
+<li><p>Aby metoda fungovala, je nutné odhadnout ztrátu krve během
+operace. Modelování pomocí diferenciálních rovnic dokáže
+předpovědět, kolik krve odebrat na začátku tak, aby i po plánované
+době operace zůstaly krevní hodnoty pacienta v bezpečných
+mezích. Pokud na začátku operace část krve dáme bokem a poté tekutiny
+doplňujeme fyziologickým roztokem (s tím, že vlastní krev vrátíme po
+skončení operace), jedná se o stejný proces a stejnou rovnici jako
+samočištění jezer. Pokud krev doplňujeme během operace z krve
+dopředu odebrané,
+dokážeme model samočištění jezer modifikovat pro daný proces.</p></li>
+<li><p>Metoda <em>akutní normovolemické hemodiluce</em> nachází v současné praxi
+široké využití v řadě operačních oborů. Poskytuje totiž možnost
+vyhnout se podání alogenní krevní transfuze a tím eliminovat rizika
+z ní vyplývající. Současně je tato metoda výrazně finančně levnější
+a její přínos je tak i ekonomický. (Podle https://zdravi.euro.cz/)</p></li>
+</ul>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-11">
+<span id="pr-ode-elektricky-obvod-a-mereni-vlhkosti-dreva"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.9 </span> (Elektrický obvod a měření vlhkosti dřeva)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>RC obvod</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id9">
+<img alt="../_images/RC_circuit.png" src="../_images/RC_circuit.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.9 </span><span class="caption-text">RC obvod. Pro vysoké frekvence platí <span class="math notranslate nohighlight">\(\displaystyle V_c\approx \frac{1}{RC}\int_0^t V_{in}\,\mathrm dt.\)</span>  Zdroj: Wikipedia</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+
+<figure class="align-default" id="id10">
+<img alt="../_images/RC_circuit_drevostavba.jpg" src="../_images/RC_circuit_drevostavba.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.10 </span><span class="caption-text">Senzor pro sledování vlhkosti dřeva vyvinutý na ÚNOD LDF MENDELU a zabudovaný do dřevostavby.   Zdroj: R. Slávik et al., A Nondestructive Indirect Approach to Long-Term Wood Moisture Monitoring Based on Electrical Methods (2019)</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>Při nabíjení kondenzátoru o kapacitě <span class="math notranslate nohighlight">\(\displaystyle C\)</span> přes odpor o velikosti <span class="math notranslate nohighlight">\(\displaystyle R\)</span> roste napětí na kondenzátoru, tím se mění nabíjecí proud a proto se mění i rychlost nabíjení. Pomocí zákonů elektrotechniky je <a class="reference external" href="http://fyzikalniolympiada.cz/texty/matematika/difro.pdf">možno ukázat</a>, že nabíjecí proud <span class="math notranslate nohighlight">\(\displaystyle i\)</span> kondenzátoru se řídí diferenciální rovnicí
+<div class="math notranslate nohighlight">
+\[R\frac{\mathrm di}{\mathrm dt}+\frac 1Ci=0.\]</div>
+
+Napětí na kondenzátoru je možno odvodit buď z proudu, napětí na rezistoru a napětí zdroje, nebo z celkového proudu, který prošel kondenzátorem.</p>
+<p>Rovnice je tedy stejná jako rovnice radioaktivního rozpadu a rovnice samočištění jezer. Vhodnou manipulací s parametry součástek je možno měnit koeficient u této rovnice a vhodným spojováním těchto obvodů dokážeme podobně simulovat i složitější rovnice. To bylo základem analogových počítačů, které nepracovaly s čísly, ale s napětími. Tyto počítače sehrály svou roli v době, kdy číslicové počítače byly nedostupné, pomalé a nespolehlivé. Tím byla historická úloha analogových počítačů splněna a již se nepoužívají.</p>
+<p>RC obvod jako takový má však důležité místo i dnes. Dokáže například filtrovat signály podle frekvence. Výpočet jeho charakteristiky (tj. vyřešení rovnice) a sledování napětí na kondenzátoru umožní měření elektrického odporu tam, kde není vhodné odpor určovat z proudu a napětí pomocí Ohmova zákona. Typickým příkladem je odpor dřeva a jeho vodivost, tj. převrácená hodnota odporu. Tato veličina se používá k rychlému stanovení vlhkosti dřeva, nebo je možno ji dlouhodobě sledovat pomocí senzorů zabudovaných do dřevostavby.</p>
+<p>Ve skutečnosti žádná elektronická součástka nemá ideální vlastnosti a proto se v obvodu projevují i nežádoucí parazitní charakteristiky. Pokud by toto bylo limitující, je možné obvod nahradit podobně se chovajícím zapojením s <a class="reference external" href="https://cs.wikipedia.org/wiki/Zapojen%C3%AD_s_opera%C4%8Dn%C3%ADm_zesilova%C4%8Dem#Integra%C4%8Dn%C3%AD_zesilova%C4%8D">operačním zesilovačem</a> (odkazovaná stránka pracuje s rovnicí v integrálním tvaru).</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-12">
+<span id="pr-ode-drahy-meteoritu"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.10 </span> (Dráhy meteoritů)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Lovci meteoritů z ČSSR a ČR</strong></p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id11">
+<img alt="../_images/benesov.jpeg" src="../_images/benesov.jpeg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.11 </span><span class="caption-text">Tři dosud nalezené meteority Benešov. foto: Pavel Spurný, převzato z https://dvojka.rozhlas.cz/</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>Česká republika je na světové špičce v oblasti propočítávání dráhy meteoritů ze světelné stopy zachycené sítí bolidových kamer. Vědcům z Astronomického ústavu se podařilo</p>
+<ul class="simple">
+<li><p>jako prvním na světě najít pozůstatky meteoritu propočítáním jeho dráhy ze snímků zachycených speciálními kamerami a zpětně propočítat, odkud meteorit přiletěl (meteorit Příbram, 1959, první „meteorit s rodokmenem“, tj. s doloženým původem),</p></li>
+<li><p>jako prvním na světě najít pozůstatky meteoritu 20 let po dopadu použitím analýz, které v době dopadu meteoritu nebyly k dispozici (meteorit Benešov, dopad 1991, nalezen 2011),</p></li>
+<li><p>propočítat a najít (mimo jiné i na dně jezera!) zbytky meteoritu Čeljabinsk z roku 2013.</p></li>
+</ul>
+<p>Meteority s vystopovaným původem jsou extrémně vzácné (do roku 2000 jenom 5 meteoritů, do roku 2016 pouze 31 meteoritů) a tým založený Zdeňkem Ceplechou a nyní vedený Pavlem Spurným se podílel na výpočtu drah většiny z nich.
+Použité metody jsou popsány například v článku <em>Ceplecha, Revelle: Fragmentation model of meteoroid motion, mass loss, and radiation in the atmosphere, Meteoritics &amp; Planetary Science 40, Nr 1, 35–54 (2005).</em> Například ztráta rychlosti třením v atmosféře je modelována rovnicí <div class="math notranslate nohighlight">
+\[\frac{\mathrm dv}{\mathrm dt}=-K\rho m^{-1/3}v^{2}\]</div>
+ a ztráta hmotnosti vypařováním
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dm}{\mathrm dt}=-K\sigma \rho m^{2/3}v^3.\]</div>
+
+Jedná se o diferenciální rovnice, kde zrychlení (derivace rychlosti) a časová změna hmotnosti (derivace hmotnosti podle času, rychlost, s jakou ubývá hmotnost)  je úměrná vhodným mocninám těchto veličin.</p>
+</section>
+</div></section>
+</section>
+<section id="smerove-pole-reseni-nakreslene-bez-vypoctu">
+<h2><span class="section-number">7.3. </span>Směrové pole: řešení nakreslené bez výpočtu<a class="headerlink" href="#smerove-pole-reseni-nakreslene-bez-vypoctu" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/OgzYhnGj34I">Minivideo</a> </div>
+<div class="obtekat"><figure><a href="https://um.mendelu.cz/marik/manim/Slope_field" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/Slope_field.jpg"></a><figcaption>Směrové pole diferenciální rovnice dává představu o chování řešení této rovnice. <a href="https://um.mendelu.cz/marik/manim/Slope_field" class=but-prez target=_blank>Otevřít prezentaci</a></figcaption></figure></div>
+<p>Protože derivace funkce v bodě udává směrnici tečny ke grafu funkce
+v tomto bodě, lze rovnici <a class="reference internal" href="#equation-r1">(7.2)</a> <div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dx}=\varphi(x,y)\]</div>
+ chápat jako předpis, který
+každému bodu v rovině přiřadí směrnici tečny k integrální křivce,
+která tímto bodem prochází. V každém bodě tedy můžeme nakreslit krátkou úsečku se správným sklonem. Vznikne <strong>směrové pole diferenciální rovnice</strong>, systém úseček, které jsou tečné k integrálním křivkám.</p>
+<p>Počáteční podmínka <span class="math notranslate nohighlight">\(\displaystyle y(x_0)=y_0\)</span> geometricky vyjadřuje skutečnost, že graf
+příslušného řešení prochází v rovině bodem <span class="math notranslate nohighlight">\(\displaystyle [x_0,y_0]\)</span>. Má-li tato
+počáteční úloha jediné řešení, neprochází bodem <span class="math notranslate nohighlight">\(\displaystyle [x_0,y_0]\)</span> žádná další
+křivka. Má-li každá počáteční úloha jediné řešení (což bude pro nás
+velice častý případ), znamená to, že integrální křivky se <em>nikde
+neprotínají</em>.</p>
+<figure class="align-default" id="id12">
+<img alt="../_images/suseni_pole.png" src="../_images/suseni_pole.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.12 </span><span class="caption-text">Směrové pole rovnice schnutí a řešení pro různé počáteční vlhkosti. Tučná křivka vychází z hodnoty 30 %.</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Z obrázku čteme bez počítání:</p>
+<ul class="simple">
+<li><p>Daleko od rovnováhy jsou úsečky strmé, blízko ní téměř vodorovné. Schnutí se proto ke konci zpomaluje.</p></li>
+<li><p>Vlhkost <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span> se nemění.</p></li>
+<li><p>Dílec sušší než <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span> vlhkost přijímá.</p></li>
+<li><p>Všechny křivky míří ke stejné hodnotě.</p></li>
+<li><p>Křivky se neprotínají. Z jednoho výchozího stavu vede jediný průběh.</p></li>
+</ul>
+<div class="proof algorithm dropdown admonition" id="algorithm-13">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 7.11 </span> (Transformace rovnice a bezrozměrné veličiny)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Transformace diferenciální rovnice</strong></p>
+
+<div class='obtekat'>
+<figure class="align-default" id="id13">
+<img alt="../_images/Vajont.jpg" src="../_images/Vajont.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.13 </span><span class="caption-text">Letecký snímek údolí Vajont krátce po katastrofě. <a class="reference external" href="https://youtu.be/BK5uwnVCeCw?t=2185">Video</a> ukazuje, že při modelování procesu ve zmenšeném měřítku je nutné transformovat ostatní veličiny, například čas. Pro nás klíčová slova v čase 37:06 dokumentu jsou „tým techniků odhaduje nejvyšší možnou reálnou rychlost sesuvu půdy na jednu minutu, kterou pro simulaci přepočítají na čtyři sekundy“. Čas ve zmenšeném modelu ubíhá jinou rychlostí než čas v reálném ději. Foto: Wikipedia.</span><a class="headerlink" href="#id13" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id14">
+<img alt="../_images/vajont_model.png" src="../_images/vajont_model.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.14 </span><span class="caption-text">Model přehrady v údolí Vajont. Byl zdařilý, ale jeho použití s nesprávnými vstupními daty (podcenění odhadu rychlosti sesuvu hory) vedlo k tomu, že závěry nebyly relevantní. Vpravo tři postavy sledující pokus pomůžou s odhadem rozměrů. Zdroj: záběr z dokumentu Tsunami v horách a z filmu Vajont - šílenství mužů.</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id15">
+<img alt="../_images/janackova_sin.jpg" src="../_images/janackova_sin.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.15 </span><span class="caption-text">Model <a class="reference external" href="https://www.irozhlas.cz/kultura/desetkrat-mensi-akusticky-dokonaly-model-janackovo-centrum_2107300010_btk">Janáčkovy koncertní síně</a> pro Brno. Desetkrát menší a proto s desetkrát většími frekvencemi. Zdroj: Tomáš Kemr, Český rozhlas.</span><a class="headerlink" href="#id15" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+
+<p>Naučíme se vyjadřovat diferenciální rovnici v jiných proměnných tak,
+aby bylo možné snížit počet parametrů v této rovnici. Pro jednoduchost
+budeme uvažovat jenom případ, kdy nová proměnná je lineární funkcí
+původní proměnné.</p>
+<p>Uvažujme funkci <span class="math notranslate nohighlight">\(\displaystyle y\)</span> proměnné <span class="math notranslate nohighlight">\(\displaystyle x\)</span>. Připomeneme si vzorce pro derivaci
+součtu, derivaci konstantního násobku a derivaci složené funkce, ale
+uvedeme si je v kontextu vhodném pro studium diferenciálních rovnic.</p>
+<ul class="simple">
+<li><p>Z derivace součtu a z derivace konstanty plyne pro funkci <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a konstantu <span class="math notranslate nohighlight">\(\displaystyle y_0\)</span> vztah
+<div class="math notranslate nohighlight">
+\[ \frac{\mathrm d (y\pm y_0)}{\mathrm dx} = \frac{\mathrm d y}{\mathrm dx} \pm \frac{\mathrm d y_0}{\mathrm dx} = \frac{\mathrm d y}{\mathrm dx} \pm 0= \frac{\mathrm d y}{\mathrm dx}.\]</div>
+</p></li>
+<li><p>Z derivace konstantního násobku funkce plyne pro funkci <span class="math notranslate nohighlight">\(\displaystyle y\)</span> a konstantu <span class="math notranslate nohighlight">\(\displaystyle k\)</span> vztah
+<div class="math notranslate nohighlight">
+\[ \frac{\mathrm d (ky)}{\mathrm dx} = k\frac{\mathrm d y}{\mathrm dx}.\]</div>
+</p></li>
+<li><p>Z derivace složené funkce plyne pro konstantu <span class="math notranslate nohighlight">\(\displaystyle k\)</span> a veličinu <span class="math notranslate nohighlight">\(\displaystyle X = kx\)</span> vztah
+<div class="math notranslate nohighlight">
+\[ \frac{\mathrm d y}{\mathrm d x} =    \frac{\mathrm d y}{\mathrm dX}   \frac{\mathrm d X}{\mathrm dx} =   \frac{\mathrm d y}{\mathrm d X} k   \]</div>
+
+tj.
+<div class="math notranslate nohighlight">
+\[ \frac{\mathrm d y}{\mathrm d (kx)} = \frac{\mathrm d y}{\mathrm d X} =      \frac 1k \frac{\mathrm d y}{\mathrm d x}.\]</div>
+</p></li>
+</ul>
+<p>Výše uvedené výpočty je možno shrnout do pravidla v následující poznámce.</p>
+<div class="proof remark admonition" id="remark-14">
+<p class="admonition-title" id="remark-14"><span class="caption-number">Poznámka </span> (Transformace diferenciální rovnice do jiných jednotek)</p>
+<section class="remark-content" id="proof-content">
+<p>Pro <span class="math notranslate nohighlight">\(\displaystyle Y=k_1(y-y_0)\)</span> a <span class="math notranslate nohighlight">\(\displaystyle X=k_2 x\)</span> platí   <div class="math notranslate nohighlight">
+\[  \frac{\mathrm d Y}{\mathrm d X} =   \frac{\mathrm d \Bigl(k_1(y-y_0)\Bigr)}{\mathrm d (k_2 x)} = \frac{k_1}{k_2} \frac{\mathrm dy}{\mathrm dx}\]</div>
+ a podobně (všimněte si druhé mocniny u <span class="math notranslate nohighlight">\(\displaystyle k_2\)</span> díky druhé derivaci) <div class="math notranslate nohighlight">
+\[  \frac{\mathrm d^2 Y}{\mathrm d X^2} = \frac{k_1}{k_2^2} \frac{\mathrm d^2y}{\mathrm dx^2}.\]</div>
+   Výraz nalevo neobsahuje konstanty, které jsou ve výrazu   napravo. Tyto konstanty jsou v definici nových veličin <span class="math notranslate nohighlight">\(\displaystyle X\)</span> a <span class="math notranslate nohighlight">\(\displaystyle Y\)</span>.</p>
+</section>
+</div><p>Navíc vzorec z poznámky silně připomíná klasické počítání se   zlomky. Proto máme Leibnizův tvar zápisu derivací <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm   dy}{\mathrm dx}\)</span> při studiu diferenciálních rovnic více v oblibě, než zápis Lagrangeův, <span class="math notranslate nohighlight">\(\displaystyle y'\)</span>.</p>
+<p><strong>Příklad.</strong> Diferenciální rovnice tepelné výměny</p>
+<div class="math notranslate nohighlight" id="equation-nz-i">
+<span class="eqno">(7.7)<a class="headerlink" href="#equation-nz-i" title="Link to this equation">#</a></span>\[\frac{\mathrm dT}{\mathrm dt}=-k(T-T_\infty), \quad T(0)=T_0\]</div>
+<p>obsahuje tři parametry: teplotu okolního prostředí <span class="math notranslate nohighlight">\(\displaystyle T_\infty\)</span>, počáteční teplotu <span class="math notranslate nohighlight">\(\displaystyle T_0\)</span> a konstantu <span class="math notranslate nohighlight">\(\displaystyle k\)</span> související s fyzikálními vlastnostmi prostředí. Postupně můžeme posunout  teplotní stupnici tak, aby teplota okolí byla nula a počáteční teplota jedna, tj. hodnotu <span class="math notranslate nohighlight">\(\displaystyle T\)</span> snížíme o <span class="math notranslate nohighlight">\(\displaystyle T_\infty\)</span> a upravíme dílek stupnice <span class="math notranslate nohighlight">\(\displaystyle (T_0-T_\infty)\)</span>-krát
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm d\left(\frac{T-T_\infty}{T_0-T_\infty}\right)}{\mathrm dt}=-k\frac{T-T_\infty}{T_0-T_\infty}\]</div>
+
+vydělit konstantou <span class="math notranslate nohighlight">\(\displaystyle k\)</span>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm d\left(\frac{T-T_\infty}{T_0-T_\infty}\right)}{k\mathrm dt}=-\frac{T-T_\infty}{T_0-T_\infty}\]</div>
+
+a přeškálovat pomocí konstanty <span class="math notranslate nohighlight">\(\displaystyle k\)</span> čas
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm d\left(\frac{T-T_\infty}{T_0-T_\infty}\right)}{\mathrm d(kt)}=-\frac{T-T_\infty}{T_0-T_\infty}.\]</div>
+
+Po substituci <span class="math notranslate nohighlight">\(\displaystyle y=\frac{T-T_\infty}{T_0-T_\infty}\)</span>, <span class="math notranslate nohighlight">\(\displaystyle x=kt\)</span> má úloha tvar</p>
+<div class="math notranslate nohighlight" id="equation-nz-ii">
+<span class="eqno">(7.8)<a class="headerlink" href="#equation-nz-ii" title="Link to this equation">#</a></span>\[\frac{\mathrm d y}{\mathrm d x}=-y,\quad y(0)=1.\]</div>
+<p>Nová rovnice <a class="reference internal" href="#equation-nz-ii">(7.8)</a> <em>neobsahuje žádné parametry</em> a proto je pro studium
+jednodušší. Přesto je v ní obsažena veškerá informace obsažená v
+rovnici <a class="reference internal" href="#equation-nz-i">(7.7)</a>. Tuto informaci je však nutno interpretovat v kontextu
+definice nových proměnných. Například to, že všechna řešení rovnice <a class="reference internal" href="#equation-nz-ii">(7.8)</a> konvergují k nule
+znamená, že všechna řešení rovnice <a class="reference internal" href="#equation-nz-i">(7.7)</a> konvergují k <span class="math notranslate nohighlight">\(\displaystyle T_\infty\)</span>. To, že řešení rovnice <a class="reference internal" href="#equation-nz-ii">(7.8)</a> klesne na poloviční hodnotu za čas <span class="math notranslate nohighlight">\(\displaystyle \ln 2\)</span> znamená, že vzdálenost řešení rovnice <a class="reference internal" href="#equation-nz-i">(7.7)</a> od rovnovážného stavu se na polovinu zmenší za čas <span class="math notranslate nohighlight">\(\displaystyle \frac 1k \ln 2\)</span>.</p>
+
+<div class="obtekat"><figure><a href="https://um.mendelu.cz/marik/manim/ODE_transformace" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/ODE_transformace.jpg"></a><figcaption>Vhodnou transformací je možno zredukovat počet parametrů v rovnici a tím usnadnit numerické simulace. Nematematická cesta k transformaci je vhodná volba jednotek pro sledované veličiny. <a href="https://um.mendelu.cz/marik/manim/ODE_transformace" class=but-prez target=_blank>Otevřít prezentaci</a></figcaption></figure></div>
+
+<div class="proof remark admonition" id="remark-15">
+<p class="admonition-title" id="remark-15"><span class="caption-number">Poznámka </span> (Nondimenzionalizace, rozměrová analýza)</p>
+<section class="remark-content" id="proof-content">
+<p>Proces eliminace parametrů z modelu popsaného diferenciální rovnicí se nazývá nondimenzionalizace nebo rozměrová analýza modelu, protože eliminaci parametrů je vhodné provádět tak, aby výsledné nové veličiny vycházely bez fyzikálních jednotek. K tomu se provádí rozbor jednotek jednotlivých veličin. V jednoduchých případech však stačí primitivní postup popsaný v odstavcích výše a ukázaný na příkladu. V tomto příkladě veličina <span class="math notranslate nohighlight">\(\displaystyle x\)</span> nemá fyzikální jednotku, protože je součinem konstanty <span class="math notranslate nohighlight">\(\displaystyle k\)</span> (s jednotkou <span class="math notranslate nohighlight">\(\displaystyle \mathrm s^{-1}\)</span>) a času <span class="math notranslate nohighlight">\(\displaystyle t\)</span> (s jednotkou <span class="math notranslate nohighlight">\(\displaystyle \mathrm s\)</span>). Je možné ji považovat za <em>bezrozměrný čas</em>. Veličina <span class="math notranslate nohighlight">\(\displaystyle y\)</span> také nemá fyzikální jednotku, protože je podílem dvou teplot a je možné ji považovat za <em>bezrozměrnou teplotu</em>.</p>
+<p>V úloze s ochlazováním tělesa bylo zavedení nových veličin přirozené. I u méně zřejmých úloh zkušenosti ukazují, že je vhodné volit transformaci tak, aby vznikly veličiny bezrozměrné, které nemají fyzikální jednotku. Například v
+<em>Horáček, Fyzikální a mechanické vlastnosti dřeva I</em> je zavedena <a class="reference external" href="https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180;lang=cz">bezrozměrná vlhkost, bezrozměrný čas a bezrozměrná vzdálenost</a> na straně 61 pro rovnici popisující difuzi a <a class="reference external" href="https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9182;lang=cz">charakteristická délka, Biotovo číslo (bezrozměrná tepelná vodivost) a bezrozměrná teplota, bezrozměrný čas a bezrozměrná vzdálenost</a> pro rovnici popisující vedení tepla na stranách 88 a 89.</p>
+<p>Obecné výhody transformace diferenciálních rovnic jsou následující.</p>
+<ul class="simple">
+<li><p>Po transformaci obsahuje rovnice v nových veličinách menší množství parametrů.</p></li>
+<li><p>Nové veličiny jsou bez fyzikální jednotky a tudíž vhodné pro numerické simulace, kdy se zpravidla o jednotky nestaráme.</p></li>
+<li><p>Nové veličiny zpravidla nabývají hodnot řádově srovnatelných s jedničkou. Nejedná se ani o tisíce ani o tisíciny.</p></li>
+</ul>
+<p>Všechny tři uvedené skutečnosti vedou k tomu, že s transformovanými rovnicemi se lépe pracuje v numerických modelech.</p>
+</section>
+</div><p><strong>Příklad.</strong> Diferenciální rovnici logistického růstu s lovem konstantní intenzity <div class="math notranslate nohighlight">
+\[\frac{\mathrm dx}{\mathrm dt}=rx\left(1-\frac xK\right)-h\]</div>
+ je možno přepsat do tvaru
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm d\frac xK}{\mathrm d(rt)}=\frac xK\left(1-\frac xK\right)-\frac{h}{rK}\]</div>
+
+a po zavedení bezrozměrné velikosti populace <span class="math notranslate nohighlight">\(\displaystyle X=\frac xK\)</span>, bezrozměrného času <span class="math notranslate nohighlight">\(\displaystyle T=rt\)</span> a bezrozměrné intenzity lovu <span class="math notranslate nohighlight">\(\displaystyle H=\frac{h}{rK}\)</span> má model tvar
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dX}{\mathrm dT}=X\left(1-X\right)-H.\]</div>
+ Jinými slovy, chování modelu například z hlediska konvergence řešení k nenulové hodnotě závisí na parametru <span class="math notranslate nohighlight">\(\displaystyle \frac{h}{rK}.\)</span> Pokud se sníží nosná kapacita prostředí o dvacet procent, je nutné pro udržení stejného chování rovnice snížit lov nebo zvýšit koeficient <span class="math notranslate nohighlight">\(\displaystyle r\)</span> tak, aby poměr <span class="math notranslate nohighlight">\(\displaystyle \frac{h}{rK}\)</span> zůstal zachován.</p>
+</section>
+</div></section>
+<section id="reseni-separaci-promennych">
+<h2><span class="section-number">7.4. </span>Řešení separací proměnných<a class="headerlink" href="#reseni-separaci-promennych" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/NNQADiRyTEA">Minivideo</a> </div>
+<div class="proof definition admonition" id="definition-16">
+<p class="admonition-title" id="definition-16"><span class="caption-number">Definice </span> (ODE se separovanými proměnnými)</p>
+<section class="definition-content" id="proof-content">
+<p>Diferenciální rovnice tvaru</p>
+<div class="math notranslate nohighlight" id="equation-ode-s">
+<span class="eqno">(7.9)<a class="headerlink" href="#equation-ode-s" title="Link to this equation">#</a></span>\[    \frac{\mathrm dy}{\mathrm dx}=f(x)g(y) \]</div>
+<p>kde <span class="math notranslate nohighlight">\(\displaystyle f\)</span> a <span class="math notranslate nohighlight">\(\displaystyle g\)</span> jsou funkce spojité na (nějakých) otevřených intervalech
+se nazývá <em>obyčejná diferenciální rovnice se separovanými proměnnými.</em></p>
+</section>
+</div><p>Pravá strana je tedy součinem dvou částí. V jedné je jen <span class="math notranslate nohighlight">\(\displaystyle x\)</span>, ve druhé jen <span class="math notranslate nohighlight">\(\displaystyle y\)</span>. Tak je tomu i u schnutí, kde je <span class="math notranslate nohighlight">\(\displaystyle f(t)=-k\)</span> a <span class="math notranslate nohighlight">\(\displaystyle g(u)=u-10\)</span>.</p>
+<p><strong>Příklad:</strong> Rovnice <div class="math notranslate nohighlight">
+\[y'+xy +xy^2=0\]</div>
+ je rovnicí se separovanými
+proměnnými, protože je možno ji zapsat ve tvaru <div class="math notranslate nohighlight">
+\[y'=-xy(y+1).\]</div>
+
+Rovnice <div class="math notranslate nohighlight">
+\[y'=x^2-y^2\]</div>
+ není rovnice se separovatelnými proměnnými.</p>
+<p><strong>Postup řešení</strong></p>
+<ol class="arabic simple">
+<li><p>Má-li algebraická rovnice <span class="math notranslate nohighlight">\(\displaystyle g(y)=0\)</span> řešení <span class="math notranslate nohighlight">\(\displaystyle k_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle k_2\)</span>, …, <span class="math notranslate nohighlight">\(\displaystyle k_n\)</span>,
+jsou konstantní funkce <span class="math notranslate nohighlight">\(\displaystyle y\equiv k_1\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y\equiv k_2\)</span>, …,
+<span class="math notranslate nohighlight">\(\displaystyle y\equiv k_n\)</span> řešeními rovnice.</p></li>
+<li><p>Pracujme na intervalech, kde <span class="math notranslate nohighlight">\(\displaystyle g(y)\neq 0\)</span> a odseparujeme proměnné.
+<div class="math notranslate nohighlight">
+\[          \frac{\mathrm{d}y}{g(y)}=f(x)\mathrm{d}x\]</div>
+</p></li>
+<li><p>Získanou rovnost integrujeme. Tím získáme obecné řešení v implicitním tvaru.
+<div class="math notranslate nohighlight">
+\[           \int \frac{\mathrm{d}y}{g(y)}=\int f(x)\mathrm{d}x+C\]</div>
+</p></li>
+<li><p>Pokud je zadána počáteční podmínka, je možné ji na tomto místě
+dosadit do obecného řešení a určit hodnotu konstanty <span class="math notranslate nohighlight">\(\displaystyle C\)</span>. Tuto
+hodnotu poté dosadíme zpět do obecného řešení a obdržíme řešení
+<em>partikulární</em>.</p></li>
+<li><p>Pokud je to možné, převedeme řešení (obecné nebo partikulární) do
+explicitního tvaru (vyjádříme odsud <span class="math notranslate nohighlight">\(\displaystyle y\)</span>).</p></li>
+</ol>
+<p>Poslední krok (převod do explicitního tvaru) je volitelný, zpravidla
+záleží na tom, co dalšího hodláme s řešením dělat. Pro většinu výpočtů
+je však explicitní tvar vhodnější než tvar implicitní a proto se o něj
+vždy snažíme.</p>
+<p>Při tomto postupu pracujeme s <span class="math notranslate nohighlight">\(\displaystyle \mathrm dy\)</span> a <span class="math notranslate nohighlight">\(\displaystyle \mathrm dx\)</span> jako se samostatnými činiteli. Každá proměnná skončí na své straně a obě strany integrujeme.</p>
+<p><strong>Příklad.</strong> Vyřešte počáteční úlohu <span class="math notranslate nohighlight">\(\displaystyle y'=2xy\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y(0)=3\)</span>.</p>
+<p><strong>Řešení.</strong> Konstantní řešení <span class="math notranslate nohighlight">\(\displaystyle y=0\)</span> nesplňuje počáteční podmínku. Pro <span class="math notranslate nohighlight">\(\displaystyle y\neq 0\)</span> proměnné oddělíme a integrujeme,
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{y}=2x\,\mathrm dx,\qquad \ln|y|=x^2+C.\]</div>
+
+Dosadíme <span class="math notranslate nohighlight">\(\displaystyle x=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y=3\)</span>. Vychází <span class="math notranslate nohighlight">\(\displaystyle C=\ln 3\)</span>. Řešení je v okolí počáteční podmínky kladné a absolutní hodnotu můžeme vynechat,
+<div class="math notranslate nohighlight">
+\[\ln y=x^2+\ln 3,\qquad y=e^{x^2+\ln 3}=3e^{x^2}.\]</div>
+
+Zkouška: <span class="math notranslate nohighlight">\(\displaystyle y'=3e^{x^2}\cdot 2x=2xy\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y(0)=3\)</span>. Obecné řešení je <span class="math notranslate nohighlight">\(\displaystyle y=Ce^{x^2}\)</span>.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-17">
+<span id="pr-ode-rust-vodni-kapky"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.12 </span> (Jednoznačnost u separovaných proměnných a růst vodní kapky)</p>
+<section class="algorithm-content" id="proof-content">
+<div class="proof remark admonition" id="remark-18">
+<p class="admonition-title" id="remark-18"><span class="caption-number">Poznámka </span> (Zápis partikulárního řešení pomocí určitého integrálu)</p>
+<section class="remark-content" id="proof-content">
+<p>V případě počáteční podmínky <span class="math notranslate nohighlight">\(\displaystyle y(x_0) = y_0\)</span> je možné spojit třetí a čtvrtý krok a použít určitý integrál
+<div class="math notranslate nohighlight">
+\[
+\int_{y_0}^y \frac{\mathrm{d}t}{g(t)}=\int_{x_0}^x f(t)\mathrm{d}t.
+\]</div>
+</p>
+</section>
+</div><p>Počáteční úloha má jediné řešení, pokud má pravá strana ohraničenou parciální derivaci podle <span class="math notranslate nohighlight">\(\displaystyle y\)</span>, jak je zmíněno v úvodu přednášky. Nicméně pro diferenciální rovnici se separovanými proměnnými je možné vyslovit následující mnohem jednodušší postačující podmínku pro jednoznačnost řešení.</p>
+<div class="proof theorem admonition" id="theorem-19">
+<p class="admonition-title" id="theorem-19"><span class="caption-number">Věta </span> (Existence a jednoznačnost řešení Cauchyovy úlohy pro rovnici se separovanými proměnnými)</p>
+<section class="theorem-content" id="proof-content">
+<p>Je-li <span class="math notranslate nohighlight">\(\displaystyle g(y_0)\neq 0\)</span>, má počáteční úloha <div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dx}=f(x)g(y),\qquad y(x_0)=y_0\]</div>
+ právě jedno řešení definované v nějakém okolí počáteční podmínky.</p>
+</section>
+</div><p><strong>Diferenciální rovnice růstu vodní kapky</strong></p>
+<p>Příklad ukazuje, že i u modelů přírodních procesů může být více než jedno řešení. A že to není v rozporu s tím, jak chápeme fyziku a její kauzalitu.</p>
+<div class='obtekat'>
+
+<figure class="align-default" id="id16">
+<img alt="../_images/london.jpg" src="../_images/london.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.16 </span><span class="caption-text">Londýnská mlha. Dnes už to není jako za časů Sherlocka Holmese. Poslední velká mlha (Pea soup fog) byla v roce 1952. Zdroj: Wikipedia.</span><a class="headerlink" href="#id16" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>Modelujme růst kulové kapky. Ta roste tak, že na povrchu kondenzují
+vodní páry. Kapka proto roste tak, že její objem se zvětšuje rychlostí
+úměrnou povrchu. Povrch je zase úměrný druhé mocnině poloměru a
+poloměr je úměrný třetí odmocnině objemu. Platí tedy (po sloučení všech konstant úměrnosti do jedné)
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dV}{\mathrm dt}=kV^{2/3}.\]</div>
+<br />
+Tato rovnice má konstantní řešení <span class="math notranslate nohighlight">\(\displaystyle V=0\)</span>. Nekonstantní řešení dostaneme
+po úpravě
+<div class="math notranslate nohighlight">
+\[V^{-2/3}\mathrm dV=k\mathrm dt\]</div>
+
+a po integraci
+<div class="math notranslate nohighlight">
+\[\int V^{-2/3}\mathrm dV=k\int \mathrm dt,\]</div>
+
+což dává
+<div class="math notranslate nohighlight">
+\[3V^{1/3}=kt+C\]</div>
+
+a
+<div class="math notranslate nohighlight">
+\[V=\left(\frac 13 kt+ \frac 13 C\right)^3,\]</div>
+
+tj.
+<div class="math notranslate nohighlight">
+\[V=\left(k_0t+ c\right)^3,\]</div>
+
+kde <span class="math notranslate nohighlight">\(\displaystyle k_0=\frac 13 k\)</span> a <span class="math notranslate nohighlight">\(\displaystyle c=\frac 13 C\)</span> jsou konstanta spojená s rychlostí
+kondenzace a integrační konstanta.</p>
+<p>Všimněte si, že počáteční úloha s počáteční podmínkou <span class="math notranslate nohighlight">\(\displaystyle V(0)=0\)</span> má
+konstantní nulové řešení <div class="math notranslate nohighlight">
+\[V(t)=0\]</div>
+ a nenulové řešení
+<div class="math notranslate nohighlight">
+\[V(t)=(k_0t)^3.\]</div>
+ Máme zde tedy nejednoznačnost v řešení počáteční
+úlohy. Tato nejednoznačnost není v rozporu s větou o existenci a
+jednoznačnosti řešení, protože pravá strana je nulová (podmínka pro
+separovatelnou rovnici není splněna) a nemá ohraničenou derivaci podle
+<span class="math notranslate nohighlight">\(\displaystyle V\)</span> (podmínka pro obecnou rovnici také není splněna). A nejednoznačnost má v tomto případě dokonce fyzikální význam. Plynné
+skupenství může existovat i pod bodem kondenzace. Takovému jevu se
+říká přechlazená pára. Aby došlo ke kondenzaci, musí být k dispozici
+kondenzační jádra, například nečistoty ve vzduchu. Proto ve
+znečištěném ovzduší dochází častěji ke kondenzaci a tvorbě mlhy. Své
+by o tom mohli vyprávět obyvatelé Londýna, kteří se proslulých mlh
+zbavili poté, co se omezilo topení uhlím. My dnes spíše známe
+přechlazenou tekutinu ve formě hřejících polštářků, kde se po lupnutí
+plíškem spustí přeměna skupenství na pevné spojená s intenzivním
+uvolněním tepla.</p>
+</section>
+</div><section id="jak-dlouho-schne-dilec">
+<span id="pr-ode-jak-dlouho-schne-dilec"></span><h3><span class="section-number">7.4.1. </span>Jak dlouho schne dílec<a class="headerlink" href="#jak-dlouho-schne-dilec" title="Link to this heading">#</a></h3>
+<p><strong>Příklad.</strong> Vyřešte rovnici <a class="reference internal" href="#equation-ode-suseni">(7.1)</a>, z údaje <span class="math notranslate nohighlight">\(\displaystyle u(5)=20\)</span> určete <span class="math notranslate nohighlight">\(\displaystyle k\)</span> a zjistěte, kdy vlhkost klesne na <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span>.</p>
+<p><strong>Řešení.</strong> Oddělíme proměnné a integrujeme,
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm du}{u-10}=-k\,\mathrm dt,\qquad \ln|u-10|=-kt+C.\]</div>
+
+Pro <span class="math notranslate nohighlight">\(\displaystyle t=0\)</span> je <span class="math notranslate nohighlight">\(\displaystyle u=30\)</span>, a proto <span class="math notranslate nohighlight">\(\displaystyle C=\ln 20\)</span>. Vlhkost je stále nad <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span> a absolutní hodnota není potřeba. Odlogaritmováním dostaneme
+<div class="math notranslate nohighlight">
+\[u-10=e^{-kt+\ln 20}=20e^{-kt},\qquad u(t)=10+20e^{-kt}.\]</div>
+</p>
+<p>Po pěti dnech je <span class="math notranslate nohighlight">\(\displaystyle 20=10+20e^{-5k}\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle e^{-5k}=\frac12\)</span> a
+<div class="math notranslate nohighlight">
+\[k=\frac{\ln 2}{5}\approx 0{,}139\,\text{den}^{-1}.\]</div>
+</p>
+<p>Zbývá najít čas, pro který je <span class="math notranslate nohighlight">\(\displaystyle u=12\)</span>,
+<div class="math notranslate nohighlight">
+\[12=10+20e^{-kt},\qquad e^{-kt}=\frac1{10},\qquad t=\frac{\ln 10}{k}\approx 16{,}6\,\text{dne}.\]</div>
+</p>
+<p>Od pátého dne tedy budeme čekat ještě skoro dvanáct dní, ne čtyři.</p>
+<p>Výsledek si můžeme zkontrolovat i zpaměti. Nad rovnováhou bylo na začátku <span class="math notranslate nohighlight">\(\displaystyle 20\,\%\)</span> a po pěti dnech <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span>. Za každých dalších pět dní se tento rozdíl znovu zmenší na polovinu.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Čas (dny)</p></th>
+<th class="head text-right"><p>0</p></th>
+<th class="head text-right"><p>5</p></th>
+<th class="head text-right"><p>10</p></th>
+<th class="head text-right"><p>15</p></th>
+<th class="head text-right"><p>20</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Rozdíl od rovnováhy (%)</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>2,5</p></td>
+<td class="text-right"><p>1,25</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Vlhkost (%)</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>12,5</p></td>
+<td class="text-right"><p>11,25</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hodnoty <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span> model nikdy přesně nedosáhne. V praxi proto sušení končí, když je rozdíl dost malý.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Kolikrát déle potrvá sušení, budeme-li chtít místo <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span> dosáhnout <span class="math notranslate nohighlight">\(\displaystyle 11\,\%\)</span>?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Rozdíl od rovnováhy má klesnout z <span class="math notranslate nohighlight">\(\displaystyle 2\,\%\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 1\,\%\)</span>, tedy na polovinu. To trvá dalších pět dní, celkem asi <span class="math notranslate nohighlight">\(\displaystyle 21{,}6\)</span> dne. Doba se prodlouží přibližně <span class="math notranslate nohighlight">\(\displaystyle 1{,}3\)</span>krát. Na poslední procento potřebujeme pět dní, zatímco na začátku jedno procento ubylo asi za devět hodin.</p>
+</div>
+<p>Model popisuje dílec jediným číslem, průměrnou vlhkostí. Ve skutečnosti povrch schne dřív než střed, a proto dílec při rychlém sušení praská. Rozložení vlhkosti uvnitř popíšeme později rovnicí, ve které je vedle času i poloha.</p>
+</section>
+</section>
+<section id="rovnovazny-stav-a-stabilita">
+<h2><span class="section-number">7.5. </span>Rovnovážný stav a stabilita<a class="headerlink" href="#rovnovazny-stav-a-stabilita" title="Link to this heading">#</a></h2>
+<div class="Ylink">  <a href="https://youtu.be/SVDLZMIfW8Y">Minivideo</a> </div>
+<div class="obtekat"><figure><a href="https://umr.mendelu.cz/marik/manim/Stabilita" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/Stabilita.jpg"></a><figcaption>Stabilitu autonomní diferenciální rovnice můžeme posoudit ze znaménka pravé strany. S minimem informací dokážeme poznat, jak se bude řešení chovat z hlediska konvergence ke stacionárnímu stavu. <a href="https://um.mendelu.cz/marik/manim/Stabilita" class=but-prez target=_blank>Otevřít prezentaci</a> <a href="https:\\youtu.be/Siu5ZgEA59s" class=but-video target=_blank>Spustit video</a></figcaption></figure></div>
+<p>Často nepotřebujeme celý průběh, ale jen konečný stav. Ten poznáme přímo z rovnice, pokud pravá strana závisí jen na hledané funkci. Rovnice</p>
+<div class="math notranslate nohighlight" id="equation-autonomni">
+<span class="eqno">(7.10)<a class="headerlink" href="#equation-autonomni" title="Link to this equation">#</a></span>\[\frac{\mathrm dy}{\mathrm dx}=f(y)\]</div>
+<p>se nazývá <em>autonomní</em>, nebo též nezávislá na čase. Je speciálním
+případem rovnice se separovanými proměnnými, kterou jsme se naučili řešit analytickou cestou. Nyní se ale
+nebudeme zaměřovat na hledání obecného řešení. Pokusíme se s co
+nejmenší námahou říct, jak se budou řešení chovat, aniž bychom tato řešení znali.</p>
+<ul class="simple">
+<li><p>Je-li <span class="math notranslate nohighlight">\(\displaystyle f(y_0)=0\)</span>, je konstantní funkce <span class="math notranslate nohighlight">\(\displaystyle y(x)=y_0\)</span> řešením rovnice
+<a class="reference internal" href="#equation-autonomni">(7.10)</a>. Protože derivace konstantní funkce je nula, vidíme, že řešením
+rovnice <div class="math notranslate nohighlight">
+\[f(y)=0\]</div>
+ obdržíme všechna konstantní řešení rovnice <a class="reference internal" href="#equation-autonomni">(7.10)</a>. Tato konstantní řešení se nazývají <em>stacionární body</em>.</p></li>
+<li><p>Kde je <span class="math notranslate nohighlight">\(\displaystyle f(y)&gt;0\)</span>, tam řešení roste. Kde je <span class="math notranslate nohighlight">\(\displaystyle f(y)&lt;0\)</span>, tam řešení klesá.</p></li>
+<li><p>Stacionární body a jim odpovídající konstantní řešení představují
+rovnovážný stav. Často nás zajímá, jestli při vychýlení z tohoto
+rovnovážného stavu má systém tendenci se vrátit do původního stavu,
+nebo se od původního stavu dále odchylovat.</p></li>
+<li><p>Pokud se při malém
+vychýlení z rovnovážného stavu systém do tohoto stavu vrací, mluvíme
+o <em>stabilním stacionárním bodu</em>.</p></li>
+<li><p>Pokud se systém po malé výchylce do
+tohoto rovnovážného stavu nevrací, ale vyvíjí se k dalšímu
+stacionárnímu bodu nebo neohraničeně, mluvíme o <em>nestabilním
+stacionárním bodu.</em></p></li>
+</ul>
+<p>Rozdíl znáte z běžného života. Kulička na dně misky je ve stabilní rovnováze, kulička na vrcholu kopule v nestabilní.</p>
+<p>Následující věta umožní odlišit stabilní a nestabilní stacionární
+body. Protože v přírodě dochází k drobným perturbacím neustále, udává
+vlastně, které stacionární stavy jsou realizovatelné a můžeme je v
+přírodě pozorovat a které jsou prakticky nerealizovatelné.</p>
+<div class="proof theorem admonition" id="theorem-20">
+<p class="admonition-title" id="theorem-20"><span class="caption-number">Věta </span> (Stabilita konstantních řešení)</p>
+<section class="theorem-content" id="proof-content">
+<p>Jestliže platí <span class="math notranslate nohighlight">\(\displaystyle f(y_0)=0\)</span>, je
+konstantní funkce <span class="math notranslate nohighlight">\(\displaystyle y(x)=y_0\)</span> konstantním řešením rovnice
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dx}=f(y).\]</div>
+ Toto řešení je stabilní
+pokud <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm df}{\mathrm dy}(y_0)&lt;0\)</span> a nestabilní pokud <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm df}{\mathrm dy}(y_0)&gt;0\)</span>.</p>
+</section>
+</div><p>Pro grafickou interpretaci je vhodné připomenout, že funkce s kladnou
+derivací jsou rostoucí a funkce se zápornou derivací klesající. Pokud
+má tedy pravá strana derivaci různou od nuly, poznáme stabilitu z monotonie pravé strany. Je-li pravá strana klesající, je pod rovnováhou kladná a tlačí řešení nahoru, nad rovnováhou je záporná a tlačí ho dolů.</p>
+<p id="pr-ode-stabilita-pri-suseni"><strong>Příklad (sušení).</strong> Pro <span class="math notranslate nohighlight">\(\displaystyle f(u)=-k(u-10)\)</span> je jediný stacionární bod <span class="math notranslate nohighlight">\(\displaystyle u=10\)</span> a platí <span class="math notranslate nohighlight">\(\displaystyle f'(u)=-k&lt;0\)</span>. Rovnováha je stabilní. Ať má dílec na začátku jakoukoli vlhkost, skončí u <span class="math notranslate nohighlight">\(\displaystyle 10\,\%\)</span>. Konstanta <span class="math notranslate nohighlight">\(\displaystyle k\)</span> ovlivní, jak rychle, ale nezmění, kde.</p>
+<div class="tip admonition">
+<p class="admonition-title">Otázka</p>
+<p>Hotový nábytek s vlhkostí dřeva <span class="math notranslate nohighlight">\(\displaystyle 8\,\%\)</span> přijde do místnosti, kde je rovnovážná vlhkost <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span>. Co se bude dít a jak se změní rovnice?</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpověď</p>
+<p>Rovnice bude <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm du}{\mathrm dt}=-k(u-12)\)</span> s podmínkou <span class="math notranslate nohighlight">\(\displaystyle u(0)=8\)</span>. Pravá strana je na začátku kladná, dřevo vlhkost přijímá a bobtná. Vlhkost poroste, zpočátku nejrychleji, a ustálí se na <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span>. Proto se dřevo suší na vlhkost odpovídající místu, kde bude výrobek sloužit.</p>
+</div>
+<p><strong>Příklad (dva děje současně).</strong> Rovnice větrání <a class="reference internal" href="#equation-ode-vetrani">(7.6)</a> má pravou stranu <span class="math notranslate nohighlight">\(\displaystyle f(x)=a-kx\)</span>. Stacionární bod je <span class="math notranslate nohighlight">\(\displaystyle x=\frac ak\)</span>, tedy stav, kdy se za hodinu odpaří stejně rozpouštědla, jako se ho odvětrá. Protože <span class="math notranslate nohighlight">\(\displaystyle f'(x)=-k&lt;0\)</span>, je stabilní a množství rozpouštědla se na této hodnotě ustálí.</p>
+<p>Obráceně to dopadne u populace, která roste rychlostí úměrnou své velikosti a odebíráme z ní jedince konstantní rychlostí <span class="math notranslate nohighlight">\(\displaystyle a\)</span>. Rovnice je <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dx}{\mathrm dt}=kx-a\)</span>. Stacionární bod <span class="math notranslate nohighlight">\(\displaystyle x=\frac ak\)</span> je stejný, ale derivace pravé strany je <span class="math notranslate nohighlight">\(\displaystyle k&gt;0\)</span>, a rovnováha je proto nestabilní. Menší populace vyhyne, větší neomezeně roste. Pokud oba děje množství snižují, <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dx}{\mathrm dt}=-kx-a\)</span>, stacionární bod <span class="math notranslate nohighlight">\(\displaystyle -\frac ak\)</span> je záporný a pro množství nemá smysl.</p>
+<p><strong>Příklad (dva rovnovážné stavy).</strong> Rovnice <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dy}{\mathrm dt}=y(4-y)\)</span> má stacionární body <span class="math notranslate nohighlight">\(\displaystyle y=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y=4\)</span>. Derivace pravé strany je <span class="math notranslate nohighlight">\(\displaystyle 4-2y\)</span>. V bodě <span class="math notranslate nohighlight">\(\displaystyle 0\)</span> má hodnotu <span class="math notranslate nohighlight">\(\displaystyle 4\)</span> a tento stav je nestabilní. V bodě <span class="math notranslate nohighlight">\(\displaystyle 4\)</span> má hodnotu <span class="math notranslate nohighlight">\(\displaystyle -4\)</span> a tento stav je stabilní. Každé řešení, které začne v kladné hodnotě, se blíží ke čtyřem. Stabilní stavy jsou tedy ty, ke kterým může systém konvergovat. Nestabilní stavy oddělují oblasti, ze kterých systém dospívá k jednotlivým stabilním stavům.</p>
+<div class="proof remark admonition" id="remark-21">
+<p class="admonition-title" id="remark-21"><span class="caption-number">Poznámka </span> (Autonomní rovnice s rozdílem na pravé straně)</p>
+<section class="remark-content" id="proof-content">
+<p>Rovnice <div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dx}=g(y)-h(y)\]</div>
+ má stacionární bod <span class="math notranslate nohighlight">\(\displaystyle y_0\)</span>, jestliže <div class="math notranslate nohighlight">
+\[g(y_0)=h(y_0).\]</div>
+ Často jsou funkce <span class="math notranslate nohighlight">\(\displaystyle g\)</span> a <span class="math notranslate nohighlight">\(\displaystyle h\)</span> zadány graficky a stacionární bod je v průsečíku grafů funkcí <span class="math notranslate nohighlight">\(\displaystyle g\)</span> a <span class="math notranslate nohighlight">\(\displaystyle h\)</span>. Ze vzájemné polohy těchto grafů také vidíme, zda je stacionární bod stabilní (funkce <span class="math notranslate nohighlight">\(\displaystyle g\)</span> je napravo od bodu <span class="math notranslate nohighlight">\(\displaystyle y_0\)</span> pod funkcí <span class="math notranslate nohighlight">\(\displaystyle h\)</span> a nalevo nad ní) nebo nestabilní (naopak).</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-22">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 7.13 </span> (Logistická rovnice s konstantním lovem: stabilita)</p>
+<section class="algorithm-content" id="proof-content">
+<div class="obtekat"><figure><a href="https://umr.mendelu.cz/marik/manim/Logistic" target=_blank><img src="https://um.mendelu.cz/marik/manim/thumbs/Logistic.jpg"></a><figcaption>U logistické rovnice s lovem dochází v závislosti na velikosti lovu buď ke snížení nebo k zániku stabilního stacionárního stavu. <a href="https://um.mendelu.cz/marik/manim/Logistic" class=but-prez target=_blank>Otevřít prezentaci</a> <a href="https:\\youtu.be/NyLkjOTYzVQ" class=but-video target=_blank>Spustit video</a></figcaption></figure></div>
+<p><strong>Příklad.</strong> Logistická diferenciální rovnice s konstantním lovem
+<span class="math notranslate nohighlight">\(\displaystyle h\)</span>, tj. rovnice
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dy}{\mathrm dt}=ry\left(1-\frac yK\right)-h,\]</div>
+
+má pro malé <span class="math notranslate nohighlight">\(\displaystyle h\)</span> dva stacionární body. Funkce <span class="math notranslate nohighlight">\(\displaystyle ry\left(1-\frac
+  yK\right)\)</span> je parabola otočená vrcholem
+nahoru a s nulovými body <span class="math notranslate nohighlight">\(\displaystyle y=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y=K\)</span>. V prvním stacionárním bodě
+je funkce rostoucí a tento stacionární bod je nestabilní. Ve druhém
+stacionárním bodě je funkce klesající a tento stacionární bod je
+stabilní. Jak se zvyšuje faktor <span class="math notranslate nohighlight">\(\displaystyle h\)</span>, graf paraboly se posouvá směrem
+dolů a oba stacionární body se posouvají směrem k sobě a k  vrcholu. Jejich stabilita zůstává neporušena. To znamená, že sice
+pořád existuje stabilní stav, ale se zvyšující se intenzitou lovu se
+tento stacionární stav dostává stále blíže ke stavu nestabilnímu a
+rovnováha je tedy poněkud křehká.</p>
+</section>
+</div><div class="proof algorithm dropdown admonition" id="algorithm-23">
+<span id="pr-ode-teplotni-bilance-zeme"></span><p class="admonition-title"><span class="caption-number">Volitelný obsah 7.14 </span> (Teplotní bilance Země: rozdíl dvou funkcí na pravé straně)</p>
+<section class="algorithm-content" id="proof-content">
+<div class='obtekat'>
+
+<figure class="align-default" id="id17">
+<img alt="../_images/img_earth_balance_2.png" src="../_images/img_earth_balance_2.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.17 </span><span class="caption-text">Funkce z pravé strany rovnice pro teplotní bilanci Země</span><a class="headerlink" href="#id17" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p><strong>Příklad.</strong> Teplotní bilanci Země je možno vyjádřit <a class="reference external" href="http://user.mendelu.cz/marik/wiki/doku.php?id=ode">rovnicí</a>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm dT}{\mathrm dt}=R_{\text{in}}(T)-R_{\text{out}}(T),\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle R_{\text{in}}\)</span> a <span class="math notranslate nohighlight">\(\displaystyle R_{\text{out}}\)</span> jsou funkce dané na obrázku. Vidíme tři průsečíky, tj. tři stacionární body. Uvažujme stacionární bod nejvíce napravo. Malá výchylka nahoru k větší teplotě nás posune do oblasti, kde převažuje vyzařování energie, <span class="math notranslate nohighlight">\(\displaystyle R_{\text{out}}\)</span> je větší než <span class="math notranslate nohighlight">\(\displaystyle R_{\text{in}}\)</span>, pravá strana je záporná a teplota klesá zpět do stacionárního stavu. Podobně, malá výchylka směrem dolů způsobí nárůst a opět návrat do stacionárního stavu. Stacionární stav zcela vpravo je tedy stabilní. Podobně ukážeme, že stacionární stav odpovídající průsečíku zcela vlevo je také stabilní. Naopak, stacionární stav uprostřed je nestabilní, libovolná výchylka z tohoto stavu způsobí přechod systému do některého ze stabilních stavů.</p>
+</section>
+</div></section>
+<section id="eulerova-metoda-rovnice-v-pocitaci">
+<h2><span class="section-number">7.6. </span>Eulerova metoda: rovnice v počítači<a class="headerlink" href="#eulerova-metoda-rovnice-v-pocitaci" title="Link to this heading">#</a></h2>
+<p>Mnoho rovnic vzorcem vyřešit nejde. Stačí, aby se vzduch v sušárně řídil složitějším programem. Počítač potom postupuje po malých krocích a v každém kroku použije lineární aproximaci,
+<div class="math notranslate nohighlight">
+\[u(t+\Delta t)\approx u(t)+u'(t)\,\Delta t.\]</div>
+
+Derivaci přitom nemusíme hledat, protože ji udává sama rovnice.</p>
+<div class="proof remark admonition" id="remark-24">
+<p class="admonition-title" id="remark-24"><span class="caption-number">Poznámka </span> (Eulerova metoda)</p>
+<section class="remark-content" id="proof-content">
+<p>Přibližné řešení počáteční úlohy <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dy}{\mathrm dx}=\varphi(x,y)\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y(x_0)=y_0\)</span> s krokem <span class="math notranslate nohighlight">\(\displaystyle h\)</span> počítáme opakováním vzorců
+<div class="math notranslate nohighlight">
+\[x_{n+1}=x_n+h,\qquad y_{n+1}=y_n+h\,\varphi(x_n,y_n).\]</div>
+</p>
+</section>
+</div><p>Slovy: nová hodnota je stará hodnota plus rychlost krát krok. V obrázku směrového pole jdeme kousek po úsečce, na jejím konci se podíváme na nový směr a pokračujeme.</p>
+<p id="pr-ode-suseni-eulerovou-metodou"><strong>Příklad.</strong> Vypočtěte vlhkost dílce po pěti dnech Eulerovou metodou s krokem jeden den. Použijte <span class="math notranslate nohighlight">\(\displaystyle k=0{,}1386\,\text{den}^{-1}\)</span>.</p>
+<p><strong>Řešení.</strong> Krok výpočtu je <span class="math notranslate nohighlight">\(\displaystyle u_{n+1}=u_n-0{,}1386\,(u_n-10)\)</span>. Začínáme hodnotou <span class="math notranslate nohighlight">\(\displaystyle u_0=30\)</span>, takže
+<div class="math notranslate nohighlight">
+\[u_1=30-0{,}1386\cdot 20\approx 27{,}23,\qquad u_2=27{,}23-0{,}1386\cdot 17{,}23\approx 24{,}84.\]</div>
+</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Den</p></th>
+<th class="head text-right"><p>0</p></th>
+<th class="head text-right"><p>1</p></th>
+<th class="head text-right"><p>2</p></th>
+<th class="head text-right"><p>3</p></th>
+<th class="head text-right"><p>4</p></th>
+<th class="head text-right"><p>5</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Eulerova metoda (%)</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>27,23</p></td>
+<td class="text-right"><p>24,84</p></td>
+<td class="text-right"><p>22,78</p></td>
+<td class="text-right"><p>21,01</p></td>
+<td class="text-right"><p>19,48</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Přesné řešení (%)</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>27,41</p></td>
+<td class="text-right"><p>25,16</p></td>
+<td class="text-right"><p>23,20</p></td>
+<td class="text-right"><p>21,49</p></td>
+<td class="text-right"><p>20,00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Po pěti dnech dostáváme přibližně <span class="math notranslate nohighlight">\(\displaystyle 19{,}5\,\%\)</span> místo správných <span class="math notranslate nohighlight">\(\displaystyle 20\,\%\)</span>. Kdybychom celých pět dní přeskočili jediným krokem, vyjde
+<div class="math notranslate nohighlight">
+\[30-5\cdot 0{,}1386\cdot 20\approx 16{,}1\,\%.\]</div>
+</p>
+<figure class="align-default" id="id18">
+<img alt="../_images/suseni_euler.png" src="../_images/suseni_euler.png" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.18 </span><span class="caption-text">Eulerova metoda pro sušení dílce. S menším krokem se lomená čára přibližuje přesnému řešení.</span><a class="headerlink" href="#id18" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Metoda v každém kroku počítá s rychlostí z jeho začátku. Skutečné schnutí během kroku zpomalí, a proto vychází vlhkost příliš nízká. Kratší krok chybu zmenší, výpočet je ale delší. Příliš dlouhý krok dá nesmysl. S krokem <span class="math notranslate nohighlight">\(\displaystyle 15\)</span> dní by vyšla záporná vlhkost.</p>
+<p>Simulační programy používají přesnější varianty, princip je však stejný. Kdo výsledkům simulace věří, měl by se ptát, zda se změní při zmenšení kroku.</p>
+<p>Interaktivní nástroj, ve kterém si můžete vykreslit numerická řešení několika modelů pro různé počáteční podmínky, najdete v kapitole <a class="reference internal" href="../numerika/index.html"><span class="std std-doc">Vybrané postupy numerické matematiky</span></a>.</p>
+<div class="proof algorithm dropdown admonition" id="algorithm-25">
+<p class="admonition-title"><span class="caption-number">Volitelný obsah 7.15 </span> (Rovnice vyšších řádů a metoda konečných diferencí)</p>
+<section class="algorithm-content" id="proof-content">
+<p><strong>Diferenciální rovnice vyšších řádů</strong></p>
+<div class="Ylink">  <a href="https://youtu.be/ahkeA6fopaQ">Minivideo</a> </div>
+<div class='obtekat'>
+
+<figure class="align-default" id="id19">
+<img alt="../_images/satelit.jpg" src="../_images/satelit.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.19 </span><span class="caption-text">Téměř veškerá klasická mechanika a dynamika pohybů se redukuje na studium diferenciálních rovnic druhého řádu. Ve vesmíru i na Zemi. Zdroj: pixabay.com.</span><a class="headerlink" href="#id19" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+
+<figure class="align-default" id="id20">
+<img alt="../_images/nosnik.jpg" src="../_images/nosnik.jpg" />
+<figcaption>
+<p><span class="caption-number">Obr. 7.20 </span><span class="caption-text">Příhradový nosník. Vzpěry jsou namáhány v ose. Teorii vybudoval v 18. století L. Euler, ale začala se dále rozvíjet a využívat až po sérii pádů příhradových železničních mostů v 19. století. Zdroj: www.ceskestavby.cz.</span><a class="headerlink" href="#id20" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+
+</div>
+<p>Je-li <span class="math notranslate nohighlight">\(\displaystyle x\)</span> poloha tělesa, je derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dx}{\mathrm dt}\)</span>
+rychlost a druhá derivace <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm d^2x}{\mathrm dt^2}\)</span>
+zrychlení. Podle Newtonova pohybového zákona je součin hmotnosti a
+zrychlení roven výsledné působící síle. Tato síla může mít složku
+závislou na poloze (například síla, která vrací těleso do rovnovážné
+polohy), složku závislou na rychlosti (odporová síla prostředí) a
+složku nezávislou na poloze i rychlosti (například vnější síla). Proto
+je přirozené v podstatě jakýkoliv pohyb v mechanice modelovat pomocí
+diferenciální rovnice druhého řádu <div class="math notranslate nohighlight">
+\[m \frac{\mathrm d^2x}{\mathrm
+dt^2} = - kx - b \frac{\mathrm dx}{\mathrm dt} + F.\]</div>
+ Přirozeně přitom
+formulujeme počáteční podmínky pro počáteční polohu a počáteční
+rychlost, tj. <span class="math notranslate nohighlight">\(\displaystyle x(t_0)=x_0\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dx}{\mathrm
+dt}(t_0)=x_1\)</span>. Každá počáteční úloha má právě jedno řešení. Taková
+úloha se zpravidla řeší podobně jako u diferenciálních rovnic prvního
+řádu: najde se obecné řešení a poté se ze všech funkcí, které splňují
+danou diferenciální rovnici, vybere ta jediná, která splňuje i
+počáteční podmínky. Numerický výpočet se děje podobně jako u rovnice
+prvního řádu: řešení se prodlužuje po malých krocích a v rámci každého
+kroku aproximujeme pohyb rovnoměrným pohybem. (<a class="reference external" href="https://www.youtube.com/watch?v=v-pbGAts_Fg">Film Hidden figures a hlavní hrdinka propočítávající dráhu pro návrat prvního amerického astronauta.</a>)</p>
+<p>Při studiu deformací nosníků nebo kmitů strun, ploch či těles se
+setkáme s diferenciálními rovnicemi typů <div class="math notranslate nohighlight">
+\[\frac{\mathrm d^2x}{\mathrm
+dt^2} + kx = q \]</div>
+ a <div class="math notranslate nohighlight">
+\[\frac{\mathrm d^4x}{\mathrm dt^4} = q. \]</div>
+ U
+takových úloh definujeme podmínky ve dvou různých bodech. Například u
+struny nebo u oboustranně vetknutého namáhaného nosníku je v bodech
+uchycení nulová výchylka a proto je přirozené formulovat okrajové
+podmínky <span class="math notranslate nohighlight">\(\displaystyle x(0)=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle x(l)=0\)</span>. Řešení takové úlohy existuje jenom pro
+některé kombinace parametrů. Fyzikální rozbor ukazuje, že okrajová
+podmínka je to místo, kde se objeví efekt, že struna kmitá jenom na
+některých frekvencích (na základní frekvenci na kterou je naladěna a
+na vyšších harmonických frekvencích). Úlohy s okrajovými podmínkami se
+v praxi vyskytují v poměrně komplikovaných situacích (posuzování ne
+jednoho nosníku, ale celé konstrukce) a proto se zpravidla řeší
+přibližně a převádí se na řešení soustav lineárních rovnic.</p>
+<p><strong>Poznámka</strong> Při odvození rovnice udávající deformaci zatíženého nosníku se vychází z rovnice <div class="math notranslate nohighlight">
+\[\frac 1R = \frac{M}{EI},\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle R\)</span> je poloměr oskulační kružnice (jeho převrácená hodnota je křivost), <span class="math notranslate nohighlight">\(\displaystyle M\)</span> je ohybový moment a <span class="math notranslate nohighlight">\(\displaystyle E\)</span> a <span class="math notranslate nohighlight">\(\displaystyle I\)</span> jsou konstanty související s materiálem a tvarem nosníku. Je-li osa podél nosníku <span class="math notranslate nohighlight">\(\displaystyle x\)</span> a osa <span class="math notranslate nohighlight">\(\displaystyle y\)</span> kolmo, je křivost dána pomocí druhé a první derivace vztahem
+<div class="math notranslate nohighlight">
+\[\frac 1R = \frac{\frac{\mathrm d^2y}{\mathrm dx^2}}{\sqrt{\left(1+\left(\frac{\mathrm dy}{\mathrm dx}\right)^2\right)^3}}.\]</div>
+ Toto vede na velmi komplikovanou rovnici. Pro malé deformace je první derivace blízká k nule a pokud využijeme lineární aproximaci
+<div class="math notranslate nohighlight">
+\[\frac{\alpha}{\sqrt{(1+x^2)^3}}= \alpha (1+x^2)^{-3/2}\approx \alpha ,\]</div>
+
+dostáváme <div class="math notranslate nohighlight">
+\[\frac 1R \approx \frac{\mathrm d^2y}{\mathrm dx^2},\]</div>
+ což veškeré výpočty značně zjednodušuje.</p>
+<p><strong>Diferenciální rovnice metodou konečných diferencí</strong></p>
+<p>Derivace aproximujeme vztahy, které odvodíme v kapitole o numerických postupech,
+<div class="math notranslate nohighlight">
+\[ \frac{\mathrm d f}{\mathrm dx}=f'(x)\approx  \frac{f(x+h)-f(x-h)}{2h}  \]</div>
+
+a
+<div class="math notranslate nohighlight">
+\[ \frac{\mathrm d^2f}{\mathrm dx^2}=f''(x)\approx  \frac{f(x-h)-2f(x)+f(x+h)}{h^2}.  \]</div>
+
+Využijeme tuto informaci k ukázce použití na příkladu nosníku s kombinovaným namáháním.</p>
+<p><strong>Příklad</strong> (podle Autar Kaw et al.: <a class="reference external" href="http://nm.mathforcollege.com/topics/finite_difference_method.html">Finite Difference Method for
+Ordinary Differential
+Equations</a>.)
+Deformace <span class="math notranslate nohighlight">\(\displaystyle y\)</span> nosníku délky <span class="math notranslate nohighlight">\(\displaystyle L\)</span> podepřeného na koncích, vystaveného
+vertikálnímu zatížení <span class="math notranslate nohighlight">\(\displaystyle q\)</span> a axiálnímu namáhání <span class="math notranslate nohighlight">\(\displaystyle T\)</span> je dána rovnicí
+<div class="math notranslate nohighlight">
+\[\frac{d^2 y}{dx^2}-\frac {T}{EI} y=\frac{qx(L-x)}{2EI},\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle E\)</span> je
+materiálová charakteristika a <span class="math notranslate nohighlight">\(\displaystyle I\)</span> je veličina související s průřezem
+nosníku (kvadratický moment průřezu, souvisí s velikostí i s tvarem). Okrajové podmínky jsou <span class="math notranslate nohighlight">\(\displaystyle y(0)=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y(L)=0\)</span>.
+Po dosazení za druhou derivaci dostáváme
+<div class="math notranslate nohighlight">
+\[\frac{y(x-h)-2y(x)+y(x+h)}{h^2}-\frac {T}{EI}
+y(x)=\frac{qx(L-x)}{2EI}.\]</div>
+ Pokud délku nosníku <span class="math notranslate nohighlight">\(\displaystyle L\)</span> rozdělíme na <span class="math notranslate nohighlight">\(\displaystyle n\)</span>
+částí délky <span class="math notranslate nohighlight">\(\displaystyle h\)</span> a pokud označíme <span class="math notranslate nohighlight">\(\displaystyle x_i=hi\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y_i=y(x_i)\)</span>, rovnice se
+redukuje na rovnici <div class="math notranslate nohighlight">
+\[\frac{y_{i-1}-2y_i+y_{i+1}}{h^2}-\frac {T}{EI}
+y_i=\frac{qx_i(L-x_i)}{2EI}.\]</div>
+ To je pro <span class="math notranslate nohighlight">\(\displaystyle i\)</span> od <span class="math notranslate nohighlight">\(\displaystyle i=1\)</span> po <span class="math notranslate nohighlight">\(\displaystyle i=n-1\)</span>
+celkem <span class="math notranslate nohighlight">\(\displaystyle n-1\)</span> lineárních rovnic. K tomu přidáváme rovnice na koncích
+podepřeného nosníku, kdy platí <span class="math notranslate nohighlight">\(\displaystyle y_0=0\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y_n=0\)</span>. Celkem tedy máme
+soustavu <span class="math notranslate nohighlight">\(\displaystyle n+1\)</span> lineárních rovnic o <span class="math notranslate nohighlight">\(\displaystyle n+1\)</span> neznámých. Soustava je
+řešitelná. Protože pro jemné dělení je rovnic obrovské množství, není
+vhodné se problém snažit zdolat metodami řešení rovnic známými ze
+střední školy. Problematika spadá do oboru nazývaného lineární
+algebra, kterému se začneme věnovat na příští přednášce.</p>
+<p>Pro analogickou úlohu se vzpěrnou tlakovou pevností dřeva viz
+též A. Požgaj, Štruktúra a vlastnosti dreva str. 359.</p>
+</section>
+</div></section>
+<section id="shrnuti-hlavni-myslenky">
+<h2><span class="section-number">7.7. </span>Shrnutí, hlavní myšlenky<a class="headerlink" href="#shrnuti-hlavni-myslenky" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Aplikované vědy (fyzika, biologie, nauka o materiálu, hydrologie) přirozeně formulují své zákony a poznatky mimo jiné i kvantitativně a pomocí pojmů vyjadřujících rychlosti změn. Při přepisu těchto zákonitostí do matematických modelů používáme derivaci jako rychlost růstu (případně záporně vzatou derivaci, jako rychlost poklesu).</p></li>
+<li><p>Pokud známým způsobem souvisí změna veličiny popisující stav systému s velikostí této veličiny, je příslušným matematickým modelem diferenciální rovnice. Řešením je funkce a k předpovědi potřebujeme také počáteční podmínku.</p></li>
+<li><p>Podílí-li se na změně více dějů, jejich příspěvky na pravé straně sčítáme a odečítáme. Každý člen má stejnou jednotku jako derivace nalevo.</p></li>
+<li><p>Rovnice „rychlost je úměrná rozdílu od rovnováhy“ popisuje sušení, chladnutí i uvolňování látek. Rozdíl se vždy za stejnou dobu zmenší na polovinu.</p></li>
+<li><p>Rovnici se separovanými proměnnými řešíme oddělením proměnných a integrací.</p></li>
+<li><p>Rovnovážný stav najdeme tam, kde je pravá strana nulová. Stabilní je, pokud v něm pravá strana klesá.</p></li>
+<li><p>Eulerova metoda skládá řešení z malých lineárních kroků. Kratší krok znamená menší chybu.</p></li>
+</ul>
+<p><strong>Ke zkoušce</strong> si odneste hlavně sestavení rovnice ze slovního popisu. V písemkách z posledních let k němu patří také význam a jednotka konstant, úprava rovnice při změně podmínek a nalezení stacionárních bodů a jejich stability. Řešení rovnice separací ani Eulerovu metodu tyto písemky nezkoušely. K porozumění tomu, co rovnice o ději říká, ale obojí patří.</p>
+<section id="otazky-z-pisemek">
+<span id="pisemky-ode"></span><h3><span class="section-number">7.7.1. </span>Otázky z písemek<a class="headerlink" href="#otazky-z-pisemek" title="Link to this heading">#</a></h3>
+<p>Modely formulujte tak, aby všechny konstanty byly kladné. Čas označujte <span class="math notranslate nohighlight">\(\displaystyle t\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Kompost se ochlazuje rychlostí úměrnou rozdílu mezi teplotou kompostu a teplotou okolí <span class="math notranslate nohighlight">\(\displaystyle T_0\)</span>. Napište diferenciální rovnici pro teplotu kompostu. Mikroorganismy v kompostu navíc produkují teplo, díky kterému by teplota rostla konstantní rychlostí. Doplňte tento proces do rovnice.</p></li>
+<li><p>V úlu klade královna vajíčka konstantní rychlostí, a tím přibývají nové včely. Dospělé včely umírají rychlostí úměrnou jejich počtu. Napište diferenciální rovnici pro počet včel v úlu. Jakou jednotku má konstanta úměrnosti, pokud čas měříme ve dnech? Pesticidy v okolí úlu zvyšují úmrtnost včel. Jak se to projeví v rovnici?</p></li>
+<li><p>Tloušťka <span class="math notranslate nohighlight">\(\displaystyle h\)</span> ledu na hladině rybníka roste ve stabilních mrazivých podmínkách rychlostí nepřímo úměrnou této tloušťce. Napište diferenciální rovnici pro tloušťku ledu. Roste podle této rovnice rychleji tenký, nebo tlustý led? Zdůvodnění musí vycházet z rovnice.</p></li>
+<li><p>Do válcové nádrže přitéká voda konstantní rychlostí a otvorem u dna vytéká rychlostí úměrnou druhé odmocnině výšky hladiny. Napište diferenciální rovnici pro výšku hladiny v nádrži.</p></li>
+<li><p>Rychlost poklesu teploty horkého nápoje v hrnku v chladné místnosti je úměrná teplotnímu rozdílu tohoto tělesa a okolí. Napište diferenciální rovnici pro teplotu sledovaného nápoje jako funkci času. Dále napište, která konstanta v této rovnici rozliší tepelně izolační vlastnosti hrnku a jak. (Která konstanta bude odlišovat plechový a polystyrenový hrnek a bude tato konstanta pro plechový hrnek větší nebo menší než pro polystyrenový?)</p></li>
+<li><p>Základní rovnicí pro růst populací je logistická rovnice <div class="math notranslate nohighlight">
+\[\frac{\mathrm dN}{\mathrm dt} = r N \left(1-\frac NK\right),\]</div>
+ kde <span class="math notranslate nohighlight">\(\displaystyle N\)</span> je počet jedinců, <span class="math notranslate nohighlight">\(\displaystyle r\)</span> je rychlost růstu a <span class="math notranslate nohighlight">\(\displaystyle K\)</span> je nosná kapacita prostředí. Určete fyzikální jednotky parametrů <span class="math notranslate nohighlight">\(\displaystyle r\)</span> a <span class="math notranslate nohighlight">\(\displaystyle K\)</span> a modifikujte rovnici tak, aby obsahovala lov konstantní intenzitou.</p></li>
+<li><p>Populace ryb v nádrži produkuje konstantní rychlostí amoniak, který se z nádrže odbourává rychlostí úměrnou jeho aktuálnímu množství. Napište diferenciální rovnici pro množství amoniaku v nádrži. Určete kladná stacionární řešení (pokud existují) a jeho (jejich) stabilitu.</p></li>
+<li><p>Najděte stacionární body rovnice <div class="math notranslate nohighlight">
+\[\frac{\mathrm dx}{\mathrm dt} = 4-x^2\]</div>
+ a určete, jestli jsou stabilní či nestabilní. Předpokládejte <span class="math notranslate nohighlight">\(\displaystyle x\geq 0\)</span>.</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dT}{\mathrm dt}=-k(T-T_0)\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle T\)</span> je teplota kompostu. S mikroorganismy <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dT}{\mathrm dt}=-k(T-T_0)+q\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle q\)</span> je rychlost, s jakou by teplota rostla jen vlivem jejich činnosti.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dN}{\mathrm dt}=a-bN\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle N\)</span> je počet včel. Konstanta <span class="math notranslate nohighlight">\(\displaystyle b\)</span> má jednotku <span class="math notranslate nohighlight">\(\displaystyle \text{den}^{-1}\)</span>, protože člen <span class="math notranslate nohighlight">\(\displaystyle bN\)</span> musí mít stejnou jednotku jako derivace, tedy počet včel za den. Vyšší úmrtnost se projeví zvětšením konstanty <span class="math notranslate nohighlight">\(\displaystyle b\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dh}{\mathrm dt}=\frac kh\)</span>. Pravá strana je klesající funkcí proměnné <span class="math notranslate nohighlight">\(\displaystyle h\)</span>, pro malé <span class="math notranslate nohighlight">\(\displaystyle h\)</span> je velká. Rychleji roste tenký led.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dh}{\mathrm dt}=a-b\sqrt h\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle h\)</span> je výška hladiny. Průřez válcové nádrže je v každé výšce stejný, proto se konstantní přítok objemu projeví konstantním přírůstkem výšky.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dT}{\mathrm dt}=-k(T-T_0)\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle T\)</span> je teplota nápoje a <span class="math notranslate nohighlight">\(\displaystyle T_0\)</span> teplota místnosti. Hrnky rozliší konstanta <span class="math notranslate nohighlight">\(\displaystyle k\)</span>. V plechovém hrnku chladne nápoj rychleji, a proto je pro něj <span class="math notranslate nohighlight">\(\displaystyle k\)</span> větší než pro polystyrenový.</p></li>
+<li><p>Podíl <span class="math notranslate nohighlight">\(\displaystyle \frac NK\)</span> se odečítá od jedničky, a proto má <span class="math notranslate nohighlight">\(\displaystyle K\)</span> stejnou jednotku jako <span class="math notranslate nohighlight">\(\displaystyle N\)</span>, tedy počet jedinců. Konstanta <span class="math notranslate nohighlight">\(\displaystyle r\)</span> má jednotku převrácenou k jednotce času, například <span class="math notranslate nohighlight">\(\displaystyle \text{rok}^{-1}\)</span>. S lovem <span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dN}{\mathrm dt}=rN\left(1-\frac NK\right)-h\)</span>, kde <span class="math notranslate nohighlight">\(\displaystyle h\)</span> je počet jedinců ulovených za jednotku času.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dx}{\mathrm dt}=a-kx\)</span>. Pravá strana je nulová pro <span class="math notranslate nohighlight">\(\displaystyle x=\frac ak\)</span>, což je jediné stacionární řešení a je kladné. Derivace pravé strany je <span class="math notranslate nohighlight">\(\displaystyle -k&lt;0\)</span>, řešení je stabilní.</p></li>
+<li><p>Z rovnice <span class="math notranslate nohighlight">\(\displaystyle 4-x^2=0\)</span> a podmínky <span class="math notranslate nohighlight">\(\displaystyle x\geq 0\)</span> plyne <span class="math notranslate nohighlight">\(\displaystyle x=2\)</span>. Derivace pravé strany <span class="math notranslate nohighlight">\(\displaystyle -2x\)</span> má v tomto bodě hodnotu <span class="math notranslate nohighlight">\(\displaystyle -4&lt;0\)</span>, stacionární bod je stabilní.</p></li>
+</ol>
+</div>
+</section>
+<section id="kontrolni-otazky">
+<h3><span class="section-number">7.7.2. </span>Kontrolní otázky<a class="headerlink" href="#kontrolni-otazky" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Proč schnutí ke konci zpomaluje, přestože se podmínky v sušárně nemění?</p></li>
+<li><p>Během sušení zvýšíme vlhkost vzduchu a rovnovážná vlhkost dřeva stoupne z <span class="math notranslate nohighlight">\(\displaystyle 10\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 14\,\%\)</span>. Co se stane s dílcem, který má právě <span class="math notranslate nohighlight">\(\displaystyle 20\,\%\)</span>, a co s dílcem, který má <span class="math notranslate nohighlight">\(\displaystyle 12\,\%\)</span>?</p></li>
+<li><p>Vyřešte počáteční úlohu <span class="math notranslate nohighlight">\(\displaystyle y'=-2y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y(0)=5\)</span>.</p></li>
+<li><p>Pro úlohu <span class="math notranslate nohighlight">\(\displaystyle y'=-2y\)</span>, <span class="math notranslate nohighlight">\(\displaystyle y(0)=5\)</span> proveďte dva kroky Eulerovy metody s krokem <span class="math notranslate nohighlight">\(\displaystyle 0{,}1\)</span>. Bude výsledek větší, nebo menší než přesná hodnota?</p></li>
+</ol>
+<div class="dropdown admonition">
+<p class="admonition-title">Odpovědi</p>
+<ol class="arabic simple">
+<li><p>Rychlost je úměrná rozdílu od rovnovážné vlhkosti a ten se během schnutí zmenšuje.</p></li>
+<li><p>Oba se začnou blížit ke <span class="math notranslate nohighlight">\(\displaystyle 14\,\%\)</span>. První bude dál schnout, ale pomaleji, protože rozdíl klesl z <span class="math notranslate nohighlight">\(\displaystyle 10\)</span> na <span class="math notranslate nohighlight">\(\displaystyle 6\,\%\)</span>. Druhý začne vlhkost přijímat.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle \frac{\mathrm dy}{y}=-2\,\mathrm dx\)</span>, <span class="math notranslate nohighlight">\(\displaystyle \ln y=-2x+\ln 5\)</span>, tedy <span class="math notranslate nohighlight">\(\displaystyle y=5e^{-2x}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\displaystyle y_1=5+0{,}1\cdot(-10)=4\)</span> a <span class="math notranslate nohighlight">\(\displaystyle y_2=4+0{,}1\cdot(-8)=3{,}2\)</span>. Přesně je <span class="math notranslate nohighlight">\(\displaystyle y(0{,}2)=5e^{-0{,}4}\approx 3{,}35\)</span>. Výsledek je menší, protože pokles se během kroku zpomaluje a metoda s tím nepočítá.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../dvojny_integral/index.html"
+       title="předchozí stránka">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">předchozí</p>
+        <p class="prev-next-title"><span class="section-number">6. </span>Integrál přes průřez</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../matice/index.html"
+       title="další stránka">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">další</p>
+        <p class="prev-next-title"><span class="section-number">8. </span>Vektory a matice: tvar v CAD</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Obsah
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#od-slovniho-popisu-k-rovnici">7.1. Od slovního popisu k rovnici</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obecne-a-partikularni-reseni">7.1.1. Obecné a partikulární řešení</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modely-vyuzivajici-diferencialni-rovnice">7.2. Modely využívající diferenciální rovnice</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tepelna-vymena">7.2.1. Tepelná výměna</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stejna-rovnice-jiny-dej">7.2.2. Stejná rovnice, jiný děj</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#od-slov-k-prave-strane-rovnice">7.2.3. Od slov k pravé straně rovnice</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smerove-pole-reseni-nakreslene-bez-vypoctu">7.3. Směrové pole: řešení nakreslené bez výpočtu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reseni-separaci-promennych">7.4. Řešení separací proměnných</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jak-dlouho-schne-dilec">7.4.1. Jak dlouho schne dílec</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rovnovazny-stav-a-stabilita">7.5. Rovnovážný stav a stabilita</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eulerova-metoda-rovnice-v-pocitaci">7.6. Eulerova metoda: rovnice v počítači</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shrnuti-hlavni-myslenky">7.7. Shrnutí, hlavní myšlenky</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#otazky-z-pisemek">7.7.1. Otázky z písemek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kontrolni-otazky">7.7.2. Kontrolní otázky</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Autor Robert Mařík
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Aktualizováno dne 27.12.2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png"></a>
+  All content on this site (unless otherwise specified) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a>
+</p>
+<p><script src="https://utteranc.es/client.js"
+ repo="robert-marik/matematika" 
+ issue-term="pathname" 
+ label="comment" 
+ theme="github-light" 
+ crossorigin="anonymous" 
+  async> 
+ </script> 
+ </p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
